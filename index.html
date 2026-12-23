@@ -345,7 +345,7 @@
   </div>
 
   <div id="viewM" style="display:none">
-    <p class="sub">E-maily zpracovává AI 3× denně (7:30 · 12:30 · 17:30). ✓ Odeslat = odejde do 15 min jako odpověď ve vlákně, pak do ! Archiv. Text uprav přímo v poli — AI se učí z rozdílu mezi návrhem a tím, co odešleš. 💬 Pokyn pro AI = návrh přepracuje při dalším běhu. Dole odškrtni, co AI přesunula sama.</p>
+    <p class="sub">E-maily zpracovává AI každé dvě hodiny od 8 do 22. ✓ Odeslat = odejde do 15 min jako odpověď ve vlákně. E-mail ze složky ! TO DO v ní zůstane, jiný se přesune do ! Archiv. Text uprav přímo v poli, AI se učí z rozdílu mezi návrhem a tím, co odešleš. 💬 Pokyn pro AI = návrh přepracuje při dalším běhu. Co AI uklidila sama, shrnuje ℹ️ Pro info. Přesuny, kterými si nebyla jistá, odškrtni dole.</p>
     <div class="toolbar"><div class="count">K vyřízení: <b id="cntMA">–</b> <span id="mrun" style="margin-left:10px"></span></div><button class="btn-ghost" onclick="mReload()">↻ Obnovit</button></div>
     <div id="mblocks"><div class="spin">Načítám…</div></div>
     <div id="emptyM" style="text-align:center;padding:60px 20px;color:var(--muted);display:none"><div class="big">📭</div>Nic k vyřízení — doručená je čistá.</div>
@@ -442,7 +442,7 @@ async function doLogin() {
     document.getElementById('loginErr').textContent = e.message === 'unauthorized' ? 'Špatné heslo.' : 'Chyba spojení: ' + e.message;
   }
 }
-function esc(s){ return (s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function esc(s){ return String(s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function fmtDate(d){ if(!d) return null; const p=d.split('T')[0].split('-'); return p[2].replace(/^0/,'')+'. '+p[1].replace(/^0/,'')+'.'; }
 function isJNO(o){ return !o || /jno|jiří|jiri/i.test(o); }
 function todayISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -1265,14 +1265,26 @@ function renderQ() {
     const nOpen = list.filter(q=>q.status==='open').length;
     const head = `<div class="qrec-head"><div><div class="qrec-title">${esc(r.title || rid)}</div><div class="qrec-meta">${r.recorded_at ? qFmt(r.recorded_at) : ''}${r.duration_sec ? ' · ' + Math.round(r.duration_sec/60) + ' min' : ''}${r.scope ? ' · ' + esc(r.scope) : ''} · ${nOpen} otevřen${nOpen===1?'ý':(nOpen>=2&&nOpen<=4?'é':'ých')} z ${list.length}</div></div><div><button class="hb hb-ghost" onclick="qToggleSum('${rid}')" title="shrnutí nahrávky">ℹ︎</button> <button class="hb hb-ghost" onclick="qAddOpen('${rid}')" title="přidat poznámku">+</button></div></div>`;
     const sum = `<div class="qrec-sum">${esc((r.summary_md||'').replace(/^#+ .*$/mg,'').trim() || '— bez shrnutí —')}</div>`;
-    return `<div class="qrec ${QOPEN.has(rid)?'open':''}" id="qrec-${rid}">${head}${sum}${list.map(qCard).join('')}</div>`;
+    return `<div class="qrec ${QOPEN.has(rid)?'open':''}" id="qrec-${rid}">${head}${sum}${list.map(qCardJiste).join('')}</div>`;
   }).join('');
+}
+function qMoznosti(q) {   // možnosti mají být pole; když přijdou jako JSON text, převede je, cokoli jiného vynechá
+  let o = q.options;
+  if (typeof o === 'string') { try { o = JSON.parse(o); } catch(_) { o = null; } }
+  return Array.isArray(o) ? o : [];
+}
+function qCardJiste(q) {   // jeden rozbitý dotaz nesmí shodit celou záložku
+  try { return qCard(q); }
+  catch(e) {
+    console.error('Dotaz se nepodařilo vykreslit', q && q.id, e);
+    return `<div class="q"><div class="q-text">${esc(q && q.question) || 'Dotaz bez textu'}</div><div class="q-foot">⚠️ Tenhle dotaz je špatně uložený a nejde zobrazit celý. Ostatní fungují dál.</div></div>`;
+  }
 }
 function qCard(q) {
   const kind = `<span class="q-kind k-${q.kind}">${qKindLabel(q.kind)}</span>${(q.priority||3) <= 2 ? '<span class="q-kind" style="background:rgba(192,68,47,.12);color:var(--red)">P' + q.priority + '</span>' : ''}`;
   const ctx = q.context ? `<div class="q-ctx">${esc(q.context)}</div>` : '';
   const sugg = q.suggestion ? `<div class="q-sugg">Návrh asistenta: <b>${esc(q.suggestion)}</b> <button class="hb hb-ghost" style="padding:3px 8px;font-size:12px" onclick="qAnswer('${q.id}', ${JSON.stringify(q.suggestion).replace(/"/g,'&quot;')})">✓ ano, takhle</button></div>` : '';
-  const opts = (q.options && q.options.length) ? `<div class="q-opts">${q.options.map(o => `<button class="hb" style="padding:5px 10px;font-size:12px" onclick="qAnswer('${q.id}', ${JSON.stringify(String(o)).replace(/"/g,'&quot;')})">${esc(String(o))}</button>`).join('')}</div>` : '';
+  const moz = qMoznosti(q), opts = moz.length ? `<div class="q-opts">${moz.map(o => `<button class="hb" style="padding:5px 10px;font-size:12px" onclick="qAnswer('${q.id}', ${JSON.stringify(String(o)).replace(/"/g,'&quot;')})">${esc(String(o))}</button>`).join('')}</div>` : '';
   if (q.status === 'open') {
     return `<div class="q" id="q-${q.id}">${kind}<span class="q-foot">${qFmt(q.created_at)}${q.created_by ? ' · ' + esc(q.created_by) : ''}</span><div class="q-text">${esc(q.question)}</div>${ctx}${sugg}${opts}
       <div class="q-input"><textarea id="qa-${q.id}" placeholder="odpověď volným textem… (Enter = odeslat, Shift+Enter = nový řádek)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();qAnswer('${q.id}')}"></textarea><button class="hb hb-ok" onclick="qAnswer('${q.id}')">Odpovědět</button><button class="hb hb-ghost" title="zahodit dotaz (nebude se řešit)" onclick="qDismiss('${q.id}')">✗</button></div></div>`;
@@ -1419,7 +1431,7 @@ function mCard(i) {
   const del = isDel ? `<div class="m-del"><div class="m-lbl">→ DELEGOVAT ${i.delegate_to ? '(návrh AI: <b>' + esc(i.delegate_to) + '</b>)' : ''}</div>
       <div class="m-row">${sel}<input id="mde-${id}" placeholder="e-mail" value="${mAttr(i.delegate_email||'')}"></div>
       <div class="m-row"><textarea id="mdb-${id}" rows="4" placeholder="text pro kolegu (nad přeposlaný e-mail)">${esc(i.delegate_body||'')}</textarea></div>
-      <div class="m-btns"><button class="hb m-ok" onclick="mDelegate('${id}')">→ Přeposlat a archivovat</button>${i.category!=='delegace'?`<button class="hb hb-ghost" onclick="MDEL.delete('${id}');renderM()">zrušit</button>`:''}</div></div>` : '';
+      <div class="m-btns"><button class="hb m-ok" onclick="mDelegate('${id}')">→ Přeposlat</button>${i.category!=='delegace'?`<button class="hb hb-ghost" onclick="MDEL.delete('${id}');renderM()">zrušit</button>`:''}</div></div>` : '';
   const rep = i.category === 'delegace' && !MDEL.has(id+'_rep') ? `<div class="m-btns"><button class="hb hb-ghost" onclick="MDEL.add('${id}_rep');renderM()">✍️ raději odpovědět sám</button><button class="hb" onclick="mArchive('${id}')">📁 Jen archivovat</button><button class="hb hb-ghost" onclick="mPokyn('${id}')">💬 Pokyn pro AI</button></div>` :
     `<div class="m-lbl">ODPOVĚĎ ${i.reply_to ? '→ ' + esc(i.reply_to) : ''} ${i.edit_body != null ? '<span style="color:var(--blue)">· rozpracováno</span>' : ''}</div>
       <textarea id="mt-${id}" class="m-txt" rows="${Math.min(14, Math.max(5, txt.split('\n').length + 1))}" onblur="mSaveEdit('${id}')">${esc(txt)}</textarea>
@@ -1433,7 +1445,7 @@ function mCard(i) {
   return `<div class="m-card" id="m-${id}">${mHead(i)}${rep}${del}</div>`;
 }
 function mWait(i) {
-  const lab = { k_odeslani:'⏳ odejde odpověď', k_delegaci:'⏳ přepošle se → ' + esc(i.delegate_email||''), k_archivaci:'⏳ přesune se do ! Archiv', odeslano:'✅ odesláno', delegovano:'✅ přeposláno → ' + esc(i.delegate_email||''), archivovano:'📁 archivováno', zamitnuto:'✗ bez odpovědi' }[i.status] || i.status;
+  const lab = { k_odeslani:'⏳ odejde odpověď', k_delegaci:'⏳ přepošle se → ' + esc(i.delegate_email||''), k_archivaci:'⏳ vyřizuje se bez odpovědi', odeslano:'✅ odesláno', delegovano:'✅ přeposláno → ' + esc(i.delegate_email||''), archivovano:'📁 archivováno', zamitnuto:'✗ bez odpovědi' }[i.status] || i.status;
   const can = ['k_odeslani','k_delegaci','k_archivaci'].includes(i.status);
   return `<div class="m-card m-mini"><div class="m-head"><div class="m-from">${esc(i.from_name || i.from_email || '')} · <span style="font-weight:400">${esc(i.subject||'')}</span></div><div class="m-date">${lab} ${can ? `<button class="undo" onclick="mUndo('${i.id}')">↩ zpět</button>` : ''}</div></div>
     ${i.final_body && ['k_odeslani','odeslano','k_delegaci','delegovano'].includes(i.status) ? `<div class="m-final">${esc(i.final_body)}</div>` : ''}</div>`;
@@ -1479,8 +1491,8 @@ function mDelegate(id) {
   if (!em) { toast('Vyber komu'); return; }
   mDo({ action:'m_delegate', id, delegate_email: em, delegate_to: who, body: document.getElementById('mdb-'+id).value }, '→ Přepošle se do 15 minut');
 }
-function mArchive(id){ mDo({ action:'m_archive', id }, '📁 Přesune se do ! Archiv'); }
-function mDismiss(id){ mDo({ action:'m_dismiss', id }, '✗ Bez odpovědi → ! Archiv'); }
+function mArchive(id){ mDo({ action:'m_archive', id }, '📁 Vyřízeno bez odpovědi'); }
+function mDismiss(id){ mDo({ action:'m_dismiss', id }, '✗ Vyřízeno bez odpovědi'); }
 function mUndo(id){ mDo({ action:'m_undo', id }, '↩ Vráceno do triáže'); }
 function mAnswer(id, text) {
   const ta = document.getElementById('mq-'+id); const t = (text !== undefined ? text : (ta ? ta.value : '')).trim();
