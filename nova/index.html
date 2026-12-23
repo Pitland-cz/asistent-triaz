@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Triáž">
+<title>Triáž</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='%23BAF203' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;1,400&family=Saira:wdth,wght@75..100,400..600&display=swap">
+<style>
+:root{color-scheme:dark;--p:#111111;--k:#222222;--k2:#2E2E2E;--k3:#333333;--l:#1A1A1A;--t:#F7F7F5;--t2:#CFCFC9;--t3:#B4B4AE;--c:#2E2E2E;--c2:#3A3A3A;--dr:#2A2A2A;--sv:#FFFFFF;--sv2:rgba(255,255,255,.16);--lime:#BAF203;--limet:#BAF203;--po:#FF9A92;--okraj:#4A4A4A;
+--b-e:#2E2E2E;--f-e:#F7F7F5;--b-v:#1D2F4A;--f-v:#A9CCFF;--b-c:#402D08;--f-c:#FFCB6B;--b-n:#33274B;--f-n:#D2BDFA;--b-z:#431E1A;--f-z:#FFAAA2;
+--s-schvaleno:#BAF203;--s-hotovo:#6FA8FF;--s-ctvrt:#FFB020;--s-nekdy:#B08CF0;--s-zamitnuto:#E0584C;--stin:none;--on:#F7F7F5;--onf:#111111;--plus:#CFE98A;--kerb:#FFFFFF}
+:root[data-svetlo]{color-scheme:light;--p:#F7F7F5;--k:#FFFFFF;--k2:#EFF0EA;--k3:#E9EAE4;--l:#E9EAE4;--t:#111111;--t2:#474743;--t3:#5C5C57;--c:#DCDED5;--c2:#E0E2DA;--dr:#DCDED5;--sv:#111111;--sv2:rgba(17,17,17,.16);--limet:#4B6100;--po:#B3261E;--okraj:#A5A79D;
+--b-e:#E4E6DD;--f-e:#111111;--b-v:#D8E6FB;--f-v:#174C99;--b-c:#FFE6B8;--f-c:#6E4300;--b-n:#E6DBF8;--f-n:#53358C;--b-z:#FADAD5;--f-z:#9A2519;
+--s-schvaleno:#93C400;--s-hotovo:#2F6FE0;--s-ctvrt:#F08C00;--s-nekdy:#7F56C9;--s-zamitnuto:#C93A2D;--stin:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.08);--on:#111111;--onf:#FFFFFF;--plus:#4B6100;--kerb:#C9CBC2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--p);color:var(--t);font:16px/24px Inter,system-ui,sans-serif;overflow-wrap:break-word}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sv);outline-offset:2px}
+[hidden]{display:none!important}
+.s,h1,h2,h3,button{font-family:Saira,system-ui,sans-serif}
+h1{font-size:34px;line-height:44px;font-weight:600}
+h2{font-size:19px;line-height:26px;font-weight:600}
+.m{font-size:14px;line-height:20px;color:var(--t3)}
+.po{color:var(--po)}.limet{color:var(--limet)}
+#obr{max-width:760px;margin:0 auto;padding:max(20px,calc(env(safe-area-inset-top) + 10px)) 16px calc(120px + env(safe-area-inset-bottom))}
+.hl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;min-height:44px;margin-bottom:14px}
+.hl h1{min-width:0}
+.ik{width:44px;height:44px;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.zpet{display:flex;align-items:center;gap:4px;min-height:44px;margin:-6px 0 4px;font-size:16px;font-weight:600;color:var(--limet)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--l);padding:8px 14px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav a{height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 14px/18px Saira,system-ui,sans-serif;text-decoration:none;position:relative}
+nav a[aria-current]{color:var(--limet)}
+nav i{position:absolute;top:4px;left:calc(50% + 11px);width:9px;height:9px;border-radius:5px;background:var(--s-zamitnuto)}
+.prep{height:52px;padding:4px;border-radius:16px;background:var(--l);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-bottom:20px}
+.prep a,.prep button{height:44px;border-radius:12px;color:var(--t2);font:600 17px/44px Saira,system-ui,sans-serif;text-align:center;text-decoration:none;white-space:nowrap}
+.prep [aria-current],.prep [aria-pressed=true]{background:var(--k3);color:var(--t)}
+:root[data-svetlo] .prep [aria-current],:root[data-svetlo] .prep [aria-pressed=true]{background:#fff}
+.kar{padding:20px;border-radius:26px;background:var(--k);box-shadow:var(--stin);margin-bottom:20px}
+.kar h2{font-size:25px;line-height:31px;font-weight:500}
+.kerb{display:flex;align-items:center;gap:10px;font:600 16px/20px Saira,system-ui,sans-serif;color:var(--po);margin-bottom:12px}
+.kerb:before{content:"";width:42px;height:9px;border-radius:2px;flex:none;background:repeating-linear-gradient(-55deg,#E8382D 0 8px,var(--kerb) 8px 16px)}
+.velke{display:block;width:100%;min-height:56px;margin-top:18px;border-radius:18px;background:var(--lime);color:#111;font-size:19px;font-weight:600;text-align:center}
+.sek{margin:22px 0}
+.sek>h2{margin:0 6px 6px}
+.r{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:8px 6px;border-top:1px solid var(--c);text-align:left;text-decoration:none;color:var(--t);font:16px/22px Inter,system-ui,sans-serif}
+.r>span:first-child,.r>div:first-child{flex:1 1 auto;min-width:0}
+.r b{font-weight:600}
+.r .m{display:block}
+.sip{flex:none;color:var(--t3)}
+.ot{padding:14px;margin:0 0 8px;border-radius:20px;background:var(--k);box-shadow:var(--stin)}
+.ot .tit{display:block;width:100%;text-align:left;font:500 17px/23px Inter,system-ui,sans-serif}
+.ot .podr{white-space:pre-wrap;font-size:15px;line-height:22px;color:var(--t2);margin-top:10px}
+.cit{font-style:italic}
+.lis{display:flex;gap:6px;margin-top:12px}
+.lis>*{flex:1 1 0;min-width:0}
+.b{height:48px;border-radius:14px;font-size:18px;font-weight:600;white-space:nowrap}
+.b-e{background:var(--b-e);color:var(--f-e)}.b-ok{background:var(--lime);color:#111}.b-v{background:var(--b-v);color:var(--f-v)}.b-c{background:var(--b-c);color:var(--f-c)}.b-n{background:var(--b-n);color:var(--f-n)}.b-z{background:var(--b-z);color:var(--f-z)}
+.ctv{width:44px;height:44px;flex:none}
+.lis .b{font-stretch:80%}
+.dd{letter-spacing:-4px;padding-right:4px}
+.vys{display:flex;align-items:center;gap:10px;min-height:44px}
+.txt{min-height:44px;padding:0 8px;margin:0 -8px;border-radius:10px;font-size:16px;font-weight:600;color:var(--limet)}
+.pole{display:block;width:100%;min-height:50px;margin-top:6px;padding:12px 14px;border:1px solid var(--okraj);border-radius:14px;background:var(--p);color:var(--t);font:16px/24px Inter,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
+textarea.pole{resize:vertical}
+select.pole{background-image:linear-gradient(45deg,transparent 50%,var(--t3) 50%),linear-gradient(-45deg,transparent 50%,var(--t3) 50%);background-size:7px 7px;background-position:right 21px center,right 15px center;background-repeat:no-repeat;padding-right:36px;text-overflow:ellipsis}
+label.pop{display:block;margin-top:14px;font-size:14px;line-height:20px;color:var(--t2)}
+.dva{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.zas{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-size:15px}
+.zas input{width:22px;height:22px;accent-color:#7BA300;flex:none}
+.moz{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.moz button{min-height:44px;padding:8px 14px;border-radius:14px;background:var(--k2);font-size:15px;line-height:20px;font-weight:600;text-align:left}
+.moz button[aria-pressed=true]{background:var(--on);color:var(--onf)}
+.prub{height:8px;border-radius:2px;background:var(--dr);margin:8px 0 2px;overflow:hidden}.prub i{display:block;height:100%;background:var(--lime)}
+.prub.nad i{background:var(--s-ctvrt)}
+.pr{border-radius:3px;padding:0 6px;font:600 13px/19px Saira,system-ui,sans-serif;background:var(--k2);color:var(--t2)}
+.md h2,.md h3,.md h4{margin:20px 0 6px;font:600 19px/26px Saira,system-ui,sans-serif}.md h2{font-size:23px;line-height:30px}.md p{margin:8px 0}.md ul{margin:6px 0;padding-left:20px}.md li{margin:5px 0}.md li.v{margin-left:18px}.md hr{border:0;border-top:1px solid var(--c);margin:16px 0}
+.md table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px;margin:10px 0}.md th,.md td{border-top:1px solid var(--c);padding:7px 8px 7px 0;text-align:left;vertical-align:top}.md .tab{overflow-x:auto}
+/* list zdola */
+#zast{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.list{width:100%;max-width:560px;max-height:calc(100dvh - 40px);overflow:auto;padding:24px 22px calc(18px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;background:var(--k);animation:nahoru .2s cubic-bezier(.2,.8,.2,1)}
+.list h2{font-size:24px;line-height:32px;margin-bottom:10px}
+.dole{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px;position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));padding:10px 0 calc(18px + env(safe-area-inset-bottom));margin-bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--k)}
+.dole button{min-height:60px;border-radius:18px;font-size:18px;font-weight:600}
+@keyframes nahoru{from{transform:translateY(40px);opacity:0}}
+@keyframes karta{from{opacity:0;transform:translateY(16px)}}
+/* kolo */
+#kolo{position:fixed;inset:0;z-index:10;background:var(--p);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);max-width:560px;margin:0 auto}
+#kolo:before{content:"";position:fixed;inset:0;background:var(--p);z-index:-1}
+.k-hl{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 0 22px;flex:none}
+.k-hl h1{font-size:24px;line-height:36px}
+#draha{position:relative;flex:1 1 auto;min-height:300px}
+#draha>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.k-por{position:absolute;right:20px;top:11px;font:600 20px/26px Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.k-zdr{position:absolute;left:36px;top:32px;width:calc(62% - 75px);font-size:13px;line-height:20px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-kar{position:absolute;left:32px;right:32px;top:64px;bottom:64px;border-radius:26px;background:var(--k);box-shadow:var(--stin);display:flex;flex-direction:column;overflow:hidden;animation:karta .2s cubic-bezier(.2,.8,.2,1)}
+.k-tel{flex:1 1 auto;overflow:auto;padding:22px 22px 12px;-webkit-overflow-scrolling:touch}
+.k-kar h2{font-size:27px;line-height:33px;font-weight:500;text-wrap:pretty}
+.k-kar h2.st{font-size:23px;line-height:29px}.k-kar h2.mal{font-size:19px;line-height:26px}
+.k-proc{margin-top:12px;font-size:15px;line-height:22px;color:var(--t2);white-space:pre-wrap}
+.k-proc.zkr{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.k-navrh{margin-top:18px}
+.k-navrh .box{margin-top:6px;padding:14px 16px;border-radius:14px;background:var(--k2);white-space:pre-wrap}
+.k-udaje{flex:none;display:grid;grid-template-columns:1fr 1.25fr .85fr;margin:0 14px;border-top:1px solid var(--c2);padding-bottom:8px}
+.k-udaje button{min-height:62px;padding:9px 8px 5px;text-align:left;min-width:0}
+.k-udaje span{display:block;font:13px/18px Inter,system-ui,sans-serif;color:var(--t3)}
+.k-udaje b{display:block;font:600 17px/24px Saira,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-pot{position:absolute;right:34px;bottom:22px;width:min(172px,46%);height:34px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:13px;line-height:17px;color:var(--t3)}
+.k-vr{position:absolute;left:10px;bottom:-8px;height:44px;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.k-tl{flex:none;padding:14px 16px 10px;min-height:160px}
+.sest{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sest button{height:78px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-top:4px;min-width:0}
+.sest b{font-size:23px;line-height:30px;font-weight:600}.sest b.dd{letter-spacing:-5px;padding-right:5px}
+.sest span{font-size:13px;line-height:17px;font-weight:600;font-stretch:78%}
+.sest small{display:none}
+.k-blok{display:block;width:100%;min-height:48px;margin-top:4px;color:var(--limet);font-size:16px;font-weight:600}
+.k-rada{display:flex;gap:8px;margin-bottom:8px}
+.k-rada button{flex:1 1 0;min-width:0;min-height:60px;padding:0 4px;border-radius:18px;font-size:19px;font-weight:600;font-stretch:90%}
+.k-rada+.k-rada button{font-size:16px}
+.k-bok{display:none}
+.cil{display:flex;flex-direction:column;overflow:auto;flex:1 1 auto;padding:12px 22px 14px}
+.cil h1{font-size:32px;line-height:38px}
+.cil .okr{position:relative;width:min(250px,62vw);aspect-ratio:250/360;margin:14px auto 18px;flex:0 1 auto}
+.cil .okr svg{position:absolute;inset:0;width:100%;height:100%}
+.cil .cas{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--t2)}
+.cil .cas b{font:600 64px/66px Saira,system-ui,sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--t)}
+.sou{display:flex;flex-wrap:wrap;gap:8px 22px;font:600 18px/26px Saira,system-ui,sans-serif}
+.sou span{display:flex;align-items:center;gap:10px}.sou i{width:18px;height:6px;border-radius:1px}
+/* dnes */
+.start{position:relative;height:318px;margin:0 -16px 24px}
+.start>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.start .in{position:absolute;left:40px;right:40px;top:40px}
+.start .cis{display:flex;align-items:baseline;gap:12px}
+.start .cis b{font:600 92px/92px Saira,system-ui,sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums}
+.start .cis span{font:500 21px/26px Saira,system-ui,sans-serif}
+.start button{position:absolute;left:36px;right:36px;top:196px;height:60px;border-radius:20px;background:var(--lime);color:#111;font-size:21px;font-weight:600}
+.cas-r{display:grid;grid-template-columns:62px minmax(0,1fr);padding:11px 6px;border-top:1px solid var(--c)}
+.cas-r b{font:600 18px/24px Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+/* tým */
+.lid{display:grid;grid-template-columns:102px minmax(0,1fr) 66px 40px;align-items:center;width:100%;min-height:44px;padding:0 6px;text-align:left;font:16px/20px Saira,system-ui,sans-serif}
+.lid b{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lid .pruh{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}.lid .pruh i{height:12px;border-radius:2px;background:var(--lime);min-width:2px}
+.lid .zm{font-size:14px;color:var(--t3)}.lid .vic{color:var(--plus)}.lid .min{color:var(--po)}
+.lid .ote{text-align:right;font-size:17px;color:var(--t2)}
+.kr{display:grid;grid-template-columns:minmax(0,1fr) 62px 118px;align-items:center;min-height:32px;font-size:16px;line-height:20px}
+.kr .dil{display:flex;gap:3px}.kr .dil i{width:16px;height:8px;border-radius:1px;background:var(--c2)}
+.kr b{font:600 15px/20px Saira,system-ui,sans-serif}.kr b span{font-weight:400;color:var(--t2)}
+.ctyri{display:grid;grid-template-columns:.75fr 1.25fr 1.05fr 1.15fr;gap:6px;margin:16px -8px 0}
+.ctyri button{min-width:0;height:52px;border-radius:16px;background:var(--b-e);color:var(--f-e);font-size:16px;font-weight:600;font-stretch:84%}
+.ctyri button[aria-pressed=true]{background:var(--lime);color:#111}
+.pozn{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--k2);font-size:15px;line-height:22px;white-space:pre-wrap}
+#tost{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:30;max-width:calc(100vw - 32px);width:max-content;padding:12px 18px;border-radius:14px;background:var(--on);color:var(--onf);font:600 16px/22px Saira,system-ui,sans-serif;opacity:0;pointer-events:none;transition:.18s}
+#tost.je{opacity:1;transform:translate(-50%,0)}
+#tost.nahore{bottom:auto;top:calc(env(safe-area-inset-top) + 56px)}
+#neul{position:fixed;left:0;right:0;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:#B3261E;color:#fff;font-size:15px;line-height:20px}
+#neul button{min-height:44px;padding:0 14px;border-radius:12px;background:#fff;color:#111;font-weight:600;flex:none}
+.prihl{max-width:420px;margin:0 auto;padding:max(12vh,60px) 22px 40px}
+.prihl p{color:var(--t2);margin:8px 0 6px}
+.chyba{min-height:24px;margin-top:10px;color:var(--po);font-size:15px}
+.cekej{padding:60px 6px;color:var(--t3);text-align:center}
+@media (max-height:700px){.k-tl{min-height:0;padding-top:12px}.sest button{height:66px}.k-rada button{min-height:52px}.k-kar{top:58px;bottom:58px}.k-tel{padding:16px 18px 8px}.k-kar h2{font-size:23px;line-height:29px}.k-udaje button{min-height:54px;padding-top:6px}.k-blok{min-height:44px;margin-top:0}}
+@media (max-width:359px){.sest{gap:4px}.sest span{font-size:12px}.lis{gap:4px}.lis .b{font-size:14px}.lis .ctv{width:38px}}
+@media (min-width:1000px){
+nav{position:sticky;top:0;bottom:auto;display:flex;gap:4px;padding:14px 28px;background:var(--p)}nav svg{display:none}nav a{height:44px;padding:0 14px;font-size:17px}nav i{left:auto;right:4px;top:8px}
+#obr{padding-top:16px;padding-bottom:60px}
+#zast{align-items:center}.list{border-radius:30px;padding-bottom:18px}
+#kolo{max-width:1360px;display:grid;grid-template:auto minmax(0,1fr) auto/280px minmax(0,680px) 300px;column-gap:28px;justify-content:center;padding:14px 28px 18px}
+#kolo.konec{display:flex;max-width:560px}
+.k-hl{grid-column:1/-1;padding:0 6px 6px}.k-hl h1{font-size:30px;line-height:40px}
+#draha{grid-column:2;grid-row:2}.k-tl{grid-column:2;grid-row:3;min-height:150px}
+.k-kar h2{font-size:34px;line-height:42px}.k-kar h2.st{font-size:29px;line-height:37px}.k-kar h2.mal{font-size:23px;line-height:31px}.k-tel{padding:30px 34px 14px}.k-proc{font-size:17px;line-height:26px}.k-proc.zkr{-webkit-line-clamp:6}.k-udaje{margin:0 26px}
+.k-bok{display:block;overflow:auto;grid-row:2/4;padding-top:8px}.k-lev{grid-column:1}.k-pra{grid-column:3}
+.k-lev div{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:center;min-height:42px;padding:0 12px;border-radius:12px;font-size:15px;line-height:20px}.k-lev div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k-lev div i{width:18px;height:6px;border-radius:1px;background:var(--dr)}.k-lev div.ted{background:var(--k)}.k-lev div.byl{color:var(--t3)}
+.k-pra h2{font-size:20px;line-height:28px;margin:0 0 6px}.k-pra p{font-size:16px;line-height:25px;margin-bottom:22px}.k-pra .rp{padding:11px 0;border-top:1px solid var(--c);font-size:16px;line-height:23px}
+.k-pra .velke{background:var(--k);color:var(--t);font-size:17px}
+#k-karta [data-k=detail]{display:none}
+.sest{gap:10px}.sest small{display:block;font:15px/20px Inter,system-ui,sans-serif;opacity:.75}.sest button{height:98px}.sest b{font-size:25px}.sest span{font-size:16px;font-stretch:100%}.k-blok{display:none}
+}
+@media (min-width:1000px) and (max-width:1199px){#kolo{grid-template-columns:minmax(0,1fr) 300px}#kolo:not(.konec) .k-lev{display:none}#draha,.k-tl{grid-column:1}.k-pra{grid-column:2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="start" class="cekej">Načítám…</div>
+<form id="prihl" class="prihl" hidden novalidate>
+  <h1>Triáž</h1>
+  <label class="pop">Heslo<input class="pole" id="pw" type="password" autocomplete="current-password"></label>
+  <div class="chyba" id="pwErr" role="alert"></div>
+  <button class="velke" id="pwBtn" style="margin-top:6px">Vstoupit</button>
+</form>
+<div id="zh" hidden><form id="zhF" class="prihl" novalidate>
+  <h1>Nové heslo</h1><p id="zhText"></p>
+  <label class="pop" id="zhSouW">Současné heslo<input class="pole" id="zhSou" type="password" autocomplete="current-password"></label>
+  <label class="pop">Nové heslo<input class="pole" id="zhNove" type="password" autocomplete="new-password"></label>
+  <label class="pop">Nové heslo ještě jednou<input class="pole" id="zhNove2" type="password" autocomplete="new-password"></label>
+  <label class="zas"><input type="checkbox" id="zhUkaz"> Ukázat hesla</label>
+  <div class="chyba" id="zhErr" role="alert"></div>
+  <button class="velke" id="zhBtn" style="margin-top:6px">Uložit heslo</button>
+  <button type="button" class="txt" id="zhZpet" style="margin:10px 0 0">Zpět</button>
+</form></div>
+<div id="app" hidden><nav aria-label="Hlavní"><a href="#dnes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg>Dnes</a><a href="#kolo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h6c2 0 2 2.500 4 2.500h1A3 3 0 0 1 21 8.500V18a3 3 0 0 1-3 3h-7c-2 0-2-2.500-4-2.500H6a3 3 0 0 1-3-3V7a4 4 0 0 1 4-4z"/></svg>Kolo</a><a href="#ukoly"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 6.500l2 2 3.500-4M3.500 16.500l2 2 3.500-4M13 7h7.500M13 17h7.500"/></svg>Úkoly</a><a href="#tym"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18.500 14.500c1.700.9 2.700 2.700 3 5.500"/></svg>Tým<i id=t-tym hidden></i></a></nav><main id="obr"></main></div>
+<div id="tost" role="status"></div>
+<script>
+'use strict';
+/* Triáž, nová podoba (23. 12. 2026). Data a akce jsou stejné jako v ../index.html, mění se jen vzhled a ovládání. */
+const FN = 'https://dltopsftcmkxqrcobgrc.supabase.co/functions/v1/';
+const LS_KLIC = 'triazKlic';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const S = { ukoly: [], nahr: {}, proj: [], pocty: {}, brief: null, trello: [], dotazy: null, maily: null, vazba: null, tym: null, nacteno: 0, chyby: {} };
+let KLIC = null, HESLO = null, ZH_POVINNE = false;
+const LS = { cti(k) { try { return localStorage.getItem(k); } catch(_) { return null; } }, pis(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(_) {} } };
+
+/* ---------- drobnosti ---------- */
+const plu = (n, a, b, c) => n === 1 ? a : (n >= 2 && n <= 4 ? b : c);
+const ISO = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dnes = () => ISO(new Date());
+const zaDni = n => { const d = new Date(); d.setDate(d.getDate() + n); return ISO(d); };
+const dniOd = d => Math.round((new Date(dnes() + 'T12:00') - new Date(String(d).slice(0, 10) + 'T12:00')) / 864e5);
+const DM = d => { if (!d) return ''; const p = String(d).slice(0, 10).split('-'); return (+p[2]) + '. ' + (+p[1]) + '.'; };
+const casTxt = ts => { if (!ts) return ''; const d = new Date(ts); return DM(ISO(d)) + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const DNY = ['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
+const denTxt = d => { const x = dniOd(d); const s = DNY[new Date(d + 'T12:00').getDay()]; return x === 0 ? 'dnes' : x === 1 ? 'včera' : x === -1 ? 'zítra' : s + ' ' + DM(d); };
+const velke = s => s.charAt(0).toUpperCase() + s.slice(1);
+const minTxt = m => { m = m || 30; return m < 60 ? m + ' min' : (m % 60 ? String((m / 60).toFixed(m % 30 ? 2 : 1)).replace('.', ',') : m / 60) + ' h'; };
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const SIP = '<svg class="sip" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
+const nbsp = s => String(s ?? '').replace(/(\d) (?=\d{3}(\D|$))/g, '$1\u00a0').replace(/(\d) (Kč|min|h|ks|%)/g, '$1\u00a0$2').replace(/(\d{1,2}\.) (?=\d{1,2}\.)/g, '$1\u00a0');
+let tostT;
+function tost(t) { const e = $('tost'); e.textContent = t; e.classList.toggle('nahore', !!$('kolo')); e.classList.add('je'); clearTimeout(tostT); tostT = setTimeout(() => e.classList.remove('je'), 2600); }
+function md(text) {
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*]+?)\*/g, '$1<i>$2</i>').replace(/`(.+?)`/g, '$1');
+  const out = []; let li = false, tab = [];
+  const konecTab = () => { if (!tab.length) return; const r = tab.filter(x => !/^\|\s*:?-{2,}/.test(x)); out.push('<div class="tab"><table>' + r.map((x, i) => '<tr>' + x.replace(/^\||\|$/g, '').split('|').map(c => i ? `<td>${inl(c.trim())}</td>` : `<th>${inl(c.trim())}</th>`).join('') + '</tr>').join('') + '</table></div>'); tab = []; };
+  for (const ln of (text || '').split('\n')) {
+    const t = ln.trim();
+    if (t[0] === '|') { if (li) { out.push('</ul>'); li = false; } tab.push(t); continue; }
+    konecTab();
+    const jeLi = /^[-*] /.test(t);
+    if (li && !jeLi) { out.push('</ul>'); li = false; }
+    if (!t) continue;
+    const h = t.match(/^(#{1,4}) (.*)/);
+    if (h) out.push(`<h${Math.min(4, h[1].length + 1)}>${inl(h[2])}</h${Math.min(4, h[1].length + 1)}>`);
+    else if (/^---+$/.test(t)) out.push('<hr>');
+    else if (jeLi) { if (!li) { out.push('<ul>'); li = true; } out.push(`<li${/^\s{2,}/.test(ln) ? ' class="v"' : ''}>` + inl(t.slice(2)) + '</li>'); }
+    else out.push('<p>' + inl(t) + '</p>');
+  }
+  if (li) out.push('</ul>'); konecTab();
+  return '<div class="md">' + out.join('') + '</div>';
+}
+
+/* ---------- spojení a přihlášení (klíč zařízení je společný se starou podobou) ---------- */
+const posli = (fn, telo) => fetch(FN + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ v: 2, ...telo }) });
+async function api(fn, telo) {
+  let r;
+  try { r = await posli(fn, { access: KLIC, ...telo }); } catch(_) { throw new Error('nejde se spojit'); }
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) {
+    const e = new Error('přihlášení skončilo'); e.stav = 401; e.info = j;
+    if (!$('app').hidden) { odhlasLokalne(); ukazPrihlaseni(hlaska(401, j)); }
+    throw e;
+  }
+  if (!r.ok || j.error) { const e = new Error(j.error || 'server neodpověděl'); e.stav = r.status; e.info = j; throw e; }
+  return j;
+}
+const odhlasLokalne = () => { KLIC = null; LS.pis(LS_KLIC, null); };
+const pokusy = n => n === 1 ? 'Zbývá 1 pokus' : n >= 2 && n <= 4 ? `Zbývají ${n} pokusy` : `Zbývá ${n} pokusů`;
+function hlaska(stav, j) {
+  j = j || {};
+  if (j.error === 'zamceno') { const m = Math.max(1, Math.ceil((j.sekund || 900) / 60)); return `Moc špatných pokusů. Zkus to znovu za ${m >= 120 ? Math.ceil(m / 60) + ' h' : m + ' min'}.`; }
+  if (stav === 401) {
+    if (j.duvod === 'stare_heslo') return 'Heslo se změnilo. Zadej to nové.';
+    if (j.duvod === 'odhlaseno') return 'Přihlášení na tomhle zařízení skončilo. Zadej heslo.';
+    return 'Špatné heslo.' + (j.zbyva ? ` ${pokusy(j.zbyva)}, pak se přihlášení na 15 minut zamkne.` : '');
+  }
+  return j.error || 'Nepovedlo se spojit. Zkus to znovu.';
+}
+function ukazPrihlaseni(text) { zavriList(true); if ($('kolo')) $('kolo').remove(); K = null; $('app').hidden = true; $('zh').hidden = true; $('start').hidden = true; $('prihl').hidden = false; $('pw').value = ''; $('pwErr').textContent = text || ''; }
+async function vstup() {
+  const w = await api('asist-triaz', { action: 'whoami' });
+  $('prihl').hidden = true; $('start').hidden = true; $('app').hidden = false; $('pw').value = '';
+  if (w.musi_zmenit) zhOtevri(true);
+  kresli(); await nacti();
+}
+async function prihlasit(e) {
+  e.preventDefault();
+  const heslo = $('pw').value.trim(); if (!heslo) { $('pwErr').textContent = 'Zadej heslo.'; return; }
+  $('pwErr').textContent = ''; $('pwBtn').disabled = true; $('pwBtn').textContent = 'Přihlašuji…';
+  try {
+    const r = await posli('asist-triaz', { action: 'login', heslo }), j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.klic) { $('pwErr').textContent = hlaska(r.status, j); return; }
+    KLIC = j.klic; HESLO = heslo; LS.pis(LS_KLIC, KLIC); LS.pis('asistPw', null);
+    await vstup();
+  } catch(e) { if ($('app').hidden) $('pwErr').textContent = hlaska(e.stav, e.info); }
+  finally { $('pwBtn').disabled = false; $('pwBtn').textContent = 'Vstoupit'; }
+}
+const SLABE = { kratke: 'Nové heslo má mít aspoň 12 znaků.', dlouhe: 'Tohle heslo je moc dlouhé, vejdi se do 60 znaků.', snadne: 'Tohle by se dalo uhodnout. Vynech slova jako triáž, pitland nebo heslo a střídej písmena.', pouzite: 'Tohle heslo už se tu používá nebo používalo. Zvol jiné.' };
+function zhOtevri(povinne) {
+  ZH_POVINNE = povinne; $('app').hidden = true; $('zh').hidden = false;
+  $('zhText').textContent = (povinne ? 'To dosavadní se dalo snadno uhodnout. ' : '') + 'Zvol aspoň 12 znaků. Nejlíp fungují čtyři náhodná slova za sebou. Ostatní zařízení se odhlásí.';
+  $('zhSouW').hidden = !!(povinne && HESLO); $('zhZpet').hidden = povinne;
+  for (const i of ['zhSou', 'zhNove', 'zhNove2']) { $(i).value = ''; $(i).type = 'password'; }
+  $('zhUkaz').checked = false; $('zhErr').textContent = '';
+}
+function zhZavri() { $('zh').hidden = true; $('app').hidden = false; }
+async function zhUloz(e) {
+  e.preventDefault();
+  const cist = i => $(i).value.normalize('NFKC').trim(), nove = cist('zhNove'), sou = ZH_POVINNE && HESLO ? HESLO : cist('zhSou'), ch = t => { $('zhErr').textContent = t; };
+  if (!sou) return ch('Zadej ještě svoje současné heslo.');
+  if ([...nove].length < 12) return ch(SLABE.kratke);
+  if (nove !== cist('zhNove2')) return ch('Nová hesla se neshodují.');
+  ch(''); $('zhBtn').disabled = true;
+  try {
+    const r = await posli('asist-triaz', { access: KLIC, action: 'zmena_hesla', soucasne: sou, nove }), j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) { HESLO = null; zhZavri(); tost('Nové heslo platí'); return; }
+    if (j.error === 'slabe') return ch(SLABE[j.duvod] || SLABE.snadne);
+    if (j.error === 'soucasne_nesedi') { HESLO = null; $('zhSouW').hidden = false; return ch('Současné heslo nesedí.' + (j.zbyva ? ` ${pokusy(j.zbyva)}.` : '')); }
+    ch(hlaska(r.status, j));
+  } catch(_) { ch('Nepovedlo se spojit. Zkus to znovu.'); }
+  finally { $('zhBtn').disabled = false; }
+}
+
+/* ---------- načtení ---------- */
+const CASTI = {
+  navrhy: ['asist-triaz', { action: 'list' }, r => { sloz(r); S.vNavrhy = 1; }],
+  ukoly: ['asist-ukoly', { action: 'list_open' }, r => sloz(r)],
+  projekty: ['asist-triaz', { action: 'list_projects' }, r => { S.proj = r.projects || []; S.pocty = r.counts || {}; }],
+  brief: ['asist-triaz', { action: 'get_brief' }, r => { S.brief = r.brief || null; }],
+  dotazy: ['asist-triaz', { action: 'rq_list' }, r => { S.dotazy = r; }],
+  maily: ['asist-maily', { action: 'm_list' }, r => { S.maily = r; }],
+  vazba: ['asist-zpetna-vazba', { action: 'fb_list', archiv: false }, r => { S.vazba = r; }],
+  tym: ['asist-tym', {}, r => { S.tym = r; }],
+  trello: ['asist-triaz', { action: 'list_trello' }, r => { S.trello = r.events || []; }],
+};
+const NAZVY = { navrhy: 'návrhy úkolů', ukoly: 'úkoly', projekty: 'projekty', brief: 'ranní příprava', dotazy: 'dotazy', maily: 'maily', vazba: 'zpětná vazba', tym: 'přehled týmu', trello: 'Trello' };
+let novaUloha = null;
+function sloz(r) { for (const t of r.tasks || []) novaUloha.set(t.id, t); for (const n of r.recordings || []) S.nahr[n.recording_id] = n; if (r.projects && !S.proj.length) S.projJmena = r.projects; }
+let nacita = null;
+function nacti(jen) {
+  if (nacita) return nacita;
+  const co = jen || Object.keys(CASTI), sUkoly = co.includes('navrhy');
+  if (sUkoly) novaUloha = new Map();
+  nacita = (async () => {
+    await cekejNaZapis();
+    const ven = await Promise.all(co.map(async k => { const [fn, t, ber] = CASTI[k]; try { ber(await api(fn, t)); delete S.chyby[k]; return true; } catch(e) { if (e.stav !== 401) S.chyby[k] = e.message; return false; } }));
+    if (sUkoly) { const ok1 = ven[co.indexOf('navrhy')], ok2 = ven[co.indexOf('ukoly')]; S.ukoly = [...novaUloha.values(), ...(ok1 ? [] : S.ukoly.filter(t => t.status === 'navrzeny')), ...(ok2 ? [] : S.ukoly.filter(t => t.status !== 'navrzeny'))]; VID = null; }
+    S.nacteno = Date.now();
+  })().finally(() => { nacita = null; if (KLIC) kresli(); });
+  return nacita;
+}
+/* zápisy jdou jeden za druhým, karta na ně nečeká */
+let rada = Promise.resolve(), ceka = 0;
+function zapis(fn, chyba) { ceka++; const p = rada.then(fn); rada = p.catch(() => {}).finally(() => { ceka--; }); p.catch(e => { if (chyba) chyba(e); }); return p; }
+const cekejNaZapis = () => rada;
+addEventListener('beforeunload', e => { if (ceka > 0) e.preventDefault(); });
+
+/* ---------- úkoly: pravidla ---------- */
+const OTEVR = ['schvaleny', 'bezi', 'ceka_na_nekoho'], CIL = 40;
+const jeJNO = o => !o || /jno|jiří|jiri/i.test(o);
+const opravdu = t => OTEVR.includes(t.status) && !t.quick, ctvrt = t => OTEVR.includes(t.status) && !!t.quick, nekdy = t => t.status === 'nekdy';
+const komu = t => { const k = [...new Set((t.owner || '').split(/\s*(?:\+|\/)\s*/).map(p => p.replace(/\s*\([^)]*\)\s*$/, '').trim()).filter(Boolean).map(p => jeJNO(p) ? 'JNO' : p))]; return k.length ? k : ['JNO']; };
+const moje = t => komu(t).includes('JNO');
+const kdoTxt = o => !(o || '').trim() || /^(jno|jiří( novák)?|jirka)$/i.test(o.trim()) ? 'Ty' : o;
+const projekt = id => (S.proj.length ? S.proj : S.projJmena || []).find(p => p.id === id);
+const zMailu = t => /^✉/.test(t.source_quote || '');
+const uk = id => S.ukoly.find(t => t.id === id);
+const PRIO = { 1: 'bezpečnost', 2: 'zákazník nebo peníze', 3: 'blokuje ostatní', 4: 'rutina', 5: 'rozvoj' };
+const snimek = t => ({ status: t.status, due_date: t.due_date || null, due_time: t.due_time || null, quick: !!t.quick, duration_min: t.duration_min || 30 });
+/* co které tlačítko pošle: stejné hodnoty jako stará podoba */
+const ROZH = {
+  schvaleno: { znak: '✓', slovo: 'Schválit', hotovo: 'Schváleno', b: 'b-ok', z: () => ({ status: 'schvaleny' }) },
+  hotovo: { znak: '✓✓', slovo: 'Hotovo', hotovo: 'Hotovo', b: 'b-v', z: () => ({ status: 'hotovo' }) },
+  ctvrt: { znak: '15', slovo: 'minut', hotovo: 'Na 15 minut', b: 'b-c', z: t => ({ quick: true, status: OTEVR.includes(t.status) ? t.status : 'schvaleny' }) },
+  nekdy: { znak: '?/!', slovo: 'Někdy', hotovo: 'Na někdy', b: 'b-n', z: () => ({ status: 'nekdy' }) },
+  zamitnuto: { znak: '✗', slovo: 'Zamítnout', hotovo: 'Zamítnuto', b: 'b-z', z: () => ({ status: 'zamitnuty' }) },
+  zpet: { znak: '↩', slovo: 'Zpět mezi úkoly', hotovo: 'Zpět mezi úkoly', b: 'b-e', z: t => t.quick ? { quick: false, duration_min: 30 } : { status: 'schvaleny' } },
+};
+function mistne(t, z) {
+  Object.assign(t, z);
+  if (z.status === 'nekdy') Object.assign(t, { due_date: null, due_time: null, quick: false });
+  if (z.quick && z.duration_min === undefined) t.duration_min = 15;
+}
+const ulozUkol = (id, z) => api('asist-ukoly', { action: 'update', id, ...z }).then(r => { const t = uk(id); if (t && r.task) for (const k of ['approved_at', 'updated_at', 'calendar_event_id']) if (r.task[k] !== undefined) t[k] = r.task[k]; return r; });
+const poTerminu = t => !!t.due_date && t.due_date < dnes();
+const zpozdeni = t => { const n = dniOd(t.due_date); return n + ' ' + plu(n, 'den', 'dny', 'dní') + ' po termínu'; };
+const kdyTxt = t => !t.due_date ? 'bez termínu' : velke(denTxt(t.due_date)).replace(/^(Pondělí|Úterý|Středa|Čtvrtek|Pátek|Sobota|Neděle) /, (m, d) => ({ Pondělí: 'po', Úterý: 'út', Středa: 'st', Čtvrtek: 'čt', Pátek: 'pá', Sobota: 'so', Neděle: 'ne' }[d] + ' ')) + (t.due_time ? ' ' + t.due_time.slice(0, 5) : '');
+const maTrello = o => /danny|dan(iel)? peták|\bdpe\b|\btom\b|tomáš|páťa|patrik/i.test(o || '');
+function coDal(t) {
+  if (jeJNO(t.owner)) return poTerminu(t) ? 'Do kalendáře přijde, až dostane nový termín' : t.due_date ? 'Po schválení přijde do kalendáře' : 'Do kalendáře přijde, až dostane termín';
+  if (maTrello(t.owner)) return 'Po schválení vznikne karta v Trellu';
+  return 'Po schválení bude v Úkolech u ostatních';
+}
+
+/* ---------- list zdola ---------- */
+let LIST = null, vracFokus = null;
+function otevriList(html, opt) { zavriList(true); vracFokus = document.activeElement; LIST = opt || {}; const z = document.createElement('div'); z.id = 'zast'; z.innerHTML = `<form class="list" role="dialog" aria-modal="true" aria-label="${esc(LIST.nazev || '')}" novalidate>${html}</form>`; document.body.append(z); document.body.style.overflow = 'hidden';
+  z.addEventListener('mousedown', e => { if (e.target === z) zavriList(); });
+  z.firstChild.addEventListener('submit', e => { e.preventDefault(); if (LIST && LIST.uloz) LIST.uloz(z.firstChild); });
+  const f = LIST.fokus && z.querySelector(LIST.fokus); if (f) f.focus(); else { z.firstChild.tabIndex = -1; z.firstChild.focus({ preventScroll: true }); z.firstChild.style.outline = 'none'; } }
+function zavriList(tise) { const z = $('zast'); if (!z) return; z.remove(); LIST = null; document.body.style.overflow = ''; if (!tise && vracFokus && vracFokus.isConnected) vracFokus.focus({ preventScroll: true }); }
+const DOLE = (ano, ne) => `<div class="dole"><button type="button" class="b-e" data-a="zavri">${ne || 'Zrušit'}</button><button type="submit" class="b-ok">${ano}</button></div>`;
+function textList(nazev, popis, hodnota, tlac, hotovo, rad) {
+  otevriList(`<h2>${esc(nazev)}</h2><label class="pop">${esc(popis)}<textarea class="pole" name="t" rows="${rad || 5}">${esc(hodnota || '')}</textarea></label>${DOLE(tlac)}`, { nazev, fokus: 'textarea', uloz: f => { const v = f.t.value.trim(); if (!v) { tost('Ještě něco napiš'); return; } zavriList(); hotovo(v); } });
+}
+const DELKY = [15, 30, 45, 60, 90, 120, 180, 240];
+function upravUkol(id, kam) {
+  const t = uk(id); if (!t) return;
+  let min = t.duration_min || 30;
+  const lide = [...new Set(S.ukoly.map(x => x.owner).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'cs'));
+  const dd = [['Dnes', dnes()], ['Zítra', zaDni(1)], ['Za týden', zaDni(7)], ['Bez termínu', '']];
+  otevriList(`<h2>Upravit úkol</h2>
+    <label class="pop">Název úkolu<textarea class="pole" name="title" rows="3">${esc(t.title)}</textarea></label>
+    <label class="pop">Řešitel<input class="pole" name="owner" list="lide" autocomplete="off" value="${esc(t.owner || '')}"></label><datalist id="lide">${lide.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
+    <div class="dva"><label class="pop">Termín<input class="pole" type="date" name="due_date" value="${esc(t.due_date || '')}"></label><label class="pop">Čas (nepovinný)<input class="pole" type="time" name="due_time" value="${esc((t.due_time || '').slice(0, 5))}"></label></div>
+    <div class="moz" id="u-dny">${dd.map(([n, v]) => `<button type="button" data-den="${v}">${n}</button>`).join('')}</div>
+    <div class="pop" style="margin-top:14px;font-size:14px;color:var(--t2)">Doba trvání</div>
+    <div class="moz" id="u-min" role="group" aria-label="Doba trvání">${[...new Set([...DELKY, min])].sort((a, b) => a - b).map(m => `<button type="button" data-min="${m}" aria-pressed="${m === min}">${minTxt(m)}</button>`).join('')}</div>
+    <label class="pop">Důležitost<select class="pole" name="priority"><option value="">neurčená</option>${[1, 2, 3, 4, 5].map(p => `<option value="${p}" ${+t.priority === p ? 'selected' : ''}>${p}, ${PRIO[p]}</option>`).join('')}</select></label>
+    ${DOLE('Uložit')}`, { nazev: 'Upravit úkol', fokus: kam ? `[name=${kam}]` : null, uloz: async f => {
+    const z = { title: f.title.value.trim(), owner: f.owner.value.trim(), due_date: f.due_date.value || null, due_time: f.due_time.value || null, duration_min: min };
+    if (!z.title) { tost('Název nesmí být prázdný'); return; }
+    const pr = f.priority.value ? +f.priority.value : null; if (pr !== (t.priority || null)) z.priority = f.priority.value;
+    const pred = { title: t.title, owner: t.owner, due_date: t.due_date, due_time: t.due_time, duration_min: t.duration_min, priority: t.priority };
+    Object.assign(t, z, { priority: pr }); if (t._pred) Object.assign(t._pred, { due_date: z.due_date, due_time: z.due_time, duration_min: z.duration_min });
+    zavriList(); kresli(); tost('Uloženo');
+    zapis(() => ulozUkol(id, z), e => { Object.assign(t, pred); kresli(); tost('Úprava se neuložila: ' + e.message); });
+  } });
+  $('u-dny').onclick = e => { const b = e.target.closest('[data-den]'); if (b) document.querySelector('#zast [name=due_date]').value = b.dataset.den; };
+  $('u-min').onclick = e => { const b = e.target.closest('[data-min]'); if (!b) return; min = +b.dataset.min; for (const x of $('u-min').children) x.setAttribute('aria-pressed', x === b); };
+}
+
+/* ---------- fronta karet ---------- */
+const M_ZIVE = ['nove', 'chyba', 'vyrizeno_v_gmailu'];
+const mailyKarty = () => ((S.maily && S.maily.items) || []).filter(i => M_ZIVE.includes(i.status) && !(i.category === 'nejiste' && i.status === 'vyrizeno_v_gmailu'));
+const infoKarty = () => ((S.maily && S.maily.info) || []).filter(b => !b.read_at);
+const logBehy = () => { const g = new Map(); for (const l of (S.maily && S.maily.logs) || []) { const k = l.run_id || 'x'; if (!g.has(k)) g.set(k, []); g.get(k).push(l); } return g; };
+const dotazyOtevr = () => ((S.dotazy && S.dotazy.questions) || []).filter(q => q.status === 'open');
+/* naléhavost: 0 po termínu, 1 dnes a maily, 2 důležité, 3 do týdne, 4 ostatní */
+function sestav(druh) {
+  if (druh === 'uklid') return S.ukoly.filter(t => opravdu(t) && moje(t) && poTerminu(t)).sort((a, b) => a.due_date.localeCompare(b.due_date) || (a.created_at || '').localeCompare(b.created_at || '')).map(t => ({ k: 't:' + t.id, n: 0 }));
+  const D = dnes(), T = zaDni(7), v = [];
+  for (const t of S.ukoly) if (t.status === 'navrzeny') v.push({ k: 't:' + t.id, n: !t.due_date ? (+t.priority === 1 ? 2 : 4) : t.due_date < D ? 0 : t.due_date === D ? 1 : (+t.priority === 1 ? 2 : t.due_date <= T ? 3 : 4), s: (S.nahr[t.source_recording_id] || {}).recorded_at || t.created_at || '', d: t.due_date || '9', g: t.source_recording_id || t.id });
+  for (const i of mailyKarty()) v.push({ k: 'm:' + i.id, n: (i.priority || 3) <= 2 ? 0 : 1, s: i.received_at || '', d: '0', g: i.id });
+  for (const q of dotazyOtevr()) v.push({ k: 'q:' + q.id, n: (q.priority || 3) <= 2 ? 2 : 4, s: q.created_at || '', d: '9', g: q.id });
+  for (const b of infoKarty()) v.push({ k: 'i:' + b.id, n: 4, s: b.created_at || '', d: '9', g: b.id });
+  for (const [r, L] of logBehy()) if (L.some(l => !l.verdict)) v.push({ k: 'l:' + r, n: 4, s: L[0].created_at || '', d: '9', g: r });
+  return v.sort((a, b) => a.n - b.n || b.s.localeCompare(a.s) || a.g.localeCompare(b.g) || a.d.localeCompare(b.d));
+}
+function vec(k) {
+  const id = k.slice(2);
+  if (k[0] === 't') return uk(id);
+  if (k[0] === 'm') return ((S.maily && S.maily.items) || []).find(x => x.id === id);
+  if (k[0] === 'q') return ((S.dotazy && S.dotazy.questions) || []).find(x => x.id === id);
+  if (k[0] === 'i') return ((S.maily && S.maily.info) || []).find(x => x.id === id);
+  return logBehy().get(id);
+}
+const zdrojTxt = t => zMailu(t) ? 'Z e-mailu, ' + DM(t.created_at) : ((n => n ? (n.title || 'Nahrávka') + ', ' + DM(n.recorded_at) : 'Přidáno ' + DM(t.created_at))(S.nahr[t.source_recording_id]));
+const blokZbytek = t => zMailu(t) || !t.source_recording_id ? [] : S.ukoly.filter(x => x.id !== t.id && x.status === 'navrzeny' && x.source_recording_id === t.source_recording_id && !zMailu(x));
+
+/* ---------- kolo ---------- */
+const NA_KOLO = 12;
+let K = null;
+const klid = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+function noveKolo(druh) {
+  const f = sestav(druh);
+  K = { druh, ids: f.slice(0, NA_KOLO).map(x => x.k), kroky: [], doba: 0, od: Date.now(), posl: 0, det: false };
+}
+const kPos = () => K.kroky.length;
+const kKonec = () => kPos() >= K.ids.length;
+function doplnKolo() { if (K.ids.length >= NA_KOLO) return; const mam = new Set(K.ids); for (const x of sestav(K.druh)) { if (K.ids.length >= NA_KOLO) break; if (!mam.has(x.k)) K.ids.push(x.k); } }
+/* p: {barva, text, api, zpetApi, mistne, vrat, pocet, minuty} */
+function rozhodni(p) {
+  if (!K || kKonec()) return;
+  const ted = Date.now(); K.doba += Math.min(ted - K.od, 90000); K.od = ted;
+  const krok = { ...p, k: K.ids[kPos()], pocet: p.pocet || 1 };
+  krok.mistne(); K.kroky.push(krok); K.det = false;
+  K.ids = K.ids.filter((k, n) => n < K.kroky.length || jeZive(k)); doplnKolo();
+  const moje = K;
+  zapis(async () => { await krok.api(); krok.ok = true; }, e => {
+    krok.selhal = true; if (krok.vraceno) return; krok.vrat();
+    if (K === moje) { const x = K.kroky.indexOf(krok); K.kroky.splice(x, 1); K.ids.splice(x, 1); K.ids.splice(kPos(), 0, krok.k); }
+    tost('Neuložilo se to: ' + e.message + '. Karta se vrátila.'); kresli();
+  });
+  kresliKolo();
+}
+function vratit() {
+  if (!K || !K.kroky.length) return;
+  const krok = K.kroky.pop(); krok.vraceno = true; krok.vrat(); K.det = false; K.od = Date.now();
+  zapis(async () => { if (!krok.selhal) await krok.zpetApi(); }, e => { krok.mistne(); tost('Vrátit už to nejde: ' + e.message); if (K) { K.ids = K.ids.filter((k, n) => n < kPos() || jeZive(k)); } kresli(); });
+  kresliKolo();
+}
+function jeZive(k) {
+  const v = vec(k); if (!v) return false;
+  if (k[0] === 't') return K.druh === 'uklid' ? opravdu(v) && poTerminu(v) : v.status === 'navrzeny';
+  if (k[0] === 'm') return M_ZIVE.includes(v.status);
+  if (k[0] === 'q') return v.status === 'open';
+  if (k[0] === 'i') return !v.read_at;
+  return v.some(l => !l.verdict);
+}
+const kTed = () => K && !kKonec() ? K.ids[kPos()] : null;
+function uKrok(seznam, volba, z) {
+  const s = seznam.map(t => ({ t, pred: snimek(t), z: z || ROZH[volba].z(t) }));
+  return { barva: volba, pocet: s.length,
+    minuty: volba === 'schvaleno' ? s.reduce((a, x) => { const d = { ...x.t, ...x.z }; return a + (jeJNO(d.owner) && d.due_date >= dnes() ? d.duration_min || 30 : 0); }, 0) : 0,
+    mistne: () => s.forEach(x => { if (!uk(x.t.id)) S.ukoly.push(x.t); mistne(x.t, x.z); }), vrat: () => s.forEach(x => { if (!uk(x.t.id)) S.ukoly.push(x.t); Object.assign(x.t, x.pred); }),
+    api: async () => { for (const x of s) await ulozUkol(x.t.id, x.z); }, zpetApi: async () => { for (const x of s) await ulozUkol(x.t.id, x.pred); } };
+}
+function stavKrok(o, barva, novy, telo, zpet, fn) {
+  const pred = { ...o };
+  return { barva, mistne: () => Object.assign(o, novy), vrat: () => { for (const k of Object.keys(novy)) o[k] = pred[k]; }, api: () => api(fn, telo), zpetApi: () => api(fn, zpet) };
+}
+const mKrok = (i, barva, status, telo) => stavKrok(i, barva, { status, ...(telo.body != null && telo.action === 'm_send' ? { final_body: telo.body } : {}), ...(telo.delegate_email ? { delegate_email: telo.delegate_email, delegate_to: telo.delegate_to, delegate_body: telo.body, final_body: telo.body } : {}), ...(telo.text ? { jno_note: telo.text } : {}) }, { id: i.id, ...telo }, { action: 'm_undo', id: i.id }, 'asist-maily');
+const qKrok = (q, barva, akce, text) => stavKrok(q, barva, { status: akce === 'rq_answer' ? 'answered' : 'dismissed', answer_text: text || null }, { action: akce, id: q.id, answer_text: text || '' }, { action: 'rq_reopen', id: q.id }, 'asist-triaz');
+const mText = i => i.edit_body != null ? i.edit_body : (i.draft_body || '');
+const mDel = i => i.category === 'delegace' && !i._odpovim || !!i._deleguju;
+const qMoz = q => { let o = q.options; if (typeof o === 'string') { try { o = JSON.parse(o); } catch(_) { o = null; } } return Array.isArray(o) ? o.map(String) : []; };
+
+/* akce tlačítek na kartě */
+const KA = {
+  volba(b) { const t = vec(kTed()); if (t) rozhodni(uKrok([t], b.dataset.v)); },
+  uprav(b) { upravUkol(kTed().slice(2), b.dataset.p); },
+  blok() {
+    const t = vec(kTed()), L = [t, ...blokZbytek(t)], jdi = () => { zavriList(); rozhodni(uKrok(L, 'schvaleno')); };
+    if (matchMedia('(min-width:1000px)').matches) return jdi();
+    otevriList(`<h2>Schválit celý blok</h2><p class="m">${esc(zdrojTxt(t))}</p><div style="margin-top:10px">${L.map(x => `<div class="r" style="min-height:0;padding:11px 0"><span>${esc(x.title)}<span class="m">${esc(kdoTxt(x.owner))}, ${esc(kdyTxt(x))}</span></span></div>`).join('')}</div>${DOLE('✓ Schválit ' + L.length + ' ' + plu(L.length, 'úkol', 'úkoly', 'úkolů'))}`, { nazev: 'Schválit celý blok', uloz: jdi });
+  },
+  plati() {
+    const t = vec(kTed()), d = new Date(), po = (8 - d.getDay()) % 7 || 7;
+    otevriList(`<h2>Na kdy to přesunout?</h2><p class="m">${esc(t.title)}</p><div class="moz" style="margin-top:16px">${[['Dnes', dnes()], ['Zítra', zaDni(1)], ['Příští pondělí', zaDni(po)], ['Za dva týdny', zaDni(14)], ['Za měsíc', zaDni(30)], ['Bez termínu', '']].map(([n, v]) => `<button type="button" data-den="${v}">${n}</button>`).join('')}</div><label class="pop">Jiný den<input class="pole" type="date" name="den" min="${dnes()}"></label>${DOLE('Přesunout')}`, { nazev: 'Nový termín', uloz: f => { const v = f.den.value; if (!v || v < dnes()) { tost('Vyber den'); return; } nas(v); } });
+    const nas = v => { zavriList(); rozhodni({ ...uKrok([t], 'schvaleno', { due_date: v || null, ...(v ? {} : { due_time: null }) }) }); };
+    document.querySelector('#zast .moz').onclick = e => { const b = e.target.closest('[data-den]'); if (b) nas(b.dataset.den); };
+  },
+  mPoslat() { const i = vec(kTed()), txt = mText(i).trim(); if (!txt) { tost('Odpověď je prázdná, napiš ji nejdřív'); return KA.mUprav(); } rozhodni(mKrok(i, 'schvaleno', 'k_odeslani', { action: 'm_send', body: txt, reply_all: !!i.reply_all })); },
+  mPredat() { const i = vec(kTed()); if (!i.delegate_email) return KA.mKomu(); rozhodni(mKrok(i, 'schvaleno', 'k_delegaci', { action: 'm_delegate', delegate_email: i.delegate_email, delegate_to: i.delegate_to || i.delegate_email, body: i.delegate_body || '' })); },
+  mArchiv() { rozhodni(mKrok(vec(kTed()), 'hotovo', 'k_archivaci', { action: 'm_archive' })); },
+  mNe() { rozhodni(mKrok(vec(kTed()), 'zamitnuto', 'k_archivaci', { action: 'm_dismiss' })); },
+  mPokyn() { const i = vec(kTed()); textList('Pokyn pro AI', 'Co má AI s tímhle e-mailem udělat? Třeba „odmítni slušně“ nebo „navrhni termín příští týden“.', '', 'Předat AI', v => rozhodni(mKrok(i, 'nekdy', 'odpovezeno', { action: 'm_answer', text: v, ...(mDel(i) ? {} : { body: mText(i) }) }))); },
+  mMoz(b) { const i = vec(kTed()); rozhodni(mKrok(i, 'schvaleno', 'odpovezeno', { action: 'm_answer', text: b.dataset.t })); },
+  mJinak() { const i = vec(kTed()); textList('Odpovědět jinak', i.question || 'Co s tímhle?', '', 'Odpovědět', v => rozhodni(mKrok(i, 'schvaleno', 'odpovezeno', { action: 'm_answer', text: v }))); },
+  mSam() { const i = vec(kTed()); i._odpovim = true; i._deleguju = false; kresliKartu(); },
+  mUprav() {
+    const i = vec(kTed());
+    otevriList(`<h2>Upravit odpověď</h2><p class="m">Komu: ${esc(i.reply_to || i.from_email)}</p><textarea class="pole" name="t" rows="12" aria-label="Text odpovědi">${esc(mText(i))}</textarea>${i.edit_body != null && i.draft_body ? '<button type="button" class="txt" id="m-puv">Vrátit návrh od AI</button>' : ''}${DOLE('Uložit')}`, { nazev: 'Upravit odpověď', fokus: 'textarea', uloz: f => { const v = f.t.value; zavriList(); if (v === mText(i)) return; const pred = i.edit_body; i.edit_body = v; kresliKartu(); zapis(() => api('asist-maily', { action: 'm_save_edit', id: i.id, body: v }), e => { i.edit_body = pred; kresli(); tost('Text se neuložil: ' + e.message); }); } });
+    if ($('m-puv')) $('m-puv').onclick = () => { document.querySelector('#zast textarea').value = i.draft_body; };
+  },
+  mKomu() {
+    const i = vec(kTed()), lide = ((S.maily && S.maily.people) || []).filter(p => p.canonical !== 'JNO' && p.email), zna = lide.some(p => p.email === i.delegate_email);
+    otevriList(`<h2>Komu to předat</h2><label class="pop">Kdo<select class="pole" name="kdo"><option value="">Vyber</option>${lide.map(p => `<option value="${esc(p.email)}" ${p.email === i.delegate_email ? 'selected' : ''}>${esc(p.canonical)}, ${esc(p.email)}</option>`).join('')}<option value="__" ${i.delegate_email && !zna ? 'selected' : ''}>jiný e-mail</option></select></label><label class="pop" id="m-jin" ${i.delegate_email && !zna ? '' : 'hidden'}>E-mail<input class="pole" type="email" name="jiny" value="${esc(zna ? '' : i.delegate_email || '')}"></label><label class="pop">Text nad přeposlaný e-mail<textarea class="pole" name="t" rows="8">${esc(i.delegate_body || '')}</textarea></label>${DOLE('Hotovo')}`, { nazev: 'Komu to předat', uloz: f => {
+      const em = (f.kdo.value === '__' ? f.jiny.value : f.kdo.value).trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { tost('Vyber komu, nebo doplň e-mail'); return; }
+      const p = lide.find(x => x.email === em); Object.assign(i, { delegate_email: em, delegate_to: p ? p.canonical : em, delegate_body: f.t.value.trim(), _deleguju: true, _odpovim: false }); zavriList(); kresliKartu(); } });
+    document.querySelector('#zast [name=kdo]').onchange = e => { $('m-jin').hidden = e.target.value !== '__'; };
+  },
+  qAno() { const q = vec(kTed()); rozhodni(qKrok(q, 'schvaleno', 'rq_answer', q.suggestion)); },
+  qMoz(b) { rozhodni(qKrok(vec(kTed()), 'schvaleno', 'rq_answer', b.dataset.t)); },
+  qJinak() { const q = vec(kTed()); textList('Odpověď', q.question, '', 'Odpovědět', v => rozhodni(qKrok(q, 'schvaleno', 'rq_answer', v))); },
+  qNe() { rozhodni(qKrok(vec(kTed()), 'zamitnuto', 'rq_dismiss', '')); },
+  iPrecteno() { const b = vec(kTed()); rozhodni(stavKrok(b, 'hotovo', { read_at: new Date().toISOString() }, { action: 'm_info_read', id: b.id }, { action: 'm_info_unread', id: b.id }, 'asist-maily')); },
+  lOk() { const L = vec(kTed()).filter(l => !l.verdict), ids = L.map(l => l.id); rozhodni({ barva: 'hotovo', mistne: () => L.forEach(l => { l.verdict = 'ok'; }), vrat: () => L.forEach(l => { l.verdict = null; }), api: async () => { if (ids.length) await api('asist-maily', { action: 'm_log_ok', ids }); }, zpetApi: async () => { for (const id of ids) await api('asist-maily', { action: 'm_log_reset', id }); } }); },
+  detail() { K.det = !K.det; kresliKartu(true); },
+  vratit,
+  zavri() { location.hash = K && K.druh === 'uklid' ? 'ukoly' : 'dnes'; },
+  dalsi() { noveKolo(K.druh); $('kolo').remove(); kresliKolo(); },
+  staci() { const u = K.druh === 'uklid'; K = null; location.hash = u ? 'ukoly' : 'dnes'; },
+};
+
+function kartaHtml(k, det) {
+  const v = vec(k);
+  if (k[0] === 't') {
+    const uklid = K.druh === 'uklid', vek = dniOd(v.created_at), p = projekt(v.project_id);
+    const dal = [v.priority && +v.priority <= 2 ? 'Důležité: ' + PRIO[v.priority] : '', p ? 'Projekt ' + p.name : '', vek >= 7 ? `Leží ${vek} dní` : '', v.quick ? 'Patnáctiminutovka' : ''].filter(Boolean);
+    const dlouhy = v.detail && v.detail.length > 150;
+    return { zdroj: zdrojTxt(v), potom: uklid ? 'Platí to ještě?' : coDal(v), telo: `
+      ${poTerminu(v) ? `<div class="kerb">${zpozdeni(v)}</div>` : v.due_date === dnes() ? '<div class="kerb">Termín je dnes</div>' : ''}${nadpis(v.title)}
+      ${v.detail ? `<p class="k-proc${det ? '' : ' zkr'}">${esc(v.detail)}</p>` : ''}
+      ${det && v.source_quote ? `<p class="k-proc cit">„${esc(v.source_quote.replace(/^✉️?\s*/, ''))}“</p>` : ''}${det && dal.length ? `<p class="k-proc">${dal.map(esc).join('. ')}.</p>` : ''}
+      ${dlouhy || v.source_quote || dal.length ? `<button class="txt" data-k="detail">${det ? 'Skrýt podrobnosti' : 'Podrobnosti'}</button>` : ''}`,
+      pata: `<div class="k-udaje"><button data-k="uprav" data-p="owner" aria-label="Změnit, kdo to udělá"><span>Kdo</span><b>${esc(kdoTxt(v.owner))}</b></button><button data-k="uprav" data-p="due_date" aria-label="Změnit termín"><span>Kdy</span><b>${esc(kdyTxt(v))}</b></button><button data-k="uprav" data-p="duration_min" aria-label="Změnit délku"><span>Potrvá</span><b>${minTxt(v.duration_min)}</b></button></div>`,
+      tl: `<div class="sest"><button class="b-e" data-k="uprav" data-p="title" aria-label="Upravit"><b>✎</b><span>Upravit</span><small>1</small></button>${['schvaleno', 'hotovo', 'ctvrt', 'nekdy', 'zamitnuto'].map((r, n) => { const R = ROZH[r], pl = uklid && r === 'schvaleno', sl = pl ? 'Platí' : uklid && r === 'zamitnuto' ? 'Zrušit' : R.slovo; return `<button class="${R.b}" ${pl ? 'data-k="plati"' : `data-k="volba" data-v="${r}"`} aria-label="${r === 'ctvrt' ? '15 minut' : sl}"><b class="${r === 'hotovo' ? 'dd' : ''}">${R.znak}</b><span>${sl}</span><small>${n + 2}</small></button>`; }).join('')}</div>${!uklid && blokZbytek(v).length ? `<button class="k-blok" data-k="blok">✓ Schválit celý blok, ${blokZbytek(v).length + 1} ${plu(blokZbytek(v).length + 1, 'úkol', 'úkoly', 'úkolů')}</button>` : ''}`,
+      bok: `${v.detail ? `<h2>Co zaznělo</h2><p style="white-space:pre-wrap">${esc(v.detail)}</p>` : ''}${v.source_quote ? `<p class="cit" style="color:var(--t2)">„${esc(v.source_quote.replace(/^✉️?\s*/, ''))}“</p>` : ''}${dal.length ? `<p class="m">${dal.map(esc).join('. ')}.</p>` : ''}${!uklid && blokZbytek(v).length ? `<h2>Ze stejné nahrávky</h2>${blokZbytek(v).map(x => `<div class="rp">${esc(x.title)}</div>`).join('')}<button class="velke" data-k="blok">✓ Schválit celý blok, ${blokZbytek(v).length + 1} ${plu(blokZbytek(v).length + 1, 'úkol', 'úkoly', 'úkolů')}</button>` : ''}` };
+  }
+  if (k[0] === 'm') {
+    const kdo = v.from_name || v.from_email || '?', del = mDel(v), nej = v.category === 'nejiste', uk_ = v.task_id && S.maily.tasks && S.maily.tasks[v.task_id];
+    const pozn = [v.new_activity ? 'Ve vlákně přibyla nová zpráva.' : '', v.status === 'vyrizeno_v_gmailu' ? 'Už jsi odpověděl v Gmailu, stačí archivovat.' : '', uk_ ? `K e-mailu patří úkol „${uk_.title}“.` : ''].filter(Boolean);
+    const kontext = `${v.context_md ? md(v.context_md) : ''}${v.gmail_url ? `<p style="margin:12px 0"><a href="${esc(v.gmail_url)}" target="_blank" rel="noopener">Otevřít v Gmailu</a></p>` : ''}`;
+    const R = nej ? [[['✓ Odpovědět', 'mJinak', 'b-ok'], ['Jen archivovat', 'mArchiv', 'b-e']]]
+      : del ? [[['✓ Předat', 'mPredat', 'b-ok'], ['Jen archivovat', 'mArchiv', 'b-e']], [['Pokyn pro AI', 'mPokyn', 'b-n'], ['Odpovím sám', 'mSam', 'b-e'], ['Komu a text', 'mKomu', 'b-e']]]
+      : [[['✓ Odeslat', 'mPoslat', 'b-ok'], ['Jen archivovat', 'mArchiv', 'b-e']], [['Pokyn pro AI', 'mPokyn', 'b-n'], ['→ Delegovat', 'mKomu', 'b-v'], ['✗ Neodpovídat', 'mNe', 'b-z']]];
+    return { zdroj: 'E-mail, ' + casTxt(v.received_at), potom: nej ? 'AI to zpracuje při dalším běhu' : 'Odejde do 15 minut, do té doby jde vrátit', telo: `
+      ${v.status === 'chyba' ? `<div class="kerb">Odeslání se nepovedlo: ${esc(v.bot_error || 'neznámá chyba')}</div>` : ''}${nadpis(kdo + ': ' + (v.subject || 'bez předmětu'))}
+      ${v.summary ? `<p class="k-proc">${esc(v.summary)}</p>` : ''}${pozn.map(p => `<p class="k-proc">${esc(p)}</p>`).join('')}${v.jno_note ? `<p class="k-proc">Tvůj pokyn: ${esc(v.jno_note)}</p>` : ''}
+      ${nej ? `<div class="k-navrh"><div class="m">AI se ptá</div><div class="box">${esc(v.question || 'Co s tímhle?')}</div></div>${qMoz(v).length ? `<div class="moz">${qMoz(v).map(o => `<button data-k="mMoz" data-t="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : ''}`
+        : del ? `<div class="k-navrh"><div class="m">Předat: ${esc(v.delegate_to || 'zatím nikdo nevybrán')}${v.delegate_email && v.delegate_email !== v.delegate_to ? ', ' + esc(v.delegate_email) : ''}</div><div class="box">${esc(v.delegate_body || 'Bez průvodního textu')}</div></div>`
+        : `<div class="k-navrh"><div class="m">${v.edit_body != null ? 'Tvoje odpověď' : 'Navržená odpověď'} pro ${esc(v.reply_to || v.from_email)}</div><div class="box">${esc(mText(v) || 'Zatím prázdná')}</div><button class="txt" data-k="mUprav">✎ Upravit text</button>${v.reply_cc ? `<label class="zas"><input type="checkbox" id="m-vsem" ${v.reply_all ? 'checked' : ''}> Odpovědět i ostatním: ${esc(v.reply_cc)}</label>` : ''}</div>`}
+      ${v.context_md || v.gmail_url ? `<button class="txt" data-k="detail">${det ? 'Skrýt souvislosti' : 'Souvislosti'}</button>${det ? kontext : ''}` : ''}`, pata: '', tl: rady(R), bok: kontext ? '<h2>Souvislosti</h2>' + kontext : '' };
+  }
+  if (k[0] === 'q') {
+    const n = ((S.dotazy && S.dotazy.recordings) || []).find(r => r.recording_id === v.recording_id), moz = qMoz(v).filter(o => o !== v.suggestion);
+    return { zdroj: 'Dotaz k nahrávce' + (n ? ', ' + DM(n.recorded_at) : ''), potom: 'Odpověď zapracuje nejbližší běh asistenta', telo: `${nadpis(v.question)}${v.context ? `<p class="k-proc">${esc(v.context)}</p>` : ''}
+      ${v.suggestion ? `<div class="k-navrh"><div class="m">Asistent si myslí</div><div class="box">${esc(v.suggestion)}</div></div>` : ''}${moz.length ? `<div class="moz">${moz.map(o => `<button data-k="qMoz" data-t="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : ''}`, pata: '',
+      tl: rady([v.suggestion ? [['✓ Ano, takhle', 'qAno', 'b-ok']] : [['✓ Odpovědět', 'qJinak', 'b-ok']], [...(v.suggestion ? [['Odpovědět jinak', 'qJinak', 'b-n']] : []), ['✗ Zahodit', 'qNe', 'b-z']]]), bok: n && n.summary_md ? `<h2>${esc(n.title || 'Nahrávka')}</h2>` + md(n.summary_md) : '' };
+  }
+  if (k[0] === 'i') {
+    const per = v.period_from ? (v.period_from === v.period_to ? DM(v.period_from) : DM(v.period_from) + ' až ' + DM(v.period_to)) : '';
+    return { zdroj: 'Pro info' + (per ? ', ' + per : ''), potom: 'Nic dalšího se nestane', telo: `${nadpis(v.title)}${infoTelo(v)}`, pata: '', tl: rady([[['✓ Přečteno', 'iPrecteno', 'b-ok']]]), bok: '' };
+  }
+  const O = v.filter(l => l.verdict !== 'ok');
+  return { zdroj: 'Co AI udělala sama', potom: 'Opravy si AI zapamatuje', telo: `${nadpis(`AI vyřídila ${O.length} ${plu(O.length, 'e-mail', 'e-maily', 'e-mailů')} bez tebe`)}<p class="k-proc">Projdi je. Když něco skončilo jinde, než mělo, vyber správné místo.</p><div style="margin-top:12px">${O.map(logRadek).join('')}</div>`, pata: '', tl: rady([[['✓ Všechno v pořádku', 'lOk', 'b-ok']]]), bok: '' };
+}
+const nadpis = s => `<h2 class="${s.length > 125 ? 'mal' : s.length > 72 ? 'st' : ''}">${esc(nbsp(s))}</h2>`;
+const rady = R => R.map(r => `<div class="k-rada">${r.map(([t, k, b]) => `<button class="${b}" data-k="${k}">${t}</button>`).join('')}</div>`).join('');
+const infoTelo = b => `${b.kind === 'doklady' && b.doklady_count != null ? `<p class="k-proc">Ve složce Doklady je teď ${b.doklady_count} e-mailů.</p>` : ''}${b.note ? `<p class="k-proc">${esc(b.note.split(/\s*\|\s*/).filter(Boolean).join('\n'))}</p>` : ''}<div style="margin-top:10px">${(b.rows || []).map(r => `<div class="r" style="align-items:flex-start"><span><b>${esc(r.typ || '')}</b>${r.pocet != null && r.pocet !== '' ? ', ' + esc(r.pocet) : ''}<span class="m">${esc(r.detail || '')}</span></span></div>`).join('')}</div>`;
+const M_KAM = { archiv: 'Archiv', doklady: 'Doklady', todo: 'TO DO', inbox: 'Doručená' }, M_CO = { archiv: 'do Archivu', doklady: 'do Dokladů', todo: 'do TO DO', vyrizeno: 'vyřízeno', nejiste: 'nejisté' };
+function logRadek(l) {
+  const stav = l.verdict === 'ok' ? '<span class="m limet">v pořádku</span>' : l.verdict === 'spatne' ? `<span class="m">mělo být: ${M_KAM[l.correct_to] || ''}, ${l.revert_status === 'presunuto' ? 'přesunuto' : l.revert_status === 'chyba' ? 'přesun se nepovedl' : 'přesune se do 15 minut'}</span>${l.revert_status !== 'presunuto' ? `<button type="button" class="txt" data-a="logZrus" data-id="${l.id}">Zrušit opravu</button>` : ''}`
+    : `<select class="pole" style="min-height:44px;padding:8px 34px 8px 12px;font-size:15px" data-log="${l.id}" aria-label="Kam to mělo přijít"><option value="">Mělo přijít jinam…</option>${['todo', 'doklady', 'archiv', 'inbox'].filter(x => x !== l.action).map(x => `<option value="${x}">${M_KAM[x]}</option>`).join('')}</select>`;
+  return `<div class="r" style="display:block;padding:12px 0"><b>${esc(l.from_name || l.from_email || 'Neznámý odesílatel')}</b>, ${M_CO[l.action] || esc(l.action)}<div style="margin:2px 0">${l.gmail_url ? `<a href="${esc(l.gmail_url)}" target="_blank" rel="noopener">${esc(l.subject || 'bez předmětu')}</a>` : esc(l.subject || 'bez předmětu')}</div>${l.info ? `<div class="m">${esc(l.info)}</div>` : ''}${l.reason ? `<div class="m">Proč: ${esc(l.reason)}</div>` : ''}<div style="margin-top:6px">${stav}</div></div>`;
+}
+
+/* ---------- vykreslení kola ---------- */
+const okruh = (w, h, y0) => { const a = w * .62, b = w * .382, y = y0 || 0, H = h + y; return `M60 ${y + 14}H${a - 27}C${a + 1} ${y + 14} ${a - 1} ${y + 46} ${a + 27} ${y + 46}H${w - 50}A34 34 0 0 1 ${w - 16} ${y + 80}V${H - 48}A34 34 0 0 1 ${w - 50} ${H - 14}H${b + 27}C${b - 1} ${H - 14} ${b + 1} ${H - 46} ${b - 27} ${H - 46}H50A34 34 0 0 1 16 ${H - 80}V${y + 58}A44 44 0 0 1 60 ${y + 14}Z`; };
+const useky = (d, kroky, n, sila) => kroky.map((s, x) => `<path d="${d}" pathLength="${n * 10}" style="stroke:var(--s-${s.barva})" stroke-width="${sila}" stroke-dasharray="8.9 ${n * 10 - 8.9}" stroke-dashoffset="${-(x * 10 + .55)}"/>`).join('');
+const nazevKarty = k => { const v = vec(k); return !v ? '' : k[0] === 't' ? v.title : k[0] === 'm' ? (v.from_name || v.from_email || '') + ': ' + (v.subject || '') : k[0] === 'q' ? v.question : k[0] === 'i' ? v.title : 'Co AI udělala sama'; };
+function kresliKolo() {
+  if (!K) noveKolo(location.hash === '#uklid' ? 'uklid' : 'triaz');
+  let e = $('kolo');
+  if (!e) { e = document.createElement('main'); e.id = 'kolo'; document.body.append(e); document.body.style.overflow = 'hidden'; }
+  $('app').inert = true;
+  if (!K.ids.length) { e.className = 'konec'; e.innerHTML = `<div class="cil"><h1>${nacita ? 'Načítám…' : 'Čistý stůl'}</h1><p style="margin:12px 0 0;color:var(--t2)">${nacita ? '' : K.druh === 'uklid' ? 'Žádný tvůj úkol není po termínu.' : 'Nic nečeká na tvoje rozhodnutí. Nové karty přibudou s další nahrávkou nebo e-mailem.'}</p>${nacita ? '' : '<button class="velke" data-k="staci">Zpět</button>'}</div>`; return; }
+  if (kKonec()) return kresliCil(e);
+  if (!$('draha')) {
+    e.className = '';
+    e.innerHTML = `<div class="k-hl"><h1 id="k-nad"></h1><button class="ik" data-k="zavri" aria-label="Zavřít kolo"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button></div>
+      <aside class="k-bok k-lev" id="k-lev" aria-label="Karty v tomhle kole"></aside>
+      <section id="draha"><svg id="k-svg" fill="none" role="img"></svg><div class="k-por" id="k-por"></div><div class="k-zdr" id="k-zdr"></div><div id="k-karta"></div><div class="k-pot" id="k-pot"></div><button class="k-vr" data-k="vratit"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.500L3 7l3.500 3.500M3 7h7.500a4 4 0 0 1 0 8H7"/></svg>Vrátit</button></section>
+      <div class="k-tl" id="k-tl"></div><aside class="k-bok k-pra" id="k-pra" aria-label="Podrobnosti"></aside>`;
+  }
+  kresliKartu(); kresliDrahu();
+}
+function kresliDrahu() {
+  const s = $('k-svg'); if (!s) return;
+  const w = s.parentNode.clientWidth, h = s.parentNode.clientHeight, n = K.ids.length, i = kPos(), key = [w, h, n].join();
+  if (s.dataset.key !== key) {
+    const d = okruh(w, h); s.dataset.key = key; s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const sv = (o, x) => `<path class="sv" d="${d}" pathLength="${n * 10}" style="stroke:var(--sv);stroke-opacity:${o};stroke-dashoffset:${-(i * 10 + 5)};${klid() ? '' : 'transition:stroke-dashoffset .42s cubic-bezier(.2,.8,.2,1)'}" stroke-width="${x}" stroke-linecap="round" stroke-dasharray="0.01 ${n * 10 - .01}"/>`;
+    s.innerHTML = `<path d="${d}" style="stroke:var(--dr)" stroke-width="10"/><g id="k-us"></g>${sv(.16, 34)}${sv(1, 18)}<path d="M60 4V24" style="stroke:var(--sv)" stroke-width="3"/>`;
+    s.dataset.d = d;
+  }
+  s.setAttribute('aria-label', `${i} z ${n} rozhodnuto`);
+  $('k-us').innerHTML = useky(s.dataset.d, K.kroky, n, 10);
+  for (const p of s.querySelectorAll('.sv')) p.style.strokeDashoffset = -(i * 10 + 5);
+}
+function kresliKartu(bezAnimace) {
+  if (!K || !$('draha')) return kresliKolo();
+  const k = kTed(); if (!k) return kresliKolo();
+  let c; try { c = kartaHtml(k, K.det); } catch(x) { console.error('Karta nejde vykreslit', k, x); c = { zdroj: '', potom: '', telo: nadpis(nazevKarty(k) || 'Karta bez textu') + '<p class="k-proc">Tahle karta je špatně uložená a nejde zobrazit celá. Ostatní fungují dál.</p>', pata: '', tl: rady([[['Přeskočit', 'preskoc', 'b-e']]]), bok: '' }; }
+  const n = K.ids.length, i = kPos(), byl = bezAnimace && $('k-karta').querySelector('.k-tel'), sc = byl ? byl.scrollTop : 0;
+  $('k-nad').textContent = K.druh === 'uklid' ? 'Úklidové kolo' : horiK(k) ? 'Co hoří' : 'Na řadě';
+  $('k-por').textContent = `${i + 1} z ${n}`; $('k-zdr').textContent = c.zdroj; $('k-pot').textContent = c.potom;
+  $('k-karta').innerHTML = `<article class="k-kar" ${bezAnimace ? 'style="animation:none"' : ''} aria-live="polite"><div class="k-tel">${c.telo}</div>${c.pata}</article>`;
+  if (sc) $('k-karta').querySelector('.k-tel').scrollTop = sc;
+  $('k-tl').innerHTML = c.tl; $('k-pra').innerHTML = c.bok || '';
+  document.querySelector('.k-vr').style.color = K.kroky.length ? '' : 'var(--t3)'; document.querySelector('.k-vr').disabled = !K.kroky.length;
+  $('k-lev').innerHTML = K.ids.map((x, m) => `<div class="${m === i ? 'ted' : m < i ? 'byl' : ''}"><i ${m < i ? `style="background:var(--s-${K.kroky[m].barva})"` : m === i ? 'style="background:var(--sv)"' : ''}></i><span>${esc(nazevKarty(x))}</span></div>`).join('');
+  kresliDrahu();
+}
+const horiK = k => { const v = vec(k); return k[0] === 'm' || (k[0] === 't' && !!v.due_date && v.due_date <= dnes()); };
+KA.preskoc = () => { const k = kTed(); K.ids.splice(kPos(), 1); K.vynech = (K.vynech || []).concat(k); kresliKolo(); };
+function kresliCil(e) {
+  e.className = 'konec';
+  const s = Math.max(1, Math.round(K.doba / 1000)), cnt = v => K.kroky.reduce((a, x) => a + (x.barva === v ? x.pocet : 0), 0), min = K.kroky.reduce((a, x) => a + (x.minuty || 0), 0), n = K.ids.length, zb = sestav(K.druh).length, u = K.druh === 'uklid', d = okruh(390, 536);
+  const nazvy = [['schvaleno', u ? 'přesunuto' : 'schváleno'], ['hotovo', 'hotovo'], ['ctvrt', 'na 15 minut'], ['nekdy', 'na někdy'], ['zamitnuto', u ? 'zrušeno' : 'zamítnuto']];
+  e.innerHTML = `<div class="cil"><h1>Kolo dojeté</h1><div class="okr"><svg viewBox="0 0 390 550" fill="none" role="img" aria-label="Trasa kola, každý úsek je jedno tvoje rozhodnutí"><path d="${d}" style="stroke:var(--dr)" stroke-width="18"/>${useky(d, K.kroky, n, 18)}</svg><div class="cas"><b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</b><span>na ${n} ${plu(n, 'rozhodnutí', 'rozhodnutí', 'rozhodnutí')}</span></div></div>
+    <div class="sou">${nazvy.filter(([v]) => cnt(v)).map(([v, t]) => `<span><i style="background:var(--s-${v})"></i>${cnt(v)} ${t}</span>`).join('')}</div>
+    <p style="margin-top:14px;color:var(--t2)">${u ? '' : min ? `Do kalendáře ti přibude ${min >= 60 ? Math.floor(min / 60) + ' h ' : ''}${min % 60 ? min % 60 + ' min ' : ''}práce. ` : 'Do kalendáře ti nic nepřibude. '}${zb ? `Zbývá ${zb} ${plu(zb, 'karta', 'karty', 'karet')}.` : 'Víc už nic nečeká.'}</p>
+    <div style="flex:1 1 auto"></div>${zb ? '<button class="velke" data-k="dalsi">Další kolo</button>' : ''}<button class="velke" style="background:var(--b-e);color:var(--f-e);margin-top:10px" data-k="staci">Pro dnešek stačí</button><button class="txt" style="margin:10px auto 0" data-k="vratit">Vrátit poslední rozhodnutí</button></div>`;
+}
+
+/* ---------- stránky ---------- */
+const OTV = new Set();
+const roz = (id, nazev, meta, telo) => `<details class="roz" data-o="${id}" ${OTV.has(id) ? 'open' : ''}><summary class="r"><span>${nazev}${meta ? `<span class="m">${meta}</span>` : ''}</span>${SIP}</summary><div style="padding:0 6px 14px">${OTV.has(id) ? telo() : ''}</div></details>`;
+const radek = (a, nazev, meta) => `<a class="r" href="#${a}"><span>${nazev}${meta ? `<span class="m">${meta}</span>` : ''}</span>${SIP}</a>`;
+const prepinac = P => `<div class="prep" role="navigation">${P.map(([h, t]) => `<a href="#${h}" ${cesta() === h ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</div>`;
+const ZPET = (h, t) => `<a class="zpet s" href="#${h}" style="text-decoration:none"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>${t}</a>`;
+const cekej = k => S.chyby[k] ? `<div class="cekej">Tahle část se nenačetla: ${esc(S.chyby[k])}<br><button class="txt" data-a="obnov">Zkusit znovu</button></div>` : '<div class="cekej">Načítám…</div>';
+const odkaz = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+
+function program() {
+  const b = S.brief; if (!b || b.brief_date !== dnes()) return null;
+  const c = (b.content_md || '').split(/^## /m).find(x => /kalend/i.test(x.split('\n')[0])); if (!c) return [];
+  const ted = new Date(), min = ted.getHours() * 60 + ted.getMinutes(), out = [];
+  for (const l of c.split('\n').slice(1)) {
+    const m = l.trim().match(/^[-*] \**(\d{1,2})[:.](\d\d)\**(?:\s*[–—-]\s*\**(\d{1,2})[:.](\d\d))?\**\s*(.*)/); if (!m) continue;
+    const kon = m[3] ? +m[3] * 60 + +m[4] : +m[1] * 60 + +m[2] + 30; if (kon < min) continue;
+    out.push([m[1] + ':' + m[2], m[5].replace(/\*\*/g, '').replace(/^[^\p{L}\p{N}„"]+/u, '').split(/\s[—–]\s/)[0]]);
+  }
+  return out;
+}
+const ST = {};
+ST.dnes = () => {
+  const f = sestav('triaz'), hori = f.filter(x => horiK(x.k)).length, jede = K && K.druh === 'triaz' && K.ids.length && !kKonec() && kPos() > 0;
+  const n = jede ? K.ids.length - kPos() : Math.min(NA_KOLO, f.length), zb = f.length - n, nas = Math.min(n, hori), min = Math.max(1, Math.round(n * 20 / 60)), P = program(), M = S.maily, wait = M ? (M.items || []).filter(i => /^k_/.test(i.status)).length : 0, log = M ? (M.logs || []).filter(l => !l.verdict).length : 0, info = infoKarty().length, dot = dotazyOtevr().length;
+  const nac = !S.nacteno;
+  const mTxt = !M ? '' : [mailyKarty().length ? mailyKarty().length + ' ' + plu(mailyKarty().length, 'čeká', 'čekají', 'čeká') + ' na tebe' : '', wait ? wait + ' ' + plu(wait, 'odejde', 'odejdou', 'odejde') + ' do 15 minut' : '', info ? info + '× pro info' : '', log ? log + ' ke kontrole po AI' : ''].filter(Boolean).join(', ') || 'všechno vyřízené';
+  const navrhy = S.ukoly.filter(t => t.status === 'navrzeny').length, dd = new Date();
+  return `<div class="hl"><h1>${velke(DNY[dd.getDay()])} ${dd.getDate()}. ${dd.getMonth() + 1}.</h1><a class="ik" href="#nastaveni" aria-label="Nastavení"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></a></div>
+  ${nac ? '<div class="cekej">Načítám…</div>' : f.length || jede ? `<section class="start" id="start-k"><svg id="s-svg" fill="none" aria-hidden="true"></svg><div class="in"><div class="cis"><b>${n}</b><span>${nas === n ? plu(n, 'karta, která hoří', 'karty, které hoří', 'karet, které hoří') : jede ? 'do konce kola' : plu(n, 'karta', 'karty', 'karet') + ' na jedno kolo'}</span></div><p style="margin-top:8px;font-size:15px;line-height:22px;color:var(--t2)">Asi ${min} ${plu(min, 'minuta', 'minuty', 'minut')}.${zb > 0 ? ` ${plu(zb, 'Další', 'Další', 'Dalších')} ${zb} počká na jindy.` : ''}</p></div><button data-a="kolo">${jede ? 'Pokračovat' : 'Vyrazit'}</button></section>`
+    : '<section class="kar"><h2>Čistý stůl</h2><p class="m" style="margin-top:8px;font-size:15px">Nic nečeká na tvoje rozhodnutí.</p></section>'}
+  <section class="sek"><h2>Do večera</h2>${P === null ? `<div class="cas-r" style="display:block"><span class="m">${S.chyby.brief ? 'Program se nenačetl.' : nac ? '' : 'Dnešní příprava ještě nevznikla.'}</span></div>` : P.length ? P.map(([c, t]) => `<div class="cas-r"><b>${c}</b><span>${esc(t)}</span></div>`).join('') : '<div class="cas-r" style="display:block"><span class="m">V kalendáři už dnes nic není.</span></div>'}
+    ${radek('priprava', 'Celá ranní příprava', '')}</section>
+  <section class="sek"><h2>Přehledy</h2>${radek('maily', 'Maily', mTxt)}${radek('dotazy', 'Dotazy a nahrávky', S.dotazy ? (dot ? dot + ' ' + plu(dot, 'čeká', 'čekají', 'čeká') + ' na odpověď' : 'nic nečeká') : '')}${radek('navrhy', 'Všechny návrhy úkolů', navrhy ? navrhy + ' v seznamu podle nahrávek' : 'žádné nečekají')}</section>${chybyTxt()}`;
+};
+const chybyTxt = () => { const c = Object.keys(S.chyby); return c.length ? `<div class="pozn">Nenačetlo se: ${c.map(k => NAZVY[k]).join(', ')}. <button class="txt" data-a="obnov">Zkusit znovu</button></div>` : ''; };
+function kresliStart() { const s = $('s-svg'); if (!s) return; const w = s.parentNode.clientWidth, d = okruh(w, 320, -2); s.setAttribute('viewBox', `0 0 ${w} 318`); s.innerHTML = `<path d="${d}" style="stroke:var(--dr)" stroke-width="10"/>${K && K.druh === 'triaz' && !kKonec() ? useky(d, K.kroky, K.ids.length, 10) : ''}<path d="M60 2V22" style="stroke:var(--sv)" stroke-width="3"/><circle cx="60" cy="12" r="17" style="fill:var(--sv2)"/><circle cx="60" cy="12" r="9" style="fill:var(--sv)"/>`; }
+ST.priprava = () => { const b = S.brief; return ZPET('dnes', 'Dnes') + `<div class="hl"><h1>Ranní příprava</h1></div>` + (!S.nacteno || S.chyby.brief ? cekej('brief') : !b ? '<p class="m">Zatím žádná není. Vzniká každé ráno.</p>' : (b.brief_date !== dnes() ? `<div class="kerb">Poslední je z ${DM(b.brief_date)}, dnešní ještě nevznikla</div>` : `<p class="m" style="padding:0 6px">Připraveno ${casTxt(b.created_at)}</p>`) + `<div style="padding:0 6px">${md(b.content_md)}</div>`); };
+
+/* úkoly */
+const F = { moje: { v: 'rada' }, ostatni: { v: 'vse', kdo: '' }, q: '', p: '', sort: LS.cti('uSort') || 'prio', hledat: false, n: 30 };
+let VID = null;
+const podlePrio = (a, b) => ((a.priority || 9) - (b.priority || 9)) || ((a.due_date || '9999').localeCompare(b.due_date || '9999'));
+const podleData = (a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999') || ((a.priority || 9) - (b.priority || 9));
+const POHL = { rada: ['Na řadě', t => opravdu(t) && t.due_date >= dnes()], vse: ['Všechny', opravdu], po: ['Po termínu', t => opravdu(t) && poTerminu(t)], tyden: ['Do týdne', t => opravdu(t) && t.due_date >= dnes() && t.due_date <= zaDni(7)], bez: ['Bez termínu', t => opravdu(t) && !t.due_date], ctvrt: ['15 minut', ctvrt], nekdy: ['Někdy', nekdy] };
+const PREP_U = () => { const o = S.ukoly.filter(opravdu), m = o.filter(moje).length, p = S.proj.filter(x => x.status === 'aktivni' || x.status === 'navrzeny').length; return prepinac([['ukoly', `Moje ${m || ''}`], ['ostatni', `Ostatní ${o.length - m || ''}`], ['projekty', `Projekty ${p || ''}`]]); };
+function ukolRadek(t, tl, vlastnik) {
+  const det = OTV.has('u' + t.id), p = projekt(t.project_id), vek = t.created_at ? dniOd(t.created_at) : 0;
+  if (t._akce) return `<div class="ot"><div class="vys"><span style="flex:1;min-width:0"><b>${ROZH[t._akce].hotovo}</b><span class="m" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.title)}</span></span><button class="txt" data-a="uZpet" data-id="${t.id}">Vrátit</button></div></div>`;
+  const cas = t.due_date ? `<span class="${poTerminu(t) ? 'po' : ''}">${poTerminu(t) ? zpozdeni(t) : kdyTxt(t).toLowerCase()}</span>` : t.status === 'nekdy' ? '' : 'bez termínu';
+  const meta = [vlastnik || !jeJNO(t.owner) || /[+/]/.test(t.owner || '') ? `<b>${esc(kdoTxt(t.owner))}</b>` : '', cas, minTxt(t.duration_min), t.priority && +t.priority <= 2 ? `<span class="pr">${PRIO[t.priority]}</span>` : '', t.status === 'ceka_na_nekoho' ? 'čeká na někoho' : '', t.trello_done_at ? '<span class="limet">hotovo v Trellu</span>' : ''].filter(Boolean).join(', ');
+  return `<div class="ot"><button class="tit" data-a="uDet" data-id="${t.id}" aria-expanded="${det}">${esc(nbsp(t.title))}</button><div class="m" style="margin-top:3px">${meta}</div>
+    ${det ? `<div class="podr">${esc(t.detail || 'Bez podrobností.')}</div>${t.source_quote ? `<div class="podr cit">„${esc(t.source_quote.replace(/^✉️?\s*/, ''))}“</div>` : ''}<div class="m" style="margin-top:10px">${[esc(zdrojTxt(t)), p ? 'projekt ' + esc(p.name) : '', vek >= 7 ? `leží ${vek} dní` : '', t.calendar_event_id ? 'je v kalendáři' : '', t.priority ? 'důležitost ' + PRIO[t.priority] : ''].filter(Boolean).join(', ')}</div>` : ''}
+    <div class="lis"><button class="b b-e ctv" data-a="uUprav" data-id="${t.id}" aria-label="Upravit">✎</button>${tl.map(r => `<button class="b ${ROZH[r].b}" ${r === 'zpet' ? 'style="font-size:15px;flex:2 1 0"' : ''} data-a="uAkce" data-id="${t.id}" data-v="${r}" aria-label="${r === 'ctvrt' ? '15 minut' : ROZH[r].slovo}"><span class="${r === 'hotovo' ? 'dd' : ''}">${r === 'ctvrt' ? '15 min' : r === 'zpet' ? '↩ Mezi úkoly' : ROZH[r].znak}</span></button>`).join('')}</div></div>`;
+}
+const tlPro = t => t.status === 'navrzeny' ? ['schvaleno', 'hotovo', 'ctvrt', 'nekdy', 'zamitnuto'] : t.status === 'nekdy' ? ['zpet', 'hotovo', 'zamitnuto'] : t.quick ? ['zpet', 'hotovo', 'nekdy', 'zamitnuto'] : ['hotovo', 'ctvrt', 'nekdy', 'zamitnuto'];
+function filtruj(zaklad) {
+  const w = norm(F.q.trim()).split(/\s+/).filter(Boolean);
+  return zaklad.filter(t => (!F.p || (F.p === '_' ? !t.project_id : t.project_id === F.p)) && (!w.length || (h => w.every(x => h.includes(x)))(norm([t.title, t.detail, t.owner, t.source_quote].join(' ')))));
+}
+/* seznam drží pořadí, dokud se nezmění filtr: vyřízený úkol zůstane na místě s možností vrátit */
+function vidim(klic, spocti) {
+  if (!VID || VID.klic !== klic) { for (const t of S.ukoly) { delete t._akce; delete t._pred; } VID = { klic, ids: spocti().map(t => t.id) }; F.n = 30; }
+  return VID.ids.map(uk).filter(Boolean);
+}
+function strankaUkoly(kde) {
+  const f = F[kde], zaklad = S.ukoly.filter(t => (opravdu(t) || ctvrt(t) || nekdy(t)) && (kde === 'moje' ? moje(t) : !moje(t)));
+  if (!S.nacteno || (S.chyby.ukoly && !S.ukoly.length)) return `<div class="hl"><h1>Úkoly</h1></div>${PREP_U()}${cekej('ukoly')}`;
+  const lide = {}; if (kde === 'ostatni') for (const t of zaklad.filter(opravdu)) for (const o of komu(t)) lide[o] = (lide[o] || 0) + 1;
+  const osobni = f.kdo ? zaklad.filter(t => komu(t).includes(f.kdo)) : zaklad, hledam = !!(F.q.trim() || F.p), sel = filtruj(osobni), po = osobni.filter(POHL.po[1]).length;
+  const klice = kde === 'moje' ? ['rada', 'po', 'bez', 'ctvrt', 'nekdy'] : ['vse', 'po', 'tyden', 'bez', 'ctvrt', 'nekdy'];
+  const razeni = f.v === 'rada' || f.v === 'po' || f.v === 'tyden' ? podleData : F.sort === 'old' ? (a, b) => (a.created_at || '').localeCompare(b.created_at || '') : F.sort === 'new' ? (a, b) => (b.created_at || '').localeCompare(a.created_at || '') : podlePrio;
+  const vse = hledam && F.q.trim();   /* hledání jde napříč pohledy */
+  const L = vidim([kde, vse ? '*' : f.v, f.kdo, F.q, F.p, F.sort].join('|'), () => (vse ? sel : sel.filter(POHL[f.v][1])).slice().sort(razeni));
+  const mam = zaklad.filter(t => opravdu(t) && t.status !== 'ceka_na_nekoho').length, pc = {}; for (const t of osobni) pc[t.project_id || '_'] = (pc[t.project_id || '_'] || 0) + 1;
+  return `<div class="hl"><h1>Úkoly</h1><button class="ik" data-a="hledat" aria-label="Hledat a filtrovat" aria-expanded="${F.hledat}"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9.500" cy="9.500" r="6"/><path d="M14 14l4.500 4.500"/></svg></button></div>${PREP_U()}
+  ${F.hledat ? `<div style="margin:-6px 0 18px"><input class="pole" id="u-q" type="search" placeholder="Hledat ve všech úkolech" aria-label="Hledat ve všech úkolech" value="${esc(F.q)}"><div class="dva"><select class="pole" data-f="p" aria-label="Projekt"><option value="">Všechny projekty</option>${Object.keys(pc).filter(k => k !== '_').map(k => [k, (projekt(k) || {}).name || '?', pc[k]]).sort((a, b) => b[2] - a[2]).map(([k, n, c]) => `<option value="${k}" ${F.p === k ? 'selected' : ''}>${esc(n)} (${c})</option>`).join('')}${pc._ ? `<option value="_" ${F.p === '_' ? 'selected' : ''}>Bez projektu (${pc._})</option>` : ''}</select><select class="pole" data-f="sort" aria-label="Řazení">${[['prio', 'Podle důležitosti'], ['old', 'Od nejstarších'], ['new', 'Od nejnovějších']].map(([k, n]) => `<option value="${k}" ${F.sort === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>` : ''}
+  ${kde === 'moje' && po && !hledam ? `<section class="kar"><div class="kerb">${po} po termínu</div><h2>Úklidové kolo: ${po > 12 ? 'dvanáct nejstarších' : 'všechny propadlé'}, u každého jen „platí to ještě?“</h2><button class="velke" data-a="uklid">Vyrazit</button></section>` : ''}
+  ${kde === 'moje' && !hledam ? `<div style="padding:0 6px;margin-bottom:18px"><div class="m">Otevřených máš ${mam}, cíl je nejvýš ${CIL}</div><div class="prub ${mam > CIL ? 'nad' : ''}"><i style="width:${Math.min(100, mam > CIL ? CIL / mam * 100 : mam / CIL * 100)}%"></i></div></div>` : ''}
+  ${kde === 'ostatni' ? `<select class="pole" style="margin:0 0 14px" data-f="kdo" aria-label="Člověk"><option value="">Všichni lidé</option>${Object.keys(lide).sort((a, b) => lide[b] - lide[a] || a.localeCompare(b, 'cs')).map(o => `<option value="${esc(o)}" ${f.kdo === o ? 'selected' : ''}>${esc(o)} (${lide[o]})</option>`).join('')}</select>` : ''}
+  ${vse ? '' : `<div class="moz" style="margin:0 0 16px" role="group" aria-label="Které úkoly">${klice.map(k => `<button data-a="pohled" data-kde="${kde}" data-v="${k}" aria-pressed="${f.v === k}">${POHL[k][0]} ${sel.filter(POHL[k][1]).length}</button>`).join('')}</div>`}
+  <h2 style="padding:0 6px;margin-bottom:10px">${vse ? `Nalezeno ${L.length}` : POHL[f.v][0]}</h2>
+  ${L.slice(0, F.n).map(t => ukolRadek(t, tlPro(t), kde === 'ostatni')).join('') || `<p class="m" style="padding:0 6px">${vse ? 'Nic neodpovídá.' : f.v === 'rada' ? 'Žádný úkol s termínem dnes nebo později.' : 'Tady nic není.'}</p>`}
+  ${L.length > F.n ? `<button class="velke" style="background:var(--b-e);color:var(--f-e)" data-a="dalsich">Zobrazit dalších ${Math.min(30, L.length - F.n)}</button>` : ''}`;
+}
+ST.ukoly = () => strankaUkoly('moje');
+ST.ostatni = () => strankaUkoly('ostatni');
+ST.navrhy = () => {
+  if (!S.nacteno) return ZPET('dnes', 'Dnes') + cekej('navrhy');
+  const L = vidim('navrhy', () => S.ukoly.filter(t => t.status === 'navrzeny')), g = new Map();
+  for (const t of L) { const k = zMailu(t) ? '_m' : t.source_recording_id || '_o'; if (!g.has(k)) g.set(k, []); g.get(k).push(t); }
+  const cas = (k, x) => k[0] === '_' ? x.map(t => t.created_at || '').sort().pop() : (S.nahr[k] || {}).recorded_at || '';
+  const B = [...g].sort((a, b) => cas(...b).localeCompare(cas(...a)));
+  return ZPET('dnes', 'Dnes') + `<div class="hl"><h1>Návrhy úkolů</h1></div>` + (B.map(([k, x]) => { const zb = x.filter(t => t.status === 'navrzeny').length; return `<section class="sek"><h2>${esc(k === '_m' ? 'Z e-mailů' : k === '_o' ? 'Ostatní' : (S.nahr[k] || {}).title || 'Nahrávka')}</h2><div class="m" style="padding:0 6px;margin-bottom:10px">${k[0] === '_' ? '' : DM(cas(k, x)) + ', '}${zb} ${plu(zb, 'návrh', 'návrhy', 'návrhů')}</div>${x.map(t => ukolRadek(t, tlPro({ status: 'navrzeny' }), true)).join('')}${zb > 1 ? `<button class="k-blok" data-a="blok" data-id="${esc(k)}">✓ Schválit celý blok, ${zb} ${plu(zb, 'úkol', 'úkoly', 'úkolů')}</button>` : ''}</section>`; }).join('') || '<p class="m" style="padding:0 6px">Žádný návrh nečeká.</p>');
+};
+
+/* projekty */
+ST.projekty = () => {
+  const nad = `<div class="hl"><h1>Úkoly</h1></div>${PREP_U()}`; if (!S.proj.length) return nad + (S.nacteno && !S.chyby.projekty ? '<p class="m">Zatím žádné projekty.</p>' : cekej('projekty'));
+  const st = s => S.proj.filter(p => s.includes(p.status)), poc = p => { const c = S.pocty[p.id] || {}, u = c.tasks_open || 0, n = c.recordings || 0; return `${u} ${plu(u, 'úkol', 'úkoly', 'úkolů')}, ${n} ${plu(n, 'nahrávka', 'nahrávky', 'nahrávek')}`; };
+  const tl = (p, s, z, b, a) => `<button class="b ${b}" ${z.length < 3 ? 'style="flex:none;width:52px"' : ''} data-a="pStav" data-id="${p.id}" data-v="${s}" aria-label="${a}">${z}</button>`, ed = (p, s) => `<button class="b b-e" ${s ? `style="flex:none;width:52px"` : ''} data-a="pUprav" data-id="${p.id}" aria-label="Upravit projekt">✎</button>`;
+  const nav = st(['navrzeny']), akt = st(['aktivni']).sort((a, b) => ((S.pocty[b.id] || {}).tasks_open || 0) - ((S.pocty[a.id] || {}).tasks_open || 0)), zav = st(['archiv', 'zamitnuty']);
+  return nad + nav.map(p => `<section class="kar"><div class="m">Asistent navrhuje nový projekt</div><h2 style="margin-top:4px">${esc(p.name)}</h2><p style="margin-top:8px;font-size:15px;line-height:22px;color:var(--t2)">${esc(p.description || '')} ${poc(p)}.</p><div class="lis" style="margin-top:16px">${ed(p, 1)}${tl(p, 'aktivni', '✓ Založit', 'b-ok', 'Založit projekt')}${tl(p, 'zamitnuty', '✗', 'b-z', 'Odmítnout projekt')}</div></section>`).join('')
+    + `<section class="sek"><h2>Aktivní projekty</h2>${akt.map(p => `<div class="r"><div><button style="text-align:left;font:16px/22px Inter,system-ui,sans-serif" data-a="pDet" data-id="${p.id}" aria-expanded="${OTV.has('p' + p.id)}">${esc(p.name)}</button><span class="m">${poc(p)}</span>${OTV.has('p' + p.id) ? `<div style="font-size:15px;color:var(--t2);margin-top:6px">${esc(p.description || 'Bez popisu.')}</div><button class="txt" data-a="pUkoly" data-id="${p.id}">Ukázat úkoly</button>` : ''}</div>${ed(p, 1)}${tl(p, 'archiv', '✗', 'b-z', 'Uzavřít projekt')}</div>`).join('')}</section>`
+    + (zav.length ? `<section class="sek">${roz('pzav', 'Uzavřené a odmítnuté', zav.length, () => zav.map(p => `<div class="r"><div>${esc(p.name)}<span class="m">${p.status === 'archiv' ? 'uzavřený' : 'odmítnutý'}, ${poc(p)}</span></div><button class="txt" style="flex:none" data-a="pStav" data-id="${p.id}" data-v="aktivni">Obnovit</button></div>`).join(''))}</section>` : '');
+};
+
+/* maily */
+ST.maily = () => {
+  const M = S.maily, nad = ZPET('dnes', 'Dnes') + '<div class="hl"><h1>Maily</h1></div>'; if (!M) return nad + cekej('maily');
+  const it = M.items || [], ma = mailyKarty(), ai = it.filter(i => i.status === 'odpovezeno'), wait = it.filter(i => /^k_/.test(i.status)), done = it.filter(i => ['odeslano', 'delegovano', 'archivovano', 'zamitnuto'].includes(i.status)), inf = (M.info || []).filter(b => b.read_at), run = (M.runs || [])[0];
+  const stav = { k_odeslani: 'odejde odpověď', k_delegaci: 'přepošle se', k_archivaci: 'uklidí se bez odpovědi', odeslano: 'odpověď odešla', delegovano: 'předáno', archivovano: 'archivováno', zamitnuto: 'bez odpovědi', odpovezeno: 'AI přepracuje při dalším běhu' };
+  const R = (i, zpet) => `<div class="r"><div>${esc(i.from_name || i.from_email || '')}: ${odkaz(i.gmail_url, i.subject || 'bez předmětu')}<span class="m">${stav[i.status] || ''}${/deleg/.test(i.status) && i.delegate_email ? ', ' + esc(i.delegate_to || i.delegate_email) : ''}</span>${i.final_body && !/archiv|zamit/.test(i.status) ? `<button class="txt" data-a="det" data-id="f${i.id}">${OTV.has('f' + i.id) ? 'Skrýt text' : 'Text'}</button>${OTV.has('f' + i.id) ? `<div class="pozn" style="margin-top:0">${esc(i.final_body)}</div>` : ''}` : ''}</div>${zpet ? `<button class="txt" style="flex:none" data-a="mZpet" data-id="${i.id}">Vrátit</button>` : ''}</div>`;
+  const nek = ma.length + infoKarty().length + [...logBehy().values()].filter(L => L.some(l => !l.verdict)).length;
+  return nad + (run ? `<p class="m" style="padding:0 6px;margin-bottom:14px">Poslední běh ${casTxt(run.finished_at || run.started_at)}</p>` : '')
+    + (nek ? `<section class="kar"><h2>${nek} ${plu(nek, 'karta čeká', 'karty čekají', 'karet čeká')} v kole</h2><button class="velke" data-a="koloM">Projít teď</button></section>` : '<section class="kar"><h2>Žádný mail na tebe nečeká</h2></section>')
+    + (wait.length ? `<section class="sek"><h2>Odejde do 15 minut</h2>${wait.map(i => R(i, 1)).join('')}</section>` : '') + (ai.length ? `<section class="sek"><h2>Má u sebe AI</h2>${ai.map(i => R(i, 1)).join('')}</section>` : '')
+    + `<section class="sek">${done.length ? roz('mdone', 'Vyřízeno za poslední 3 dny', done.length, () => done.map(i => R(i)).join('')) : ''}${inf.length ? roz('minfo', 'Přečtené pro info', inf.length, () => inf.map(b => `<div class="r" style="display:block;padding:12px 0"><b>${esc(b.title)}</b>, ${b.period_from ? DM(b.period_from) : ''} <button class="txt" data-a="iZpet" data-id="${b.id}">Znovu do kola</button>${infoTelo(b)}</div>`).join('')) : ''}${(M.logs || []).length ? roz('mlog', 'Co AI udělala sama', M.logs.length + ' e-mailů', () => [...logBehy()].map(([k, L]) => { const r = (M.runs || []).find(x => x.id === k); return `<h2 style="margin:16px 0 4px">Běh ${casTxt(r ? r.started_at : L[0].created_at)}</h2>${L.map(logRadek).join('')}`; }).join('')) : ''}</section>`;
+};
+
+/* dotazy a nahrávky */
+const DRUH = { mluvci: 'mluvčí', scope: 'zařazení', typ: 'typ', projekt: 'projekt', obsah: 'obsah', ukol: 'úkol', poznamka_jno: 'tvoje poznámka', jine: 'jiné' };
+ST.dotazy = () => {
+  const D = S.dotazy, nad = ZPET('dnes', 'Dnes') + '<div class="hl"><h1>Dotazy a nahrávky</h1></div>'; if (!D) return nad + cekej('dotazy');
+  const Q = D.questions || [], o = dotazyOtevr(), a = Q.filter(q => q.status === 'answered'), h = Q.filter(q => q.status === 'applied' || q.status === 'dismissed'), N = D.recordings || [];
+  const R = q => `<div class="r" style="display:block;padding:12px 0"><b>${esc(q.question)}</b><span class="m">${DRUH[q.kind] || esc(q.kind)}, ${q.status === 'answered' ? 'čeká na zpracování' : q.status === 'applied' ? 'zpracováno ' + casTxt(q.applied_at) : 'zahozeno'}</span>${q.answer_text ? `<div style="margin-top:6px">Odpověděl jsi: ${esc(q.answer_text)}</div>` : ''}${q.apply_note ? `<div class="m" style="margin-top:4px">Asistent: ${esc(q.apply_note)}</div>` : ''}<button class="txt" data-a="qZnovu" data-id="${q.id}">Znovu otevřít</button></div>`;
+  return nad + (o.length ? `<section class="kar"><h2>${o.length} ${plu(o.length, 'dotaz čeká', 'dotazy čekají', 'dotazů čeká')} v kole</h2><button class="velke" data-a="koloQ">Odpovědět teď</button></section>` : '<section class="kar"><h2>Žádný dotaz nečeká</h2></section>')
+    + `<button class="txt" style="margin:0 0 6px;padding:0 14px" data-a="qPozn">+ Poznámka k nahrávce</button>`
+    + (a.length ? `<section class="sek"><h2>Čeká na zpracování</h2>${a.map(R).join('')}</section>` : '')
+    + `<section class="sek">${N.length ? roz('qnahr', 'Nahrávky, ke kterým se asistent ptal', N.length, () => N.map(n => roz('n' + n.recording_id, esc(n.title || 'Bez názvu'), `${casTxt(n.recorded_at)}${n.duration_sec ? ', ' + Math.round(n.duration_sec / 60) + ' min' : ''}`, () => (n.summary_md ? md(n.summary_md) : '<p class="m">Bez shrnutí.</p>') + `<button class="txt" data-a="qPozn" data-id="${esc(n.recording_id)}">+ Poznámka</button>`)).join('')) : ''}${h.length ? roz('qhist', 'Vyřízené za 14 dní', h.length, () => h.map(R).join('')) : ''}</section>`;
+};
+
+/* tým: Trello */
+const T = { w: 'w7', kdo: null, auto: false, b: '', typ: '' };
+const PREP_T = () => { const f = S.vazba ? [...(S.vazba.feedback || []), ...(S.vazba.leader || [])].filter(x => x.status === 'nova').length : 0; return prepinac([['tym', 'Trello'], ['vazba', 'Zpětná vazba' + (f ? ' ' + f : '')]]); };
+const BOARD = { PL: 'Pitland Leader', PROVOZ: 'Provoz', DANNY: 'Danny' };
+const UDAL = { nova: 'nová', hotovo: 'hotovo', presun: 'přesun', archiv: 'archiv', posun: 'posun termínu', komentar: 'komentář' };
+const dniTxt = n => n + ' ' + plu(n, 'den', 'dny', 'dní');
+function poDnech(L, f) { let d = '', h = ''; for (const e of L) { if (e.day !== d) { d = e.day; h += `<h2 style="margin:18px 0 2px;font-size:17px">${velke(denTxt(d))}</h2>`; } h += f(e); } return h; }
+const rk = (t, m, x) => `<div class="r" style="min-height:0;padding:10px 0"><span>${t}<span class="m">${m}</span>${x || ''}</span></div>`;
+ST.tym = () => {
+  const nad = `<div class="hl"><h1>Tým</h1></div>${PREP_T()}`, D = S.tym; if (!D) return nad + cekej('tym');
+  const W = D.windows[T.w], P = T.kdo, naj = (L, k) => Object.fromEntries((L || []).filter(r => !r.k || r.k === T.w).map(r => [r[k], r]));
+  const L = naj(D.lidi, 'resitel'), O = naj(D.otevrene, 'resitel'), KL = naj(D.klik, 'kdo_klikl'), SM = naj(D.smeny, 'resitel'), PO = naj(D.posuny, 'resitel');
+  const jmena = [...new Set(['Tom', 'Páťa', 'Martin D.', 'Danny', 'SAMové', ...Object.keys(L).filter(n => L[n].hotovo + L[n].nove + L[n].hotovo_pred > 0 || O[n])])].sort((a, b) => (a === 'Nepřiřazeno') - (b === 'Nepřiřazeno') || ((L[b] || {}).hotovo || 0) - ((L[a] || {}).hotovo || 0) || ((O[b] || {}).n || 0) - ((O[a] || {}).n || 0) || a.localeCompare(b, 'cs'));
+  const max = Math.max(1, ...jmena.map(n => (L[n] || {}).hotovo || 0)), hot = (D.hotove || []).filter(e => e.day >= W.od && e.day <= W.do && (!P || e.resitel === P));
+  const zas = (D.zasekle || []).filter(c => !P || c.resitel === P), visi = (D.samci_visi || []).filter(c => c.dni > 0 && (!P || P === 'SAMové' || (c.samec || '').split(', ').includes(P)));
+  const po = [...visi.map(c => ({ name: c.name, url: c.short_url, kdo: c.samec ? 'SAMec ' + c.samec : 'bez SAMce', dni: c.dni })), ...zas.filter(c => c.due && c.due.slice(0, 10) < D.today && dniOd(c.last_activity) <= 60).map(c => ({ name: c.name, url: c.short_url, kdo: c.resitel, dni: dniOd(c.due) }))].filter((c, i, a) => a.findIndex(x => (x.url || x.name) === (c.url || c.name)) === i).sort((a, b) => a.dni - b.dni);
+  const pos = (D.posuny_list || []).filter(e => e.day >= W.od && e.day <= W.do && (!P || e.resitel === P)), bez = pos.filter(e => !e.komentar).length, l = L[P] || { hotovo: 0, nove: 0, hotovo_pred: 0 }, sm = SM[P];
+  const trend = (a, b) => { const d = a - (b || 0); return d > 0 ? `<span class="zm vic">o ${d} víc</span>` : d < 0 ? `<span class="zm min">o ${-d} míň</span>` : '<span class="zm">stejně</span>'; };
+  const smL = P ? (D.smeny_list || []).filter(x => x.resitel === P && x.day >= W.od) : [];
+  return nad + (P ? `<button class="zpet" data-a="tKdo" data-id="">${ZPET('', '').match(/<svg.*<\/svg>/)[0]}Všichni</button>` : '') + `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px;margin-bottom:10px"><h2 style="font-size:22px">${P ? esc(P) : 'Dokončené karty'}</h2><button class="b b-e" style="height:44px;padding:0 16px;font-size:16px" data-a="tOkno">${T.w === 'w7' ? 'posledních 7 dní' : 'poslední 4 týdny'}</button></div>
+  ${P ? `<div class="kar">${[['Dokončil', `<b>${l.hotovo}</b>, ${trend(l.hotovo, l.hotovo_pred)} než v období předtím`], ['Přibylo', l.nove], ['Odklikl sám', KL[P] ? KL[P].n : 0], ['Otevřených', O[P] ? O[P].n + (O[P].po_terminu ? `, <span class="po">${O[P].po_terminu} po termínu</span>` : '') : 0], ['Posunul termíny', PO[P] ? `${PO[P].n}×, ${PO[P].opak ? PO[P].opak + ' karet opakovaně, ' : ''}${PO[P].bez_kom} bez komentáře` : 0], ...((D.pl || []).includes(P) ? [['Směny', sm ? `${dniTxt(sm.dni)}, ${String(sm.hodin).replace('.', ',')} h, z toho agenda ${String(sm.agenda_h || 0).replace('.', ',')} h` : 0]] : [])].map(([a, b], i) => `<div class="r" style="min-height:0;padding:10px 0;${i ? '' : 'border:0'}"><span class="m" style="flex:none;width:118px;font-size:15px">${a}</span><span style="flex:1">${b}</span></div>`).join('')}</div>`
+    : `<div class="m" style="display:flex;justify-content:space-between;padding:0 6px">${DM(W.od)} až ${DM(W.do)}<span>otevřených</span></div>${jmena.map(n => { const r = L[n] || { hotovo: 0, hotovo_pred: 0 }; return `<button class="lid" data-a="tKdo" data-id="${esc(n)}"><b>${esc(n)}</b><span class="pruh"><i style="width:${Math.round(r.hotovo / max * 72)}%"></i>${r.hotovo}</span>${trend(r.hotovo, r.hotovo_pred)}<span class="ote">${O[n] ? O[n].n : 0}</span></button>`; }).join('')}`}
+  ${po.length ? `<section class="kar" style="margin-top:22px"><div class="kerb">${po.length} ${plu(po.length, 'karta', 'karty', 'karet')} po termínu</div>${po.slice(0, OTV.has('tpo') ? 999 : 4).map(c => rk(odkaz(c.url, c.name), `${esc(c.kdo)}, ${dniTxt(c.dni)}`)).join('')}${po.length > 4 ? `<button class="txt" data-a="det" data-id="tpo">${OTV.has('tpo') ? 'Ukázat méně' : 'Ukázat všechny'}</button>` : ''}</section>` : ''}
+  <section class="sek">${roz('thot', 'Co se udělalo po dnech', `${hot.length} ${plu(hot.length, 'karta', 'karty', 'karet')}`, () => poDnech(hot, e => rk(esc(e.name), `${esc(e.resitel)}, ${BOARD[e.board] || esc(e.board)}${e.klikl && e.klikl !== e.resitel ? ', odklikl ' + esc(e.klikl) : ''}`)) || '<p class="m">V tomhle období nic.</p>')}
+  ${roz('tpos', 'Posunuté termíny', `${pos.length}×${bez ? `, ${bez} bez komentáře` : ''}`, () => poDnech(pos, e => rk(odkaz(e.url, e.name), `${esc(e.resitel)}, ${esc((e.detail || '').replace(/\d{4}-\d\d-\d\d/g, DM))}, o ${dniTxt(e.dni)}${e.kolikrat > 1 ? `, ${e.poradi}. posun z ${e.kolikrat}` : ''}${e.kdo && e.kdo !== e.resitel ? ', posunul ' + esc(e.kdo) : ''}`, `<span class="m">${e.komentar ? 'Proč: ' + esc(e.komentar) : '<span class="po">bez komentáře</span>'}</span>`)) || '<p class="m">Žádný posun termínu.</p>')}
+  ${roz('tzas', 'Zaseknuté karty', `${zas.length}, dva týdny bez pohybu nebo po termínu`, () => zas.slice().sort((a, b) => a.dni - b.dni).map(c => rk(odkaz(c.short_url, c.name), `${esc(c.resitel)}, ${BOARD[c.board] || esc(c.board)}, ${esc(c.list_name || '')}, ${dniTxt(c.dni)} bez pohybu${c.due ? ', termín ' + DM(c.due) : ''}`)).join('') || '<p class="m">Nic zaseknutého.</p>')}
+  ${P && smL.length ? roz('tsme', 'Směny', `${smL.length}`, () => smL.map(x => rk(`${velke(denTxt(x.day))}, ${x.od} až ${x.do_}`, esc(x.pozice || ''))).join('')) : ''}
+  ${roz('tsam', 'SAMec, provozní úkoly', '', () => samec(W, P))}
+  ${roz('tzme', 'Všechny změny na nástěnkách', '14 dní', zmeny)}</section>`;
+};
+function samec(W, P) {
+  const D = S.tym, m = s => !P || P === 'SAMové' || (s || '').split(', ').includes(P), R = (D.samci || []).filter(r => r.k === T.w && m(r.osoba)).sort((a, b) => b.dni - a.dni);
+  return `<p class="m" style="margin:8px 0">SAMec dne má směnu na pozici SAMec. Posunout termín smí jen s komentářem proč.</p><div class="md"><div class="tab"><table><tr><th>SAMec</th><th>Dní</th><th>Hotovo</th><th>Přibylo</th><th>Propadlo</th><th>Posuny</th></tr>${R.map(r => `<tr><td>${esc(r.osoba)}</td><td>${r.dni}</td><td><b>${r.hotovo}</b></td><td>${r.nove}</td><td class="${r.propadle ? 'po' : ''}">${r.propadle}</td><td>${(r.posun_ok || 0) + (r.posun_bez || 0)}${r.posun_bez ? `<span class="po">, ${r.posun_bez} bez komentáře</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="6">V tomhle období nikdo.</td></tr>'}</table></div></div>
+    ${poDnech((D.samci_posuny || []).filter(p => m(p.samec) && p.day >= W.od), p => rk(odkaz(p.url, p.name), `posunuto ${esc((p.detail || '').replace(/\d{4}-\d\d-\d\d/g, DM))}, ${esc(p.kdo || '')}, SAMec ${esc(p.samec || 'nikdo')}`, `<span class="m">${p.komentar ? 'Proč: ' + esc(p.komentar) : '<span class="po">bez komentáře</span>'}</span>`))}
+    <h2 style="margin:18px 0 2px">Po dnech</h2>${(D.samci_dny || []).filter(x => !P || m(x.samec)).map(x => { const pr = x.propadle || []; return rk(`${velke(denTxt(x.day))}, ${x.samec ? esc(x.samec) : '<span class="po">bez SAMce</span>'}`, x.day > D.today ? (x.termin ? x.termin + ' s termínem' : 'naplánováno') : `hotovo ${x.hotovo}, přibylo ${x.nove}${pr.length ? `, <span class="po">propadlo ${pr.length}</span>` : ''}`, pr.length ? `<span class="m">${pr.map(p => odkaz(p.url, p.name)).join(', ')}</span>` : ''); }).join('')}`;
+}
+function zmeny() {
+  const auto = e => /^(Směny |POZOR )/i.test(e.card_name || ''), A = S.trello.filter(e => T.auto || !auto(e)), E = A.filter(e => (!T.b || e.board === T.b) && (!T.typ || e.event_type === T.typ));
+  const vyb = (k, o, n) => `<select class="pole" data-t="${k}" aria-label="${n}"><option value="">${n}</option>${Object.entries(o).map(([v, t]) => `<option value="${v}" ${T[k] === v ? 'selected' : ''}>${t} (${A.filter(e => (k === 'b' ? e.board : e.event_type) === v).length})</option>`).join('')}</select>`;
+  return `<div class="dva">${vyb('b', BOARD, 'Všechny nástěnky')}${vyb('typ', UDAL, 'Všechny změny')}</div><label class="zas"><input type="checkbox" data-t="auto" ${T.auto ? 'checked' : ''}> Ukázat i automatické karty (${S.trello.filter(auto).length})</label>${poDnech(E, e => rk(esc(e.card_name || e.card_id), `${UDAL[e.event_type] || esc(e.event_type)}, ${BOARD[e.board] || esc(e.board)}${e.detail ? ', ' + esc(e.detail.replace(/\d{4}-\d\d-\d\d/g, DM)) : ''}`)) || '<p class="m">Nic neodpovídá.</p>'}`;
+}
+
+/* tým: zpětná vazba */
+const V = { kdo: '', arch: false, hist: false };
+const KRIT = [['smer', 'Směr a priority'], ['rozhodovani', 'Rozhodování'], ['delegace', 'Delegace'], ['standardy', 'Standardy'], ['rozvoj', 'Rozvoj lidí'], ['priklad', 'Vlastní příklad']];
+const STAVY = { zelena: [3, 'Daří se'], zluta: [2, 'Jde to'], cervena: [1, 'Vázne'] }, TREND = { up: 'lepší', flat: 'stejné', down: 'horší' };
+const VST = { nova: 'nové', prectena: 'přečtené', beru: 'bereš', nesouhlas: 'nesouhlasíš', archiv: 'v archivu', historie: 'historie' };
+const poznTxt = x => `${x.jno_note ? `<div class="pozn"><b>Tvoje poznámka:</b> ${esc(x.jno_note)}<div class="m">${x.note_pending ? 'Zapracuje nejbližší běh asistenta' : x.note_applied_at ? 'Zapracováno ' + casTxt(x.note_applied_at) : ''}</div></div>` : ''}${x.apply_note && !x.note_pending ? `<div class="pozn"><b>Co asistent upravil:</b> ${esc(x.apply_note)}</div>` : ''}`;
+const vTl = (x, a) => `<div class="ctyri" ${a === 'fb_update' ? 'style="margin:14px 0 0"' : ''}><button data-a="vStav" data-akce="${a}" data-id="${x.id}" data-v="beru" aria-pressed="${x.status === 'beru'}">Beru</button><button data-a="vNe" data-akce="${a}" data-id="${x.id}" aria-pressed="${x.status === 'nesouhlas'}">Nesouhlasím</button><button data-a="vPozn" data-akce="${a}" data-id="${x.id}">Poznámka</button><button data-a="vStav" data-akce="${a}" data-id="${x.id}" data-v="prectena" aria-pressed="${x.status === 'prectena'}">✓ Přečteno</button></div>`;
+const mes = l => new Date(l.obdobi + 'T12:00').toLocaleDateString('cs-CZ', { month: 'long' });
+function leader(l) { const h = l.hodnoceni || {}; return `<section class="kar"><h2 style="font-size:21px;line-height:28px;font-weight:600;margin-bottom:10px">Jak vedeš lidi, ${mes(l)}</h2>${KRIT.map(([k, n]) => { const c = h[k] || {}, [d, t] = STAVY[c.stav] || [0, 'bez hodnocení']; return `<div class="kr"><span>${n}</span><span class="dil">${[1, 2, 3].map(i => `<i ${i <= d ? `style="background:var(${d === 3 ? '--s-schvaleno' : d === 2 ? '--s-ctvrt' : '--s-zamitnuto'})"` : ''}></i>`).join('')}</span><b>${t}${TREND[c.trend] ? `, <span>${TREND[c.trend]}</span>` : ''}</b></div>`; }).join('')}<p style="margin-top:14px">${esc(l.shrnuti || '')}</p><button class="txt" data-a="det" data-id="l${l.id}">${OTV.has('l' + l.id) ? 'Skrýt celé hodnocení' : 'Celé hodnocení'}</button>${OTV.has('l' + l.id) ? md(l.content_md) : ''}${poznTxt(l)}${vTl(l, 'lr_update')}</section>`; }
+ST.vazba = () => {
+  const nad = `<div class="hl"><h1>Tým</h1></div>${PREP_T()}`, D = S.vazba; if (!D) return nad + cekej('vazba');
+  const A = D.feedback || [], N = Object.fromEntries((D.recordings || []).map(r => [r.recording_id, r])), lide = {}; for (const f of A) lide[f.osoba || '?'] = (lide[f.osoba || '?'] || 0) + 1;
+  const Le = D.leader || [], posl = Le[0], star = Le.slice(1), hist = A.filter(f => f.status === 'historie').length, L = A.filter(f => (!V.kdo || (f.osoba || '?') === V.kdo) && (V.kdo || V.hist || V.arch || f.status !== 'historie')), sh = A.map(f => f.jno_share_pct).filter(x => x != null).map(Number), REZ = { koucovaci: 'koučovací', zadavaci: 'zadávací', rozhodovaci: 'rozhodovací', smiseny: 'smíšená' };
+  return nad + (!V.kdo && !V.arch && posl ? leader(posl) + (star.length ? roz('vstar', 'Starší měsíce', star.length, () => star.map(leader).join('')) : '') : '')
+  + `<section class="sek"><h2>Po schůzkách</h2>${sh.length ? `<p class="m" style="padding:0 6px">V průměru mluvíš ${Math.round(sh.reduce((a, b) => a + b, 0) / sh.length)} % času</p>` : ''}<select class="pole" style="margin:10px 0 14px" data-v="kdo" aria-label="Člověk"><option value="">Všichni lidé</option>${Object.keys(lide).sort((a, b) => a.localeCompare(b, 'cs')).map(o => `<option value="${esc(o)}" ${V.kdo === o ? 'selected' : ''}>${esc(o)} (${lide[o]})</option>`).join('')}</select>
+  ${L.map(f => { const n = N[f.recording_id] || {}, o = OTV.has('v' + f.id), lim = f.rezim === 'zadavaci' ? 70 : f.rezim === 'rozhodovaci' ? 60 : 50, pc = f.jno_share_pct, bt = (f.dohody || []).filter(d => !d.do_kdy).length; return `<div class="ot"><button class="tit" data-a="det" data-id="v${f.id}" aria-expanded="${o}"><b>${esc(f.osoba || '?')}</b>${f.rezim ? `, ${REZ[f.rezim] || esc(f.rezim)} schůzka` : ''}</button><div class="m" style="margin-top:3px">${f.held_at ? DM(f.held_at) : ''}${n.duration_sec ? ', ' + Math.round(n.duration_sec / 60) + ' min' : ''}${pc != null ? `, <span class="${pc > lim ? 'po' : ''}">mluvil jsi ${Math.round(pc)} % času</span>` : ''}${bt ? `, ${bt} ${plu(bt, 'dohoda', 'dohody', 'dohod')} bez termínu` : ''}, ${VST[f.status] || ''}</div>${f.verdikt ? `<p style="margin-top:8px;font-size:15px;line-height:22px;color:var(--t2)">${esc(o || f.verdikt.length < 170 ? f.verdikt : f.verdikt.slice(0, 150).replace(/\s\S*$/, '') + '…')}</p>` : ''}${o ? md(f.content_md) + `<p class="m" style="margin-top:10px">${esc(n.title || '')}</p>` + poznTxt(f) + (f.status === 'archiv' ? `<button class="txt" data-a="vStav" data-akce="fb_update" data-id="${f.id}" data-v="prectena">Vrátit z archivu</button>` : vTl(f, 'fb_update') + `<button class="txt" data-a="vStav" data-akce="fb_update" data-id="${f.id}" data-v="archiv">Do archivu</button>`) : ''}</div>`; }).join('') || '<p class="m" style="padding:0 6px">Nic tu není.</p>'}
+  <div style="display:flex;gap:22px;flex-wrap:wrap;padding:6px 8px">${hist && !V.kdo ? `<button class="txt" data-a="vHist">${V.hist ? 'Skrýt historii' : `Ukázat historii, ${hist}`}</button>` : ''}<button class="txt" data-a="vArch">${V.arch ? 'Zavřít archiv' : 'Otevřít archiv'}</button></div></section>`;
+};
+
+/* nastavení */
+ST.nastaveni = () => ZPET('dnes', 'Dnes') + `<div class="hl"><h1>Nastavení</h1></div><section class="sek"><h2>Vzhled</h2><div class="prep" style="margin-top:10px;grid-auto-flow:row;grid-template-columns:1.6fr 1fr 1fr">${[['auto', 'Podle telefonu'], ['den', 'Den'], ['noc', 'Noc']].map(([k, t]) => `<button data-a="vzhled" data-v="${k}" aria-pressed="${(LS.cti('triazVzhled') || 'auto') === k}">${t}</button>`).join('')}</div></section>
+  <section class="sek"><button class="r" data-a="heslo"><span>Změnit heslo</span>${SIP}</button><a class="r" href="../"><span>Stará podoba triáže<span class="m">Pracuje nad stejnými daty</span></span>${SIP}</a><button class="r" data-a="odhlasit"><span>Odhlásit se z tohoto zařízení</span>${SIP}</button></section>
+  <section class="sek"><h2>Klávesy v kole</h2><p class="m" style="padding:6px">1 upravit, 2 schválit, 3 hotovo, 4 patnáct minut, 5 někdy, 6 zamítnout, Z vrátit, Esc zavřít</p></section>`;
+function vzhled() { const v = LS.cti('triazVzhled') || 'auto', den = v === 'den' || (v === 'auto' && matchMedia('(prefers-color-scheme:light)').matches); document.documentElement.toggleAttribute('data-svetlo', den); document.querySelector('meta[name=theme-color]').content = den ? '#F7F7F5' : '#111111'; }
+
+/* ---------- akce na stránkách ---------- */
+function meneno(o, novy, fn, telo, hlaska_, chyba) { const pred = {}; for (const k of Object.keys(novy)) pred[k] = o[k]; Object.assign(o, novy); kresli(); if (hlaska_) tost(hlaska_); return zapis(() => api(fn, telo), e => { Object.assign(o, pred); kresli(); tost((chyba || 'Neuložilo se to') + ': ' + e.message); }); }
+const najdiV = b => ((b.dataset.akce === 'lr_update' ? S.vazba.leader : S.vazba.feedback) || []).find(x => x.id === b.dataset.id);
+const najdiM = id => S.maily.items.find(i => i.id === id);
+function uAkce(t, v) {
+  const z = ROZH[v].z(t); if (!t._pred) t._pred = snimek(t); const pred = snimek(t), byl = t._akce; mistne(t, z); t._akce = v; kresli();
+  zapis(() => ulozUkol(t.id, z), e => { Object.assign(t, pred); t._akce = byl; kresli(); tost('Neuložilo se to: ' + e.message); });
+}
+function koloS(vyber) { noveKolo('triaz'); const f = sestav('triaz').map(x => x.k), a = f.filter(vyber); K.ids = [...a, ...f.filter(k => !a.includes(k))].slice(0, NA_KOLO); location.hash = 'kolo'; }
+const A = {
+  zavri: () => zavriList(),
+  obnov: () => nacti(),
+  kolo: () => { if (!K || K.druh !== 'triaz' || kKonec() || !kPos()) noveKolo('triaz'); K.od = Date.now(); location.hash = 'kolo'; },
+  uklid: () => { noveKolo('uklid'); location.hash = 'uklid'; },
+  koloM: () => koloS(k => 'mil'.includes(k[0])),
+  koloQ: () => koloS(k => k[0] === 'q'),
+  det: b => { const i = b.dataset.id; OTV.has(i) ? OTV.delete(i) : OTV.add(i); kresli(); },
+  uDet: b => A.det({ dataset: { id: 'u' + b.dataset.id } }), pDet: b => A.det({ dataset: { id: 'p' + b.dataset.id } }),
+  uUprav: b => upravUkol(b.dataset.id),
+  uAkce: b => uAkce(uk(b.dataset.id), b.dataset.v),
+  uZpet: b => { const t = uk(b.dataset.id), z = t._pred, byl = t._akce, ted = snimek(t); if (!z) return; Object.assign(t, z); delete t._akce; delete t._pred; kresli(); zapis(() => ulozUkol(t.id, z), e => { Object.assign(t, ted); t._akce = byl; t._pred = z; kresli(); tost('Nevrátilo se to: ' + e.message); }); },
+  blok: b => { const L = VID.ids.map(uk).filter(t => t && t.status === 'navrzeny' && (zMailu(t) ? '_m' : t.source_recording_id || '_o') === b.dataset.id); for (const t of L) uAkce(t, 'schvaleno'); tost('Schváleno ' + L.length); },
+  pohled: b => { F[b.dataset.kde].v = b.dataset.v; kresli(); }, dalsich: () => { F.n += 30; kresli(); },
+  hledat: () => { F.hledat = !F.hledat; if (!F.hledat) { F.q = ''; F.p = ''; } kresli(); if (F.hledat) $('u-q').focus(); },
+  pStav: b => { const p = projekt(b.dataset.id), pred = p.status, n = b.dataset.v; meneno(p, { status: n }, 'asist-triaz', { action: 'update_project', id: p.id, status: n }, { aktivni: pred === 'navrzeny' ? 'Projekt založen' : 'Projekt obnoven', archiv: 'Projekt uzavřen, najdeš ho dole', zamitnuty: 'Návrh odmítnut' }[n]); },
+  pUprav: b => { const p = projekt(b.dataset.id); otevriList(`<h2>Upravit projekt</h2><label class="pop">Název projektu<input class="pole" name="nazev" value="${esc(p.name)}"></label><label class="pop">K čemu je a co do něj patří. Asistent podle toho řadí nahrávky a úkoly.<textarea class="pole" name="popis" rows="6">${esc(p.description || '')}</textarea></label><label class="pop">Zaměření<select class="pole" name="scope">${[...new Set(['pitland', 'soukrome', p.scope || ''])].map(s => `<option value="${esc(s)}" ${s === (p.scope || '') ? 'selected' : ''}>${{ pitland: 'Pitland', soukrome: 'Soukromé', '': 'neurčené' }[s] || esc(s)}</option>`).join('')}</select></label>${DOLE('Uložit')}`, { nazev: 'Upravit projekt', uloz: f => { const z = { name: f.nazev.value.trim(), description: f.popis.value.trim(), scope: f.scope.value }; if (!z.name) { tost('Název nesmí být prázdný'); return; } zavriList(); meneno(p, z, 'asist-triaz', { action: 'update_project', id: p.id, ...z }, 'Uloženo'); } }); },
+  pUkoly: b => { F.p = b.dataset.id; F.hledat = true; F.moje.v = 'bez'; const o = S.ukoly.filter(t => opravdu(t) && t.project_id === F.p), m = o.filter(moje); F.moje.v = ['rada', 'po', 'bez'].sort((x, y) => m.filter(POHL[y][1]).length - m.filter(POHL[x][1]).length)[0]; location.hash = m.length || !o.length ? 'ukoly' : 'ostatni'; },
+  mZpet: b => { const i = najdiM(b.dataset.id); meneno(i, { status: 'nove', edit_body: i.final_body || i.edit_body }, 'asist-maily', { action: 'm_undo', id: i.id }, 'Vráceno do kola', 'Nevrátilo se to'); },
+  iZpet: b => { const x = S.maily.info.find(i => i.id === b.dataset.id); meneno(x, { read_at: null }, 'asist-maily', { action: 'm_info_unread', id: x.id }, 'Zase čeká v kole'); },
+  logZrus: b => { const l = S.maily.logs.find(x => x.id === b.dataset.id); meneno(l, { verdict: null, correct_to: null }, 'asist-maily', { action: 'm_log_reset', id: l.id }); },
+  qZnovu: b => { const q = S.dotazy.questions.find(x => x.id === b.dataset.id); meneno(q, { status: 'open', answer_text: null, apply_note: null }, 'asist-triaz', { action: 'rq_reopen', id: q.id }, 'Dotaz zase čeká v kole'); },
+  qPozn: b => poznamka(b.dataset.id),
+  tKdo: b => { T.kdo = b.dataset.id && b.dataset.id !== T.kdo ? b.dataset.id : null; kresli(); scrollTo(0, 0); }, tOkno: () => { T.w = T.w === 'w7' ? 'w28' : 'w7'; kresli(); },
+  vStav: b => { const x = najdiV(b), v = b.dataset.v; meneno(x, { status: v }, 'asist-zpetna-vazba', { action: b.dataset.akce, id: x.id, status: v }, { beru: 'Bereš, příště se to zkontroluje', prectena: 'Přečteno', archiv: 'V archivu' }[v]).then(() => { if (v === 'archiv' || V.arch) nacti(['vazba']); }).catch(() => {}); },
+  vNe: b => vText(b, 'nesouhlas'), vPozn: b => vText(b, null),
+  vHist: () => { V.hist = !V.hist; kresli(); },
+  vArch: () => { V.arch = !V.arch; CASTI.vazba[1].archiv = V.arch; S.vazba = null; kresli(); nacti(['vazba']); },
+  vzhled: b => { LS.pis('triazVzhled', b.dataset.v); vzhled(); kresli(); },
+  heslo: () => { zhOtevri(false); $('zhSou').focus(); },
+  odhlasit: async () => { try { await cekejNaZapis(); await posli('asist-triaz', { access: KLIC, action: 'odhlasit' }); } catch(_) {} odhlasLokalne(); location.hash = 'dnes'; ukazPrihlaseni('Odhlášeno.'); },
+};
+function vText(b, stav) { const x = najdiV(b); textList(stav ? 'S čím nesouhlasíš' : 'Poznámka', 'Souvislost, oprava nebo nový závazek. Nejbližší běh asistenta to do hodnocení zapracuje.', x.jno_note, stav ? 'Uložit nesouhlas' : 'Uložit poznámku', v => meneno(x, { jno_note: v, note_pending: true, ...(stav ? { status: stav } : {}) }, 'asist-zpetna-vazba', { action: b.dataset.akce, id: x.id, jno_note: v, ...(stav ? { status: stav } : {}) }, 'Uloženo')); }
+function poznamka(id) {
+  const zn = ((S.dotazy && S.dotazy.recordings) || []).find(r => r.recording_id === id); let rid = zn ? id : null, cas;
+  otevriList(`<h2>Poznámka k nahrávce</h2><p id="p-ktera">${zn ? esc(zn.title) : ''}</p><div id="p-hl" ${zn ? 'hidden' : ''}><label class="pop">Najdi nahrávku<input class="pole" type="search" name="q" autocomplete="off"></label><div id="p-sez"></div></div><label class="pop">Poznámka<textarea class="pole" name="t" rows="5"></textarea></label>${DOLE('Uložit')}`, { nazev: 'Poznámka k nahrávce', fokus: zn ? 'textarea' : null, uloz: f => { const v = f.t.value.trim(); if (!rid) { tost('Vyber nahrávku'); return; } if (!v) { tost('Napiš poznámku'); return; } zavriList(); zapis(() => api('asist-triaz', { action: 'rq_add', recording_id: rid, text: v })).then(() => { tost('Poznámka uložena'); return nacti(['dotazy']); }).catch(e => tost('Poznámka se neuložila: ' + e.message)); } });
+  const hl = async q => { try { const r = await api('asist-triaz', { action: 'rq_search_recordings', q }); if ($('p-sez')) $('p-sez').innerHTML = (r.recordings || []).slice(0, 8).map(n => `<button type="button" class="r" data-r="${esc(n.recording_id)}"><span>${esc(n.title || 'Bez názvu')}<span class="m">${casTxt(n.recorded_at)}</span></span></button>`).join(''); } catch(_) {} };
+  if (zn) return; hl('');
+  document.querySelector('#zast [name=q]').oninput = e => { clearTimeout(cas); cas = setTimeout(() => hl(e.target.value), 250); };
+  $('p-sez').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; rid = b.dataset.r; $('p-ktera').textContent = b.querySelector('span').firstChild.textContent; $('p-hl').hidden = true; document.querySelector('#zast textarea').focus(); };
+}
+
+/* ---------- řízení ---------- */
+const cesta = () => { const h = location.hash.slice(1); return h === 'kolo' || h === 'uklid' || ST[h] ? h : 'dnes'; };
+const TAB = { dnes: 'dnes', priprava: 'dnes', maily: 'dnes', dotazy: 'dnes', navrhy: 'dnes', nastaveni: 'dnes', kolo: 'kolo', uklid: 'ukoly', ukoly: 'ukoly', ostatni: 'ukoly', projekty: 'ukoly', tym: 'tym', vazba: 'tym' };
+let byla = null;
+function kresli() {
+  if ($('app').hidden) return;
+  const c = cesta(), nova = c !== byla;
+  if (c === 'kolo' || c === 'uklid') {
+    const dr = c === 'uklid' ? 'uklid' : 'triaz';
+    if (K && (K.druh !== dr || (!K.ids.length && S.nacteno))) K = null;
+    if (nova && K) K.od = Date.now();
+    if (K && S.nacteno && !kKonec()) { K.ids = K.ids.filter((k, n) => n < kPos() || jeZive(k)); doplnKolo(); if (!K.ids.length) K = null; }   /* co se mezitím vyřídilo jinde, z kola zmizí */
+    byla = c; if (!S.nacteno) { K = null; } kresliKolo(); if (!S.nacteno) K = null; return;
+  }
+  if ($('kolo')) { $('kolo').remove(); document.body.style.overflow = ''; $('app').inert = false; if (K && kKonec()) K = null; }
+  const fok = document.activeElement, idf = fok && fok.id === 'u-q' ? [fok.selectionStart, fok.selectionEnd] : null;
+  let h; try { h = ST[c](); } catch(e) { console.error('Stránka nejde vykreslit', c, e); h = '<div class="hl"><h1>Něco se pokazilo</h1></div><p class="m">Tahle stránka nejde zobrazit. Zkus ji načíst znovu, ostatní fungují.</p>'; }
+  $('obr').innerHTML = h;
+  if (idf && $('u-q')) { $('u-q').focus(); $('u-q').setSelectionRange(...idf); }
+  for (const a of document.querySelectorAll('nav a')) { const j = a.getAttribute('href').slice(1) === TAB[c]; j ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
+  $('t-tym').hidden = !(S.vazba && [...(S.vazba.feedback || []), ...(S.vazba.leader || [])].some(x => x.status === 'nova'));
+  if (c === 'dnes') kresliStart();
+  if (nova) { scrollTo(0, 0); byla = c; }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-k],[data-a]'); if (!b || b.disabled) return;
+  if (b.dataset.k) { if (K && KA[b.dataset.k]) KA[b.dataset.k](b); } else if (A[b.dataset.a]) A[b.dataset.a](b);
+});
+document.addEventListener('toggle', e => { const d = e.target; if (!d.dataset || !d.dataset.o || d.open === OTV.has(d.dataset.o)) return; d.open ? OTV.add(d.dataset.o) : OTV.delete(d.dataset.o); if (d.open) kresli(); }, true);
+let hledT;
+document.addEventListener('input', e => { if (e.target.id === 'u-q') { clearTimeout(hledT); hledT = setTimeout(() => { F.q = e.target.value; kresli(); }, 180); } });
+document.addEventListener('change', e => {
+  const x = e.target, d = x.dataset;
+  if (d.f) { if (d.f === 'kdo') F.ostatni.kdo = x.value; else { F[d.f] = x.value; if (d.f === 'sort') LS.pis('uSort', x.value); } kresli(); }
+  else if (d.t) { T[d.t] = d.t === 'auto' ? x.checked : x.value; kresli(); }
+  else if (d.v === 'kdo') { V.kdo = x.value; kresli(); }
+  else if (d.log && x.value) { const l = S.maily.logs.find(y => y.id === d.log), pred = [l.verdict, l.correct_to], to = x.value; Object.assign(l, { verdict: 'spatne', correct_to: to, revert_status: null }); const zn = () => $('draha') ? kresliKartu(true) : kresli(); zn(); tost('Přesune se do 15 minut, AI si to zapamatuje'); zapis(() => api('asist-maily', { action: 'm_log_fix', id: l.id, correct_to: to }), er => { [l.verdict, l.correct_to] = pred; zn(); tost('Oprava se neuložila: ' + er.message); }); }
+  else if (x.id === 'm-vsem') { vec(kTed()).reply_all = x.checked; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if ($('zast')) zavriList(); else if ($('kolo')) KA.zavri(); return; }
+  if ($('zast')) { if (e.key === 'Tab') { const f = [...$('zast').querySelectorAll('button,input,select,textarea')].filter(x => x.offsetParent), a = document.activeElement; if (e.shiftKey && (a === f[0] || !f.includes(a))) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } return; }
+  if (!$('draha') || e.ctrlKey || e.metaKey || e.altKey || e.repeat || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (/^[1-6]$/.test(e.key)) { const b = document.querySelectorAll('#k-tl .sest button')[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } } else if (e.key === 'z' || e.key === 'Z') vratit();
+});
+addEventListener('hashchange', () => { zavriList(true); kresli(); });
+let rozmer; addEventListener('resize', () => { clearTimeout(rozmer); rozmer = setTimeout(() => { if ($('draha')) kresliDrahu(); else kresliStart(); }, 80); });
+matchMedia('(prefers-color-scheme:light)').addEventListener('change', vzhled);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && KLIC && !$('app').hidden && !$('kolo') && !$('zast') && Date.now() - S.nacteno > 180000) { if (K && !kPos()) K = null; nacti(); } });
+vzhled();
+$('prihl').addEventListener('submit', prihlasit); $('zhF').addEventListener('submit', zhUloz);
+$('zhZpet').onclick = zhZavri; $('zhUkaz').onchange = e => { for (const i of ['zhSou', 'zhNove', 'zhNove2']) $(i).type = e.target.checked ? 'text' : 'password'; };
+(async () => {
+  KLIC = LS.cti(LS_KLIC);
+  if (!KLIC) return ukazPrihlaseni('');
+  try { await vstup(); }
+  catch(e) { if (e.stav === 401) { odhlasLokalne(); ukazPrihlaseni(hlaska(401, e.info)); } else if ($('app').hidden) { $('start').innerHTML = '<p>Nejde se spojit. Zkontroluj internet.</p><button class="velke" onclick="location.reload()">Zkusit znovu</button>'; } }
+})();
+</script>
+</body>
+</html>
