@@ -400,7 +400,8 @@ const poTerminu = t => !!t.due_date && t.due_date < dnes();
 const zpozdeni = t => { const n = dniOd(t.due_date); return n + ' ' + plu(n, 'den', 'dny', 'dní') + ' po termínu'; };
 const kdyTxt = t => !t.due_date ? 'bez termínu' : velke(denTxt(t.due_date)).replace(/^(Pondělí|Úterý|Středa|Čtvrtek|Pátek|Sobota|Neděle) /, (m, d) => ({ Pondělí: 'po', Úterý: 'út', Středa: 'st', Čtvrtek: 'čt', Pátek: 'pá', Sobota: 'so', Neděle: 'ne' }[d] + ' ')) + (t.due_time ? ' ' + t.due_time.slice(0, 5) : '');
 /* komu trello-sync zakládá kartu */
-const maTrello = o => /danny|dan(iel)? peták|\bdpe\b|\btom\b|tomáš/i.test(o || '');
+const TRELLO = 'tom|tomas|tomik|tomas zamek|tom zamek|tza|martin|martin d.|martin dittrych|mdi|danny|daniel|daniel petak|dan petak|danny petak|petak|dpe'.split('|');
+const maTrello = o => (o || '').split(/[+/,&]/).some(x => TRELLO.includes(norm(x.replace(/\([^)]*\)/g, '')).replace(/\s+/g, ' ').trim()));
 function coDal(t) {
   if (jeJNO(t.owner)) return poTerminu(t) ? 'Do kalendáře přijde, až dostane nový termín' : t.due_date ? 'Po schválení přijde do kalendáře' : 'Do kalendáře přijde, až dostane termín';
   if (maTrello(t.owner)) return 'Po schválení vznikne karta v Trellu';
