@@ -532,6 +532,15 @@ const mText = i => i.edit_body != null ? i.edit_body : (i.draft_body || '');
 const mDel = i => i.category === 'delegace' && !i._odpovim || !!i._deleguju;
 const qMoz = q => { let o = q.options; if (typeof o === 'string') { try { o = JSON.parse(o); } catch(_) { o = null; } } return Array.isArray(o) ? o.map(String) : []; };
 
+/* možnosti typu „někdo jiný – napíšu jméno“: nejdřív se zeptat na text, teprve pak odeslat */
+const mozPise = o => { const x = norm(o).replace(/[^a-z0-9=]+/g, ' ').trim();
+  return /\b(napis(u|te|eme)?|dopln(im|it|ime|te)?|upresn(i|im|it|ime|ete)|uved(u|te|eme)?|uvest)\b|\bkdo$/.test(x) || /(^|\b(nekdo|neco|nekoho) |=)jin(y|a|e|i|ak|eho|ou)$/.test(x) || /^(ne )?(nekdo |neco )?jin(y|a|e|i|ak) (nevim|jina|osoba|clovek|typ|jmeno|datum|termin|sam|externi sam|externista|zamestnanec|clen tymu|kombinace|sestava|ucetni|uchazec|firma|dodavatel|den|pribuzna|pribuzny)$/.test(x); };
+const mozTxt = o => esc(o) + (mozPise(o) && !/[….]$/.test(o) ? '…' : '');
+function mozOdpovez(o, otazka, hotovo) {
+  if (!mozPise(o)) return hotovo(o);
+  const x = norm(o), cela = /^\W*(ne\W+)?(nekdo |neco )?jin|^\W*(napis|dopln|upresn|uved)/.test(x);   /* „Libča ano, druhý jiný (uvedu)“: první část odpovědi se nesmí ztratit */
+  textList(/jmen|kdo|osob|clovek|mluvci|sam\b/.test(x) ? 'Kdo to je?' : 'Doplň odpověď', otazka, '', 'Odpovědět', v => hotovo(cela ? v : o + ': ' + v), 3);
+}
 /* akce tlačítek na kartě */
 const KA = {
   volba(b) { const t = vec(kTed()); if (t) rozhodni(uKrok([t], b.dataset.v)); },
@@ -552,7 +561,7 @@ const KA = {
   mArchiv() { rozhodni(mKrok(vec(kTed()), 'hotovo', 'k_archivaci', { action: 'm_archive' })); },
   mNe() { rozhodni(mKrok(vec(kTed()), 'zamitnuto', 'k_archivaci', { action: 'm_dismiss' })); },
   mPokyn() { const i = vec(kTed()); textList('Pokyn pro AI', 'Co má AI s tímhle e-mailem udělat? Třeba „odmítni slušně“ nebo „navrhni termín příští týden“.', '', 'Předat AI', v => rozhodni(mKrok(i, 'nekdy', 'odpovezeno', { action: 'm_answer', text: v, ...(mDel(i) ? {} : { body: mText(i) }) }))); },
-  mMoz(b) { const i = vec(kTed()); rozhodni(mKrok(i, 'schvaleno', 'odpovezeno', { action: 'm_answer', text: b.dataset.t })); },
+  mMoz(b) { const i = vec(kTed()); mozOdpovez(b.dataset.t, i.question || 'Co s tímhle?', v => rozhodni(mKrok(i, 'schvaleno', 'odpovezeno', { action: 'm_answer', text: v }))); },
   mJinak() { const i = vec(kTed()); textList('Odpovědět jinak', i.question || 'Co s tímhle?', '', 'Odpovědět', v => rozhodni(mKrok(i, 'schvaleno', 'odpovezeno', { action: 'm_answer', text: v }))); },
   mSam() { const i = vec(kTed()); i._odpovim = true; i._deleguju = false; kresliKartu(); },
   mUprav() {
@@ -568,7 +577,7 @@ const KA = {
     document.querySelector('#zast [name=kdo]').onchange = e => { $('m-jin').hidden = e.target.value !== '__'; };
   },
   qAno() { const q = vec(kTed()); rozhodni(qKrok(q, 'schvaleno', 'rq_answer', q.suggestion)); },
-  qMoz(b) { rozhodni(qKrok(vec(kTed()), 'schvaleno', 'rq_answer', b.dataset.t)); },
+  qMoz(b) { const q = vec(kTed()); mozOdpovez(b.dataset.t, q.question, v => rozhodni(qKrok(q, 'schvaleno', 'rq_answer', v))); },
   qJinak() { const q = vec(kTed()); textList('Odpověď', q.question, '', 'Odpovědět', v => rozhodni(qKrok(q, 'schvaleno', 'rq_answer', v))); },
   qNe() { rozhodni(qKrok(vec(kTed()), 'zamitnuto', 'rq_dismiss', '')); },
   iPrecteno() { const b = vec(kTed()); rozhodni(stavKrok(b, 'hotovo', { read_at: new Date().toISOString() }, { action: 'm_info_read', id: b.id }, { action: 'm_info_unread', id: b.id }, 'asist-maily')); },
@@ -605,7 +614,7 @@ function kartaHtml(k, det) {
     return { zdroj: 'E-mail, ' + casTxt(v.received_at), potom: nej ? 'AI to zpracuje při dalším běhu' : 'Odejde do 15 minut, do té doby jde vrátit', telo: `
       ${v.status === 'chyba' ? `<div class="kerb">Odeslání se nepovedlo: ${esc(v.bot_error || 'neznámá chyba')}</div>` : ''}${nadpis(kdo + ': ' + (v.subject || 'bez předmětu'))}
       ${v.summary ? `<p class="k-proc">${esc(v.summary)}</p>` : ''}${pozn.map(p => `<p class="k-proc">${esc(p)}</p>`).join('')}${v.jno_note ? `<p class="k-proc">Tvůj pokyn: ${esc(v.jno_note)}</p>` : ''}
-      ${nej ? `<div class="k-navrh"><div class="m">AI se ptá</div><div class="box">${esc(v.question || 'Co s tímhle?')}</div></div>${qMoz(v).length ? `<div class="moz">${qMoz(v).map(o => `<button data-k="mMoz" data-t="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : ''}`
+      ${nej ? `<div class="k-navrh"><div class="m">AI se ptá</div><div class="box">${esc(v.question || 'Co s tímhle?')}</div></div>${qMoz(v).length ? `<div class="moz">${qMoz(v).map(o => `<button data-k="mMoz" data-t="${esc(o)}">${mozTxt(o)}</button>`).join('')}</div>` : ''}`
         : del ? `<div class="k-navrh"><div class="m">Předat: ${esc(v.delegate_to || 'zatím nikdo nevybrán')}${v.delegate_email && v.delegate_email !== v.delegate_to ? ', ' + esc(v.delegate_email) : ''}</div><div class="box">${esc(v.delegate_body || 'Bez průvodního textu')}</div></div>`
         : `<div class="k-navrh"><div class="m">${v.edit_body != null ? 'Tvoje odpověď' : 'Navržená odpověď'} pro ${esc(v.reply_to || v.from_email)}</div><div class="box">${esc(mText(v) || 'Zatím prázdná')}</div><button class="txt" data-k="mUprav">✎ Upravit text</button>${v.reply_cc ? `<label class="zas"><input type="checkbox" id="m-vsem" ${v.reply_all ? 'checked' : ''}> Odpovědět i ostatním: ${esc(v.reply_cc)}</label>` : ''}</div>`}
       ${v.context_md || v.gmail_url ? `<button class="txt" data-k="detail">${det ? 'Skrýt souvislosti' : 'Souvislosti'}</button>${det ? kontext : ''}` : ''}`, pata: '', tl: rady(R), bok: kontext ? '<h2>Souvislosti</h2>' + kontext : '' };
@@ -613,7 +622,7 @@ function kartaHtml(k, det) {
   if (k[0] === 'q') {
     const n = ((S.dotazy && S.dotazy.recordings) || []).find(r => r.recording_id === v.recording_id), moz = qMoz(v).filter(o => o !== v.suggestion);
     return { zdroj: 'Dotaz k nahrávce' + (n ? ', ' + DM(n.recorded_at) : ''), potom: 'Odpověď zapracuje nejbližší běh asistenta', telo: `${nadpis(v.question)}${v.context ? `<p class="k-proc">${esc(v.context)}</p>` : ''}
-      ${v.suggestion ? `<div class="k-navrh"><div class="m">Asistent si myslí</div><div class="box">${esc(v.suggestion)}</div></div>` : ''}${moz.length ? `<div class="moz">${moz.map(o => `<button data-k="qMoz" data-t="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : ''}`, pata: '',
+      ${v.suggestion ? `<div class="k-navrh"><div class="m">Asistent si myslí</div><div class="box">${esc(v.suggestion)}</div></div>` : ''}${moz.length ? `<div class="moz">${moz.map(o => `<button data-k="qMoz" data-t="${esc(o)}">${mozTxt(o)}</button>`).join('')}</div>` : ''}`, pata: '',
       tl: rady([v.suggestion ? [['✓ Ano, takhle', 'qAno', 'b-ok']] : [['✓ Odpovědět', 'qJinak', 'b-ok']], [...(v.suggestion ? [['Odpovědět jinak', 'qJinak', 'b-n']] : []), ['✗ Zahodit', 'qNe', 'b-z']]]), bok: n && n.summary_md ? `<h2>${esc(n.title || 'Nahrávka')}</h2>` + md(n.summary_md) : '' };
   }
   if (k[0] === 'i') {
@@ -947,7 +956,7 @@ ST.registr = () => {
   const C = rCeka(), u = C.length ? C[RG.posun % C.length] : null, dane = D.ukoly.filter(x => x.druh === 'k odsouhlasení' && x.stav === 'otevřený' && x.rozhodnuti), H = rHlidat(), UK = D.ukoly.filter(x => x.druh === 'úkol'), otev = UK.filter(x => x.stav === 'otevřený').length;
   const pr = { 'vysoká': 0, 'střední': 1, 'nízká': 2 };
   return nad + pole
-    + (u ? `<section class="kar"><div class="m">K rozhodnutí${C.length > 1 ? `, zbývá ${C.length}` : ''}</div><h2 style="margin-top:4px">${esc(nbsp(u.otazka || u.nazev))}</h2><p style="margin-top:10px;font-size:15px;line-height:22px;color:var(--t2)">${rText(u.kontext)}</p><div class="moz" style="margin-top:16px">${(Array.isArray(u.moznosti) && u.moznosti.length ? u.moznosti : ['Ano', 'Ne']).map((m, i) => `<button ${i ? '' : 'style="background:var(--lime);color:#111"'} data-a="rRozh" data-id="${u.id}" data-v="${i}">${esc(m)}</button>`).join('')}<button data-a="rJinak" data-id="${u.id}">Jinak…</button></div>${C.length > 1 ? '<button class="txt" style="margin:12px 0 -8px -8px" data-a="rDalsi">Nechat na jindy, ukázat další</button>' : ''}</section>` : '')
+    + (u ? `<section class="kar"><div class="m">K rozhodnutí${C.length > 1 ? `, zbývá ${C.length}` : ''}</div><h2 style="margin-top:4px">${esc(nbsp(u.otazka || u.nazev))}</h2><p style="margin-top:10px;font-size:15px;line-height:22px;color:var(--t2)">${rText(u.kontext)}</p><div class="moz" style="margin-top:16px">${(Array.isArray(u.moznosti) && u.moznosti.length ? u.moznosti : ['Ano', 'Ne']).map((m, i) => `<button ${i ? '' : 'style="background:var(--lime);color:#111"'} data-a="rRozh" data-id="${u.id}" data-v="${i}">${mozTxt(m)}</button>`).join('')}<button data-a="rJinak" data-id="${u.id}">Jinak…</button></div>${C.length > 1 ? '<button class="txt" style="margin:12px 0 -8px -8px" data-a="rDalsi">Nechat na jindy, ukázat další</button>' : ''}</section>` : '')
     + (H.p.length + H.k.length ? `<section class="kar"><div class="kerb" style="margin-bottom:4px">Hlídat</div>${H.p.map((p, i) => `<a class="r" ${i ? '' : 'style="border:0"'} href="#projekt/${p.slug}"><span>${esc(p.nazev)}<span class="m">rozbité${p.detail ? ': ' + esc(p.detail) : ''}</span></span>${SIP}</a>`).join('')}${H.k.map((k, i) => { const x = rKlic(k), s = i || H.p.length ? '' : 'style="border:0"'; return x.v ? `<a class="r" ${s} href="#projekt/${x.v[0]}">${x.t}</span>${SIP}</a>` : `<div class="r" ${s}>${x.t}</span></div>`; }).join('')}</section>` : '')
     + `<section class="sek">${dane.length ? roz('rdane', 'Rozhodnuto, čeká na Clauda', dane.length, () => dane.map(x => `<div class="r"><span>${esc(x.otazka || x.nazev)}<span class="m">Tvoje odpověď: ${esc(x.rozhodnuti)}</span></span><button class="txt" style="flex:none" data-a="rZpet" data-id="${x.id}">Vrátit</button></div>`).join('')) : ''}
     ${roz('rvse', 'Všechny projekty', D.projekty.length, () => `<select class="pole" style="margin:0 0 6px" data-rg="nb" aria-label="Notebook"><option value="">Všechny notebooky</option>${Object.keys(RNB).map(k => [k, D.projekty.filter(p => p.notebook === k).length]).filter(x => x[1]).map(([k, n]) => `<option value="${k}" ${RG.nb === k ? 'selected' : ''}>${velke(RNB[k])} (${n})</option>`).join('')}</select>` + ['rozbité', 'běží', 'rozpracované', 'živé', 'pozastavené', 'spí', 'mrtvé'].map(s => { const L = D.projekty.filter(p => p.stav === s && (!RG.nb || p.notebook === RG.nb)); return L.length ? `<h2 style="margin:18px 0 4px">${RST[s][0]} ${L.length}</h2>${L.map(p => radek('projekt/' + p.slug, esc(p.nazev) + (p.soukrome ? ' <span class="pr">soukromé</span>' : ''), [RG.nb ? '' : RNB[p.notebook], 'naposledy ' + DM(p.upraveno)].filter(Boolean).join(', '))).join('')}` : ''; }).join(''))}
@@ -1021,7 +1030,7 @@ const A = {
   rObnov: () => { RG.chyba = ''; regNacti(); kresli(); },
   rDetail: b => { delete RG.det[b.dataset.id]; kresli(); },
   rDalsi: () => { RG.posun++; kresli(); },
-  rRozh: b => { const u = rU(b.dataset.id), m = Array.isArray(u.moznosti) && u.moznosti.length ? u.moznosti : ['Ano', 'Ne']; rOdpoved(u, m[+b.dataset.v]); },
+  rRozh: b => { const u = rU(b.dataset.id), m = Array.isArray(u.moznosti) && u.moznosti.length ? u.moznosti : ['Ano', 'Ne']; mozOdpovez(m[+b.dataset.v], u.otazka || u.nazev, v => rOdpoved(u, v)); },
   rJinak: b => { const u = rU(b.dataset.id); textList('Jinak', u.otazka || u.nazev, '', 'Uložit odpověď', v => rOdpoved(u, v), 4); },
   rZpet: b => { const u = rU(b.dataset.id); meneno(u, { rozhodnuti: null, rozhodnuto: null }, 'asist-registr', { action: 'rozhodni_zpet', id: u.id }, 'Otázka zase čeká', 'Vrátit už to nejde'); },
   rStav: b => { const u = rU(b.dataset.id), v = b.dataset.v; meneno(u, { stav: v }, 'asist-registr', { action: 'ukol', id: u.id, stav: v }, { 'hotový': 'Hotovo', 'zrušený': 'Zrušeno', 'otevřený': 'Úkol je zpátky' }[v]); },
