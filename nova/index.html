@@ -188,6 +188,9 @@ nav{position:sticky;top:0;bottom:auto;display:flex;gap:4px;padding:14px 28px;bac
 .sest{gap:10px}.sest small{display:block;font:15px/20px Inter,system-ui,sans-serif;opacity:.75}.sest button{height:98px}.sest b{font-size:25px}.sest span{font-size:16px;font-stretch:100%}.k-blok{display:none}
 }
 @media (min-width:1000px) and (max-width:1199px){#kolo{grid-template-columns:minmax(0,1fr) 300px}#kolo:not(.konec) .k-lev{display:none}#draha,.k-tl{grid-column:1}.k-pra{grid-column:2}}
+/* registr */
+.stitek{border-radius:9px;padding:4px 10px;font:600 14px/20px Saira,system-ui,sans-serif;background:var(--k2);color:var(--t2)}.stitek.zivy{background:var(--lime);color:#111}.stitek.zly{background:var(--b-z);color:var(--f-z)}
+.kod{overflow-x:auto;margin:10px 0;padding:12px 14px;border-radius:14px;background:var(--k2);font:13px/19px ui-monospace,Menlo,monospace;white-space:pre}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -342,8 +345,9 @@ const CASTI = {
   vazba: ['asist-zpetna-vazba', { action: 'fb_list', archiv: false }, r => { S.vazba = r; }],
   tym: ['asist-tym', {}, r => { S.tym = r; }],
   trello: ['asist-triaz', { action: 'list_trello' }, r => { S.trello = r.events || []; }],
+  registr: ['asist-registr', { action: 'pocet' }, r => { S.regPocet = r; }],
 };
-const NAZVY = { navrhy: 'návrhy úkolů', ukoly: 'úkoly', projekty: 'projekty', brief: 'ranní příprava', dotazy: 'dotazy', maily: 'maily', vazba: 'zpětná vazba', tym: 'přehled týmu', trello: 'Trello' };
+const NAZVY = { navrhy: 'návrhy úkolů', ukoly: 'úkoly', projekty: 'projekty', brief: 'ranní příprava', dotazy: 'dotazy', maily: 'maily', vazba: 'zpětná vazba', tym: 'přehled týmu', trello: 'Trello', registr: 'registr projektů' };
 let novaUloha = null;
 function sloz(r) { for (const t of r.tasks || []) novaUloha.set(t.id, t); for (const n of r.recordings || []) S.nahr[n.recording_id] = n; if (r.projects && !S.proj.length) S.projJmena = r.projects; }
 let nacita = null;
@@ -719,7 +723,7 @@ ST.dnes = () => {
     : '<section class="kar"><h2>Čistý stůl</h2><p class="m" style="margin-top:8px;font-size:15px">Nic nečeká na tvoje rozhodnutí.</p></section>'}
   <section class="sek"><h2>Do večera</h2>${P === null ? `<div class="cas-r" style="display:block"><span class="m">${S.chyby.brief ? 'Program se nenačetl.' : nac ? '' : 'Dnešní příprava ještě nevznikla.'}</span></div>` : P.length ? P.map(([c, t]) => `<div class="cas-r"><b>${c}</b><span>${esc(t)}</span></div>`).join('') : '<div class="cas-r" style="display:block"><span class="m">V kalendáři už dnes nic není.</span></div>'}
     ${radek('priprava', 'Celá ranní příprava', '')}</section>
-  <section class="sek"><h2>Přehledy</h2>${radek('maily', 'Maily', mTxt)}${radek('dotazy', 'Dotazy a nahrávky', S.dotazy ? (dot ? dot + ' ' + plu(dot, 'čeká', 'čekají', 'čeká') + ' na odpověď' : 'nic nečeká') : '')}${radek('navrhy', 'Všechny návrhy úkolů', navrhy ? navrhy + ' v seznamu podle nahrávek' : 'žádné nečekají')}</section>${chybyTxt()}`;
+  <section class="sek"><h2>Přehledy</h2>${radek('maily', 'Maily', mTxt)}${radek('dotazy', 'Dotazy a nahrávky', S.dotazy ? (dot ? dot + ' ' + plu(dot, 'čeká', 'čekají', 'čeká') + ' na odpověď' : 'nic nečeká') : '')}${radek('navrhy', 'Všechny návrhy úkolů', navrhy ? navrhy + ' v seznamu podle nahrávek' : 'žádné nečekají')}${radek('registr', 'Registr projektů', regTxt())}</section>${chybyTxt()}`;
 };
 const chybyTxt = () => { const c = Object.keys(S.chyby); return c.length ? `<div class="pozn">Nenačetlo se: ${c.map(k => NAZVY[k]).join(', ')}. <button class="txt" data-a="obnov">Zkusit znovu</button></div>` : ''; };
 function kresliStart() { const s = $('s-svg'); if (!s) return; const w = s.parentNode.clientWidth, d = okruh(w, 320, -2); s.setAttribute('viewBox', `0 0 ${w} 318`); s.innerHTML = `<path d="${d}" style="stroke:var(--dr)" stroke-width="10"/>${K && K.druh === 'triaz' && !kKonec() ? useky(d, K.kroky, K.ids.length, 10) : ''}<path d="M60 2V22" style="stroke:var(--sv)" stroke-width="3"/><circle cx="60" cy="12" r="17" style="fill:var(--sv2)"/><circle cx="60" cy="12" r="9" style="fill:var(--sv)"/>`; }
@@ -880,6 +884,97 @@ ST.vazba = () => {
 };
 
 /* nastavení */
+/* registr projektů (24. 12. 2026): tabulky registr_* přes funkci asist-registr */
+const RG = { q: '', nb: '', kdy: 0, y: 0, det: {}, nacita: false, chyba: '', posun: 0, zm: null, cas: 0 };
+const RST = { 'běží': ['Běží', 'zivy'], 'rozbité': ['Rozbité', 'zly'], 'rozpracované': ['Rozpracované', ''], 'živé': ['Podklad', ''], 'spí': ['Spí', ''], 'pozastavené': ['Pozastavené', ''], 'mrtvé': ['Ukončené', ''] };
+const RNB = { 'soukromý': 'soukromý notebook', 'služební': 'služební notebook', 'oba': 'oba notebooky', 'cloud': 'v cloudu', 'neznámý': 'neví se, na kterém notebooku' };
+const RTYP = [['databáze', 'Databáze'], ['tabulka', 'Tabulky'], ['funkce', 'Funkce'], ['klíč', 'Klíče'], ['služba', 'Služby'], ['úloha', 'Naplánované úlohy'], ['repozitář', 'Repozitáře'], ['soubor', 'Soubory'], ['projekt', 'Navazuje na']];
+async function regNacti() {
+  if (RG.nacita) return; RG.nacita = true;
+  try { await cekejNaZapis(); S.registr = await api('asist-registr', { action: 'prehled' }); RG.chyba = ''; RG.det = {}; }
+  catch(e) { RG.chyba = e.message; }
+  finally { RG.kdy = Date.now(); RG.nacita = false; if (KLIC && /^(registr|projekt)$/.test(cesta())) kresli(); }
+}
+async function regDetail(slug) {
+  RG.det[slug] = { nacita: true };
+  try { RG.det[slug] = await api('asist-registr', { action: 'projekt', slug }); } catch(e) { RG.det[slug] = { chyba: e.message }; }
+  if (KLIC && cesta() === 'projekt') kresli();
+}
+/* co není v popisu projektu, může být v runbooku nebo v historii: to hledá databáze */
+async function regZminky() {
+  const q = RG.q.trim(); if (norm(q).length < 3 || (RG.zm && RG.zm.q === q)) return;
+  const zm = RG.zm = { q, L: null };
+  try { zm.L = (await api('asist-registr', { action: 'hledej', text: q })).zminky || []; } catch(_) { zm.L = []; }
+  if (RG.zm === zm && KLIC && cesta() === 'registr') kresli();
+}
+const rP = slug => S.registr.projekty.find(p => p.slug === slug);
+const rU = id => S.registr.ukoly.find(u => String(u.id) === String(id));
+const rCeka = () => S.registr.ukoly.filter(u => u.druh === 'k odsouhlasení' && u.stav === 'otevřený' && !u.rozhodnuti);
+const rHlidat = () => ({ p: S.registr.projekty.filter(p => p.stav === 'rozbité'), k: S.registr.klice.filter(k => k.stav === 'platný' && k.plati_do && k.plati_do <= zaDni(45)).sort((a, b) => a.plati_do.localeCompare(b.plati_do)) });
+const regTxt = () => {
+  const r = S.regPocet; if (!r && !S.registr) return '';
+  const h = S.registr ? rHlidat() : null, n = S.registr ? rCeka().length : r.rozhodnout, k = h ? h.p.length + h.k.length : r.rozbite + r.klice;
+  return [n ? `${n} ${plu(n, 'otázka čeká', 'otázky čekají', 'otázek čeká')} na tebe` : '', k ? `${k} ${plu(k, 'věc', 'věci', 'věcí')} hlídat` : ''].filter(Boolean).join(', ') || 'nic nečeká';
+};
+/* adresy webů v textu udělá klikací */
+const rText = s => esc(String(s ?? '').replace(/`/g, '')).replace(/(^|[\s(„])((?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:cz|com|app|io|ai|eu|dev)(?![a-z0-9-]|\.[a-z])(?:\/[^\s<),;“]*)?)/gi, (m, a, u) => `${a}<a href="${/^http/i.test(u) ? u : 'https://' + u}" target="_blank" rel="noopener">${u}</a>`);
+const rRadek = (p, proc) => radek('projekt/' + p.slug, esc(p.nazev) + (p.soukrome ? ' <span class="pr">soukromé</span>' : ''), [(RST[p.stav] || [p.stav])[0].toLowerCase(), RNB[p.notebook], proc].filter(Boolean).join(', '));
+function rHledej(q) {
+  const w = norm(q).split(/\s+/).filter(Boolean), out = [];
+  for (const p of S.registr.projekty) {
+    const text = norm([p.nazev, p.slug, p.popis, p.detail, p.kde, p.zavislosti, p.pouziva].join(' ')), V = S.registr.vazby.filter(v => v[0] === p.slug), n = V.map(v => norm(v[2] + ' ' + (v[3] || '')));
+    if (!w.every(x => text.includes(x) || n.some(y => y.includes(x)))) continue;
+    const proc = V.filter((v, i) => w.some(x => n[i].includes(x))).slice(0, 2).map(v => esc(v[2]));
+    out.push({ p, proc: proc.length ? 'sahá na ' + proc.join(' a ') : '', v: (w.every(x => norm(p.nazev).includes(x)) ? 0 : proc.length ? 1 : 2) + (p.stav === 'mrtvé' ? 3 : 0) });
+  }
+  return out.sort((a, b) => a.v - b.v || a.p.nazev.localeCompare(b.p.nazev, 'cs'));
+}
+const rKlic = k => { const v = S.registr.vazby.find(x => x[1] === 'klíč' && x[2] === k.nazev), zb = k.plati_do ? -dniOd(k.plati_do) : null, t = `<span>${esc(k.nazev)}<span class="m">${[k.stav !== 'platný' ? k.stav : '', k.plati_do ? (zb < 0 ? `<span class="po">platnost skončila ${DM(k.plati_do)}</span>` : `platí do ${DM(k.plati_do)}${zb <= 60 ? ', zbývá ' + zb + ' ' + plu(zb, 'den', 'dny', 'dní') : ''}`) : '', esc(k.k_cemu || '')].filter(Boolean).join('. ')}</span>`; return { v, t }; };
+const rNacitam = nad => { if (!RG.nacita && !RG.chyba) regNacti(); return nad + (RG.chyba && !RG.nacita ? `<div class="cekej">Registr se nenačetl: ${esc(RG.chyba)}<br><button class="txt" data-a="rObnov">Zkusit znovu</button></div>` : '<div class="cekej">Načítám…</div>'); };
+ST.registr = () => {
+  const nad = ZPET('dnes', 'Dnes') + '<div class="hl"><h1>Registr projektů</h1></div>', D = S.registr;
+  if (!D) return rNacitam(nad);
+  if (Date.now() - RG.kdy > 180000) regNacti();
+  const q = RG.q.trim(), pole = `<input class="pole" id="r-q" type="search" autocomplete="off" placeholder="Hledat projekt, tabulku, službu, klíč" aria-label="Hledat v registru" value="${esc(RG.q)}" style="margin:0 0 18px">`;
+  if (q) {
+    const L = rHledej(q), w = norm(q).split(/\s+/), KL = D.klice.filter(k => w.every(x => norm([k.nazev, k.sluzba, k.k_cemu, k.kde].join(' ')).includes(x)));
+    const zm = RG.zm && RG.zm.q === q ? RG.zm.L : norm(q).length < 3 ? [] : null, Z = (zm || []).filter(z => rP(z.slug) && !L.some(x => x.p.slug === z.slug));
+    return nad + pole + `<h2 style="padding:0 6px;margin-bottom:6px">${L.length ? `${L.length} ${plu(L.length, 'projekt', 'projekty', 'projektů')}` : !zm ? 'Hledám…' : Z.length || KL.length ? 'Žádný projekt přímo neodpovídá' : 'Nic neodpovídá'}</h2>${L.map(x => rRadek(x.p, x.proc)).join('')}`
+      + (Z.length ? `<section class="sek"><h2>Zmínky v návodech a historii</h2>${Z.map(z => radek('projekt/' + z.slug, esc(rP(z.slug).nazev), `${z.kde === 'runbook' ? 'V runbooku' : 'V historii'}: … ${esc(z.ukazka.replace(/[`*|#]+/g, '').replace(/\s+/g, ' ').trim())} …`)).join('')}</section>` : '')
+      + (KL.length ? `<section class="sek"><h2>Klíče</h2>${KL.map(k => `<div class="r">${rKlic(k).t}<span class="m">Uložený: ${rText(k.kde)}</span></span></div>`).join('')}</section>` : '');
+  }
+  const C = rCeka(), u = C.length ? C[RG.posun % C.length] : null, dane = D.ukoly.filter(x => x.druh === 'k odsouhlasení' && x.stav === 'otevřený' && x.rozhodnuti), H = rHlidat(), UK = D.ukoly.filter(x => x.druh === 'úkol'), otev = UK.filter(x => x.stav === 'otevřený').length;
+  const pr = { 'vysoká': 0, 'střední': 1, 'nízká': 2 };
+  return nad + pole
+    + (u ? `<section class="kar"><div class="m">K rozhodnutí${C.length > 1 ? `, zbývá ${C.length}` : ''}</div><h2 style="margin-top:4px">${esc(nbsp(u.otazka || u.nazev))}</h2><p style="margin-top:10px;font-size:15px;line-height:22px;color:var(--t2)">${rText(u.kontext)}</p><div class="moz" style="margin-top:16px">${(Array.isArray(u.moznosti) && u.moznosti.length ? u.moznosti : ['Ano', 'Ne']).map((m, i) => `<button ${i ? '' : 'style="background:var(--lime);color:#111"'} data-a="rRozh" data-id="${u.id}" data-v="${i}">${esc(m)}</button>`).join('')}<button data-a="rJinak" data-id="${u.id}">Jinak…</button></div>${C.length > 1 ? '<button class="txt" style="margin:12px 0 -8px -8px" data-a="rDalsi">Nechat na jindy, ukázat další</button>' : ''}</section>` : '')
+    + (H.p.length + H.k.length ? `<section class="kar"><div class="kerb" style="margin-bottom:4px">Hlídat</div>${H.p.map((p, i) => `<a class="r" ${i ? '' : 'style="border:0"'} href="#projekt/${p.slug}"><span>${esc(p.nazev)}<span class="m">rozbité${p.detail ? ': ' + esc(p.detail) : ''}</span></span>${SIP}</a>`).join('')}${H.k.map((k, i) => { const x = rKlic(k), s = i || H.p.length ? '' : 'style="border:0"'; return x.v ? `<a class="r" ${s} href="#projekt/${x.v[0]}">${x.t}</span>${SIP}</a>` : `<div class="r" ${s}>${x.t}</span></div>`; }).join('')}</section>` : '')
+    + `<section class="sek">${dane.length ? roz('rdane', 'Rozhodnuto, čeká na Clauda', dane.length, () => dane.map(x => `<div class="r"><span>${esc(x.otazka || x.nazev)}<span class="m">Tvoje odpověď: ${esc(x.rozhodnuti)}</span></span><button class="txt" style="flex:none" data-a="rZpet" data-id="${x.id}">Vrátit</button></div>`).join('')) : ''}
+    ${roz('rvse', 'Všechny projekty', D.projekty.length, () => `<select class="pole" style="margin:0 0 6px" data-rg="nb" aria-label="Notebook"><option value="">Všechny notebooky</option>${Object.keys(RNB).map(k => [k, D.projekty.filter(p => p.notebook === k).length]).filter(x => x[1]).map(([k, n]) => `<option value="${k}" ${RG.nb === k ? 'selected' : ''}>${velke(RNB[k])} (${n})</option>`).join('')}</select>` + ['rozbité', 'běží', 'rozpracované', 'živé', 'pozastavené', 'spí', 'mrtvé'].map(s => { const L = D.projekty.filter(p => p.stav === s && (!RG.nb || p.notebook === RG.nb)); return L.length ? `<h2 style="margin:18px 0 4px">${RST[s][0]} ${L.length}</h2>${L.map(p => radek('projekt/' + p.slug, esc(p.nazev) + (p.soukrome ? ' <span class="pr">soukromé</span>' : ''), [RG.nb ? '' : RNB[p.notebook], 'naposledy ' + DM(p.upraveno)].filter(Boolean).join(', '))).join('')}` : ''; }).join(''))}
+    ${roz('rzm', 'Co se změnilo za 14 dní', D.zmeny.length ? D.zmeny.length + ' ' + plu(D.zmeny.length, 'zápis', 'zápisy', 'zápisů') : 'nic', () => D.zmeny.map((z, i) => `${i && D.zmeny[i - 1].datum === z.datum ? '' : `<h2 style="margin:18px 0 2px;font-size:17px">${velke(denTxt(z.datum))}</h2>`}<div class="r" style="display:block;padding:10px 0"><a href="#projekt/${esc(z.projekt)}">${esc((rP(z.projekt) || {}).nazev || z.projekt)}</a><div style="font-size:15px;line-height:22px;color:var(--t2);margin-top:2px">${rText(z.text)}</div></div>`).join('') || '<p class="m">Nic nového.</p>')}
+    ${roz('ruk', 'Úkoly kolem projektů', otev, () => UK.slice().sort((a, b) => (a.stav !== 'otevřený') - (b.stav !== 'otevřený') || (a.termin || '9').localeCompare(b.termin || '9') || (pr[a.priorita] ?? 3) - (pr[b.priorita] ?? 3)).map(x => x.stav !== 'otevřený' ? `<div class="r"><span><b>${x.stav === 'hotový' ? 'Hotovo' : 'Zrušeno'}</b><span class="m">${esc(x.nazev)}</span></span><button class="txt" style="flex:none" data-a="rStav" data-id="${x.id}" data-v="otevřený">Vrátit</button></div>` : `<div class="r"><div><button style="text-align:left;font:16px/22px Inter,system-ui,sans-serif" data-a="det" data-id="ru${x.id}" aria-expanded="${OTV.has('ru' + x.id)}">${esc(String(x.nazev).replace(/`/g, ''))}</button><span class="m">${[x.termin ? 'do ' + DM(x.termin) : '', x.priorita ? x.priorita + ' důležitost' : '', x.projekt && rP(x.projekt) ? esc(rP(x.projekt).nazev) : ''].filter(Boolean).join(', ')}</span>${OTV.has('ru' + x.id) ? `<div style="font-size:15px;line-height:22px;color:var(--t2);margin-top:6px">${rText(String(x.kontext || '').replace(/\*\*/g, ''))}</div>` : ''}</div><button class="b b-v" style="flex:none;width:52px" data-a="rStav" data-id="${x.id}" data-v="hotový" aria-label="Hotovo"><span class="dd">✓✓</span></button><button class="b b-z" style="flex:none;width:52px" data-a="rStav" data-id="${x.id}" data-v="zrušený" aria-label="Zrušit úkol">✗</button></div>`).join(''))}
+    ${roz('rkl', 'Klíče a přístupy', D.klice.length, () => '<p class="m" style="margin-bottom:6px">Hodnoty klíčů tu nejsou, jen kde jsou uložené.</p>' + D.klice.map(k => `<div class="r">${rKlic(k).t}<span class="m">Uložený: ${rText(k.kde)}</span></span></div>`).join(''))}</section>
+    <p class="m" style="padding:0 6px">Registr plní Claude na obou noteboocích.${D.kopie ? ` Kopie na soukromém Macu je z ${casTxt(D.kopie)}.` : ''}</p>`;
+};
+ST.projekt = () => {
+  const nad = ZPET('registr', 'Registr'), D = S.registr; if (!D) return rNacitam(nad);
+  const slug = decodeURIComponent(location.hash.split('/')[1] || ''), p = rP(slug); if (!p) return nad + '<div class="cekej">Tenhle projekt v registru není.</div>';
+  if (!RG.det[slug]) regDetail(slug);
+  const d = RG.det[slug], V = D.vazby.filter(v => v[0] === slug), st = RST[p.stav] || [p.stav, ''];
+  const kdoDalsi = v => { const L = D.vazby.filter(x => x[1] === v[1] && x[2] === v[2] && x[0] !== slug).map(x => rP(x[0])).filter(Boolean); if (!L.length) return ''; const uk = L.length > 4 ? L.slice(0, 3) : L; return `Sahá na to i ${uk.map(x => `<a href="#projekt/${x.slug}">${esc(x.nazev.replace(/ \(.*/, ''))}</a>`).join(', ')}${L.length > uk.length ? ` a dalších ${L.length - uk.length}` : ''}`; };
+  const vaz = v => { const cil = v[1] === 'projekt' && rP(v[2]); return `<div class="r" style="min-height:0;padding:10px 0"><span>${cil ? `<a href="#projekt/${cil.slug}">${esc(cil.nazev)}</a>` : esc(v[2])}<span class="m">${[esc(v[3] || ''), kdoDalsi(v)].filter(Boolean).join('. ')}</span></span></div>`; };
+  const hist = d && d.zmeny ? d.zmeny : [], nove = hist.filter(z => !/^(dřívější stav|původní řádek)$/.test(z.znacka || '')), stare = hist.filter(z => !nove.includes(z)), zap = z => `<div class="r" style="display:block;padding:10px 0"><b>${DM(z.datum)} ${z.datum.slice(0, 4)}</b><span class="m">${[z.zdroj ? esc(z.zdroj) : '', z.notebook ? RNB[z.notebook] : ''].filter(Boolean).join(', ')}</span><div style="font-size:15px;line-height:22px;color:var(--t2);margin-top:4px;white-space:pre-wrap">${rText(String(z.text).replace(/\*\*/g, ''))}</div></div>`;
+  return nad + `<div class="hl" style="margin-bottom:10px"><h1 style="font-size:27px;line-height:34px">${esc(p.nazev)}</h1></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 6px;margin-bottom:16px"><span class="stitek ${st[1]}">${st[0]}</span><span class="stitek">${velke(RNB[p.notebook] || p.notebook)}</span>${p.soukrome ? '<span class="stitek">Soukromé</span>' : ''}<span class="stitek">Naposledy ${DM(p.upraveno)}</span></div>
+  <section class="kar"><p style="font-size:17px;line-height:25px">${rText(p.popis)}</p>${p.detail ? `<div class="pozn"><b>Teď:</b> ${rText(p.detail)}</div>` : ''}${p.pouziva ? `<p class="m" style="margin-top:12px">Používá: ${esc(p.pouziva)}</p>` : ''}</section>
+  <section class="sek"><h2>Kde to je</h2>${String(p.kde || '').split(' · ').filter(Boolean).map(x => `<div class="r" style="min-height:0;padding:10px 6px"><span>${rText(x)}</span></div>`).join('')}</section>
+  ${V.length ? `<section class="sek"><h2>Na co sahá</h2><div style="padding:0 6px">${RTYP.map(([t, n]) => { const L = V.filter(v => v[1] === t); return L.length ? `<h3 class="m" style="margin:14px 0 2px;font:600 15px/20px Saira,system-ui,sans-serif">${n}</h3>${L.map(vaz).join('')}` : ''; }).join('')}</div></section>` : ''}
+  ${p.zavislosti ? `<section class="sek"><h2>Co potřebuje k běhu</h2><p style="padding:0 6px;font-size:15px;line-height:22px;color:var(--t2)">${rText(p.zavislosti)}</p></section>` : ''}
+  <section class="sek">${!d || d.nacita ? '<div class="cekej" style="padding:20px 6px">Načítám runbook a historii…</div>' : d.chyba ? `<div class="cekej" style="padding:20px 6px">Runbook a historie se nenačetly: ${esc(d.chyba)}<br><button class="txt" data-a="rDetail" data-id="${esc(slug)}">Zkusit znovu</button></div>`
+    : (d.runbook ? roz('rrb' + slug, 'Runbook', 'Jak se to spouští, nasazuje a opravuje. Upraveno ' + DM(d.runbook.upraveno), () => rRunbook(d.runbook.obsah)) : '') + (nove.length ? roz('rhi' + slug, 'Historie', nove.length + ' ' + plu(nove.length, 'zápis', 'zápisy', 'zápisů'), () => nove.map(zap).join('')) : '') + (stare.length ? roz('rst' + slug, 'Starší popisy', stare.length, () => stare.map(zap).join('')) : '')}</section>`;
+};
+/* runbooky mají i bloky kódu, ty md() neumí */
+const rRunbook = t => String(t || '').split(/^\s*```.*$/m).map((x, i) => i % 2 ? `<pre class="kod">${esc(x.replace(/^\n|\n$/g, ''))}</pre>` : md(x)).join('');
+
 ST.nastaveni = () => ZPET('dnes', 'Dnes') + `<div class="hl"><h1>Nastavení</h1></div><section class="sek"><h2>Vzhled</h2><div class="prep" style="margin-top:10px;grid-auto-flow:row;grid-template-columns:1.6fr 1fr 1fr">${[['auto', 'Podle telefonu'], ['den', 'Den'], ['noc', 'Noc']].map(([k, t]) => `<button data-a="vzhled" data-v="${k}" aria-pressed="${(LS.cti('triazVzhled') || 'auto') === k}">${t}</button>`).join('')}</div></section>
   <section class="sek"><button class="r" data-a="heslo"><span>Změnit heslo</span>${SIP}</button><a class="r" href="../"><span>Stará podoba triáže<span class="m">Pracuje nad stejnými daty</span></span>${SIP}</a><button class="r" data-a="odhlasit"><span>Odhlásit se z tohoto zařízení</span>${SIP}</button></section>
   <section class="sek"><h2>Klávesy v kole</h2><p class="m" style="padding:6px">1 upravit, 2 schválit, 3 hotovo, 4 patnáct minut, 5 někdy, 6 zamítnout, Z vrátit, Esc zavřít</p></section>`;
@@ -922,10 +1017,18 @@ const A = {
   vNe: b => vText(b, 'nesouhlas'), vPozn: b => vText(b, null),
   vHist: () => { V.hist = !V.hist; kresli(); },
   vArch: () => { V.arch = !V.arch; CASTI.vazba[1].archiv = V.arch; S.vazba = null; kresli(); nacti(['vazba']); },
+  rObnov: () => { RG.chyba = ''; regNacti(); kresli(); },
+  rDetail: b => { delete RG.det[b.dataset.id]; kresli(); },
+  rDalsi: () => { RG.posun++; kresli(); },
+  rRozh: b => { const u = rU(b.dataset.id), m = Array.isArray(u.moznosti) && u.moznosti.length ? u.moznosti : ['Ano', 'Ne']; rOdpoved(u, m[+b.dataset.v]); },
+  rJinak: b => { const u = rU(b.dataset.id); textList('Jinak', u.otazka || u.nazev, '', 'Uložit odpověď', v => rOdpoved(u, v), 4); },
+  rZpet: b => { const u = rU(b.dataset.id); meneno(u, { rozhodnuti: null, rozhodnuto: null }, 'asist-registr', { action: 'rozhodni_zpet', id: u.id }, 'Otázka zase čeká', 'Vrátit už to nejde'); },
+  rStav: b => { const u = rU(b.dataset.id), v = b.dataset.v; meneno(u, { stav: v }, 'asist-registr', { action: 'ukol', id: u.id, stav: v }, { 'hotový': 'Hotovo', 'zrušený': 'Zrušeno', 'otevřený': 'Úkol je zpátky' }[v]); },
   vzhled: b => { LS.pis('triazVzhled', b.dataset.v); vzhled(); kresli(); },
   heslo: () => { zhOtevri(false); $('zhSou').focus(); },
   odhlasit: async () => { try { await cekejNaZapis(); await posli('asist-triaz', { access: KLIC, action: 'odhlasit' }); } catch(_) {} odhlasLokalne(); location.hash = 'dnes'; ukazPrihlaseni('Odhlášeno.'); },
 };
+function rOdpoved(u, text) { meneno(u, { rozhodnuti: text, rozhodnuto: new Date().toISOString() }, 'asist-registr', { action: 'rozhodni', id: u.id, text }, 'Uloženo, Claude to zařídí'); }
 function vText(b, stav) { const x = najdiV(b); textList(stav ? 'S čím nesouhlasíš' : 'Poznámka', 'Souvislost, oprava nebo nový závazek. Nejbližší běh asistenta to do hodnocení zapracuje.', x.jno_note, stav ? 'Uložit nesouhlas' : 'Uložit poznámku', v => meneno(x, { jno_note: v, note_pending: true, ...(stav ? { status: stav } : {}) }, 'asist-zpetna-vazba', { action: b.dataset.akce, id: x.id, jno_note: v, ...(stav ? { status: stav } : {}) }, 'Uloženo')); }
 function poznamka(id) {
   const zn = ((S.dotazy && S.dotazy.recordings) || []).find(r => r.recording_id === id); let rid = zn ? id : null, cas;
@@ -937,12 +1040,12 @@ function poznamka(id) {
 }
 
 /* ---------- řízení ---------- */
-const cesta = () => { const h = location.hash.slice(1); return h === 'kolo' || h === 'uklid' || ST[h] ? h : 'dnes'; };
-const TAB = { dnes: 'dnes', priprava: 'dnes', maily: 'dnes', dotazy: 'dnes', navrhy: 'dnes', nastaveni: 'dnes', kolo: 'kolo', uklid: 'ukoly', ukoly: 'ukoly', ostatni: 'ukoly', projekty: 'ukoly', tym: 'tym', vazba: 'tym' };
+const cesta = () => { const h = location.hash.slice(1).split('/')[0]; return h === 'kolo' || h === 'uklid' || ST[h] ? h : 'dnes'; };
+const TAB = { dnes: 'dnes', priprava: 'dnes', maily: 'dnes', dotazy: 'dnes', navrhy: 'dnes', registr: 'dnes', projekt: 'dnes', nastaveni: 'dnes', kolo: 'kolo', uklid: 'ukoly', ukoly: 'ukoly', ostatni: 'ukoly', projekty: 'ukoly', tym: 'tym', vazba: 'tym' };
 let byla = null;
 function kresli() {
   if ($('app').hidden) return;
-  const c = cesta(), nova = c !== byla;
+  const c = cesta(), klic = c === 'projekt' ? location.hash : c, nova = klic !== byla;
   if (c === 'kolo' || c === 'uklid') {
     const dr = c === 'uklid' ? 'uklid' : 'triaz';
     if (K && (K.druh !== dr || (!K.ids.length && S.nacteno))) K = null;
@@ -951,27 +1054,29 @@ function kresli() {
     byla = c; if (!S.nacteno) { K = null; } kresliKolo(); if (!S.nacteno) K = null; return;
   }
   if ($('kolo')) { $('kolo').remove(); document.body.style.overflow = ''; $('app').inert = false; if (K && kKonec()) K = null; }
-  const fok = document.activeElement, idf = fok && fok.id === 'u-q' ? [fok.selectionStart, fok.selectionEnd] : null;
+  const fok = document.activeElement, idf = fok && /^[ur]-q$/.test(fok.id) ? [fok.id, fok.selectionStart, fok.selectionEnd] : null;
   let h; try { h = ST[c](); } catch(e) { console.error('Stránka nejde vykreslit', c, e); h = '<div class="hl"><h1>Něco se pokazilo</h1></div><p class="m">Tahle stránka nejde zobrazit. Zkus ji načíst znovu, ostatní fungují.</p>'; }
   $('obr').innerHTML = h;
-  if (idf && $('u-q')) { $('u-q').focus(); $('u-q').setSelectionRange(...idf); }
+  if (idf && $(idf[0])) { $(idf[0]).focus(); $(idf[0]).setSelectionRange(idf[1], idf[2]); }
   for (const a of document.querySelectorAll('nav a')) { const j = a.getAttribute('href').slice(1) === TAB[c]; j ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
   $('t-tym').hidden = !(S.vazba && [...(S.vazba.feedback || []), ...(S.vazba.leader || [])].some(x => x.status === 'nova'));
   if (c === 'dnes') kresliStart();
-  if (nova) { scrollTo(0, 0); byla = c; }
+  if (nova) { scrollTo(0, c === 'registr' && /^#projekt/.test(byla || '') ? RG.y : 0); byla = klic; }   /* z projektu zpátky na stejné místo v seznamu */
 }
 document.addEventListener('click', e => {
+  if (cesta() === 'registr' && e.target.closest('a[href^="#projekt/"]')) RG.y = scrollY;
   const b = e.target.closest('[data-k],[data-a]'); if (!b || b.disabled) return;
   if (b.dataset.k) { if (K && KA[b.dataset.k]) KA[b.dataset.k](b); } else if (A[b.dataset.a]) A[b.dataset.a](b);
 });
 document.addEventListener('toggle', e => { const d = e.target; if (!d.dataset || !d.dataset.o || d.open === OTV.has(d.dataset.o)) return; d.open ? OTV.add(d.dataset.o) : OTV.delete(d.dataset.o); if (d.open) kresli(); }, true);
 let hledT;
-document.addEventListener('input', e => { if (e.target.id === 'u-q') { clearTimeout(hledT); hledT = setTimeout(() => { F.q = e.target.value; kresli(); }, 180); } });
+document.addEventListener('input', e => { if (e.target.id === 'r-q') { clearTimeout(hledT); hledT = setTimeout(() => { RG.q = e.target.value; kresli(); clearTimeout(RG.cas); RG.cas = setTimeout(regZminky, 250); }, 150); } if (e.target.id === 'u-q') { clearTimeout(hledT); hledT = setTimeout(() => { F.q = e.target.value; kresli(); }, 180); } });
 document.addEventListener('change', e => {
   const x = e.target, d = x.dataset;
   if (d.f) { if (d.f === 'kdo') F.ostatni.kdo = x.value; else { F[d.f] = x.value; if (d.f === 'sort') LS.pis('uSort', x.value); } kresli(); }
   else if (d.t) { T[d.t] = d.t === 'auto' ? x.checked : x.value; kresli(); }
   else if (d.v === 'kdo') { V.kdo = x.value; kresli(); }
+  else if (d.rg) { RG[d.rg] = x.value; kresli(); }
   else if (d.log && x.value) { const l = S.maily.logs.find(y => y.id === d.log), pred = [l.verdict, l.correct_to], to = x.value; Object.assign(l, { verdict: 'spatne', correct_to: to, revert_status: null }); const zn = () => $('draha') ? kresliKartu(true) : kresli(); zn(); tost('Přesune se do 15 minut, AI si to zapamatuje'); zapis(() => api('asist-maily', { action: 'm_log_fix', id: l.id, correct_to: to }), er => { [l.verdict, l.correct_to] = pred; zn(); tost('Oprava se neuložila: ' + er.message); }); }
   else if (x.id === 'm-vsem') { vec(kTed()).reply_all = x.checked; }
 });
