@@ -395,7 +395,8 @@ const ulozUkol = (id, z) => api('asist-ukoly', { action: 'update', id, ...z }).t
 const poTerminu = t => !!t.due_date && t.due_date < dnes();
 const zpozdeni = t => { const n = dniOd(t.due_date); return n + ' ' + plu(n, 'den', 'dny', 'dní') + ' po termínu'; };
 const kdyTxt = t => !t.due_date ? 'bez termínu' : velke(denTxt(t.due_date)).replace(/^(Pondělí|Úterý|Středa|Čtvrtek|Pátek|Sobota|Neděle) /, (m, d) => ({ Pondělí: 'po', Úterý: 'út', Středa: 'st', Čtvrtek: 'čt', Pátek: 'pá', Sobota: 'so', Neděle: 'ne' }[d] + ' ')) + (t.due_time ? ' ' + t.due_time.slice(0, 5) : '');
-const maTrello = o => /danny|dan(iel)? peták|\bdpe\b|\btom\b|tomáš|páťa|patrik/i.test(o || '');
+/* komu trello-sync zakládá kartu */
+const maTrello = o => /danny|dan(iel)? peták|\bdpe\b|\btom\b|tomáš/i.test(o || '');
 function coDal(t) {
   if (jeJNO(t.owner)) return poTerminu(t) ? 'Do kalendáře přijde, až dostane nový termín' : t.due_date ? 'Po schválení přijde do kalendáře' : 'Do kalendáře přijde, až dostane termín';
   if (maTrello(t.owner)) return 'Po schválení vznikne karta v Trellu';
