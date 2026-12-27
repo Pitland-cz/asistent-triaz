@@ -400,8 +400,8 @@ const poTerminu = t => !!t.due_date && t.due_date < dnes();
 const zpozdeni = t => { const n = dniOd(t.due_date); return n + ' ' + plu(n, 'den', 'dny', 'dní') + ' po termínu'; };
 const kdyTxt = t => !t.due_date ? 'bez termínu' : velke(denTxt(t.due_date)).replace(/^(Pondělí|Úterý|Středa|Čtvrtek|Pátek|Sobota|Neděle) /, (m, d) => ({ Pondělí: 'po', Úterý: 'út', Středa: 'st', Čtvrtek: 'čt', Pátek: 'pá', Sobota: 'so', Neděle: 'ne' }[d] + ' ')) + (t.due_time ? ' ' + t.due_time.slice(0, 5) : '');
 /* komu trello-sync zakládá kartu */
-const TRELLO = 'tom|tomas|tomik|tomas zamek|tom zamek|tza|martin|martin d.|martin dittrych|mdi|danny|daniel|daniel petak|dan petak|danny petak|petak|dpe'.split('|');
-const maTrello = o => (o || '').split(/[+/,&]/).some(x => TRELLO.includes(norm(x.replace(/\([^)]*\)/g, '')).replace(/\s+/g, ' ').trim()));
+const TRELLO = 'tom|tomas|tomik|tomas zamek|tom zamek|tza|martin|martin d|martin dittrych|mdi|danny|daniel|daniel petak|dan petak|danny petak|petak|dpe'.split('|');
+const maTrello = o => (o || '').split(/[+/,&]/).some(x => TRELLO.includes(norm(x.replace(/\([^)]*\)/g, '').replace(/\./g, ' ')).replace(/\s+/g, ' ').trim()));
 function coDal(t) {
   if (jeJNO(t.owner)) return poTerminu(t) ? 'Do kalendáře přijde, až dostane nový termín' : t.due_date ? 'Po schválení přijde do kalendáře' : 'Do kalendáře přijde, až dostane termín';
   if (maTrello(t.owner)) return 'Po schválení vznikne karta v Trellu';
@@ -770,7 +770,7 @@ function strankaUkoly(kde) {
   if (!S.nacteno || (S.chyby.ukoly && !S.ukoly.length)) return `<div class="hl"><h1>Úkoly</h1></div>${PREP_U()}${cekej('ukoly')}`;
   const lide = {}; if (kde === 'ostatni') for (const t of zaklad.filter(opravdu)) for (const o of komu(t)) lide[o] = (lide[o] || 0) + 1;
   const osobni = f.kdo ? zaklad.filter(t => komu(t).includes(f.kdo)) : zaklad, hledam = !!(F.q.trim() || F.p), sel = filtruj(osobni), po = osobni.filter(POHL.po[1]).length;
-  const klice = kde === 'moje' ? ['rada', 'po', 'bez', 'ctvrt', 'nekdy'] : ['vse', 'po', 'tyden', 'bez', 'ctvrt', 'nekdy'];
+  const klice = kde === 'moje' ? ['vse', 'rada', 'po', 'bez', 'ctvrt', 'nekdy'] : ['vse', 'po', 'tyden', 'bez', 'ctvrt', 'nekdy'];
   const razeni = f.v === 'rada' || f.v === 'po' || f.v === 'tyden' ? podleData : F.sort === 'old' ? (a, b) => (a.created_at || '').localeCompare(b.created_at || '') : F.sort === 'new' ? (a, b) => (b.created_at || '').localeCompare(a.created_at || '') : podlePrio;
   const vse = hledam && F.q.trim();   /* hledání jde napříč pohledy */
   const L = vidim([kde, vse ? '*' : f.v, f.kdo, F.q, F.p, F.sort].join('|'), () => (vse ? sel : sel.filter(POHL[f.v][1])).slice().sort(razeni));
@@ -781,7 +781,7 @@ function strankaUkoly(kde) {
   ${kde === 'moje' && !hledam ? `<div style="padding:0 6px;margin-bottom:18px"><div class="m">Otevřených máš ${mam}, cíl je nejvýš ${CIL}</div><div class="prub ${mam > CIL ? 'nad' : ''}"><i style="width:${Math.min(100, mam > CIL ? CIL / mam * 100 : mam / CIL * 100)}%"></i></div></div>` : ''}
   ${kde === 'ostatni' ? `<select class="pole" style="margin:0 0 14px" data-f="kdo" aria-label="Člověk"><option value="">Všichni lidé</option>${Object.keys(lide).sort((a, b) => lide[b] - lide[a] || a.localeCompare(b, 'cs')).map(o => `<option value="${esc(o)}" ${f.kdo === o ? 'selected' : ''}>${esc(o)} (${lide[o]})</option>`).join('')}</select>` : ''}
   ${vse ? '' : `<div class="moz" style="margin:0 0 16px" role="group" aria-label="Které úkoly">${klice.map(k => `<button data-a="pohled" data-kde="${kde}" data-v="${k}" aria-pressed="${f.v === k}">${POHL[k][0]} ${sel.filter(POHL[k][1]).length}</button>`).join('')}</div>`}
-  <h2 style="padding:0 6px;margin-bottom:10px">${vse ? `Nalezeno ${L.length}` : POHL[f.v][0]}</h2>
+  <h2 style="padding:0 6px;margin-bottom:10px">${vse ? `Nalezeno ${L.length}` : POHL[f.v][0]}</h2>${!vse && f.v === 'rada' && sel.filter(opravdu).length > sel.filter(POHL.rada[1]).length ? `<p class="m" style="padding:0 6px;margin:-6px 0 12px">Jen úkoly s termínem ode dneška, ${sel.filter(POHL.rada[1]).length} z ${sel.filter(opravdu).length}. Zbytek je pod tlačítky nahoře.</p>` : ''}
   ${L.slice(0, F.n).map(t => ukolRadek(t, tlPro(t), kde === 'ostatni')).join('') || `<p class="m" style="padding:0 6px">${vse ? 'Nic neodpovídá.' : f.v === 'rada' ? 'Žádný úkol s termínem dnes nebo později.' : 'Tady nic není.'}</p>`}
   ${L.length > F.n ? `<button class="velke" style="background:var(--b-e);color:var(--f-e)" data-a="dalsich">Zobrazit dalších ${Math.min(30, L.length - F.n)}</button>` : ''}`;
 }
@@ -1016,7 +1016,7 @@ const A = {
   hledat: () => { F.hledat = !F.hledat; if (!F.hledat) { F.q = ''; F.p = ''; } kresli(); if (F.hledat) $('u-q').focus(); },
   pStav: b => { const p = projekt(b.dataset.id), pred = p.status, n = b.dataset.v; meneno(p, { status: n }, 'asist-triaz', { action: 'update_project', id: p.id, status: n }, { aktivni: pred === 'navrzeny' ? 'Projekt založen' : 'Projekt obnoven', archiv: 'Projekt uzavřen, najdeš ho dole', zamitnuty: 'Návrh odmítnut' }[n]); },
   pUprav: b => { const p = projekt(b.dataset.id); otevriList(`<h2>Upravit projekt</h2><label class="pop">Název projektu<input class="pole" name="nazev" value="${esc(p.name)}"></label><label class="pop">K čemu je a co do něj patří. Asistent podle toho řadí nahrávky a úkoly.<textarea class="pole" name="popis" rows="6">${esc(p.description || '')}</textarea></label><label class="pop">Zaměření<select class="pole" name="scope">${[...new Set(['pitland', 'soukrome', p.scope || ''])].map(s => `<option value="${esc(s)}" ${s === (p.scope || '') ? 'selected' : ''}>${{ pitland: 'Pitland', soukrome: 'Soukromé', '': 'neurčené' }[s] || esc(s)}</option>`).join('')}</select></label>${DOLE('Uložit')}`, { nazev: 'Upravit projekt', uloz: f => { const z = { name: f.nazev.value.trim(), description: f.popis.value.trim(), scope: f.scope.value }; if (!z.name) { tost('Název nesmí být prázdný'); return; } zavriList(); meneno(p, z, 'asist-triaz', { action: 'update_project', id: p.id, ...z }, 'Uloženo'); } }); },
-  pUkoly: b => { F.p = b.dataset.id; F.hledat = true; F.moje.v = 'bez'; const o = S.ukoly.filter(t => opravdu(t) && t.project_id === F.p), m = o.filter(moje); F.moje.v = ['rada', 'po', 'bez'].sort((x, y) => m.filter(POHL[y][1]).length - m.filter(POHL[x][1]).length)[0]; location.hash = m.length || !o.length ? 'ukoly' : 'ostatni'; },
+  pUkoly: b => { F.p = b.dataset.id; F.hledat = true; const o = S.ukoly.filter(t => opravdu(t) && t.project_id === F.p), m = o.filter(moje); F.moje.v = 'vse'; location.hash = m.length || !o.length ? 'ukoly' : 'ostatni'; },
   mZpet: b => { const i = najdiM(b.dataset.id); meneno(i, { status: 'nove', edit_body: i.final_body || i.edit_body }, 'asist-maily', { action: 'm_undo', id: i.id }, 'Vráceno do kola', 'Nevrátilo se to'); },
   iZpet: b => { const x = S.maily.info.find(i => i.id === b.dataset.id); meneno(x, { read_at: null }, 'asist-maily', { action: 'm_info_unread', id: x.id }, 'Zase čeká v kole'); },
   logZrus: b => { const l = S.maily.logs.find(x => x.id === b.dataset.id); meneno(l, { verdict: null, correct_to: null }, 'asist-maily', { action: 'm_log_reset', id: l.id }); },
