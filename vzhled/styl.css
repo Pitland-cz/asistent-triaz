@@ -285,7 +285,7 @@
   .rad { @apply mb-5 }
   .zapust { @apply my-3 rounded-[22px] px-5 py-4 text-[15px]/[23px] text-telo; background: var(--za); box-shadow: var(--zas) }
   .tich > h2, .rad > h2, .vz-l h2 { @apply mx-3 mb-1.5 text-[15px]/[22px] font-semibold text-vedl; letter-spacing: 0 }
-  .leg { @apply mx-3 -mt-1.5 mb-1.5 text-[13px]/[18px] } .vz-l .txt { @apply mx-0.5 }
+  .vz-l .txt { @apply mx-0.5 }
   .nad { @apply text-[15px]/[22px] font-medium text-vedl }
   .tren h2 { @apply mt-1.5 text-[29px]/[35px] text-balance; letter-spacing: -.025em } .tren p:not(.nad) { @apply mt-2.5 text-telo } .tren.tich { @apply px-6 py-5 } .tren.tich h2 { @apply mx-0 text-[21px]/[27px] text-text }
   .poz { @apply text-[15px]/[22px] text-telo } .poz b { @apply font-semibold text-text }
@@ -301,12 +301,21 @@
   .lide { @apply mt-2 grid grid-cols-2 gap-2 }
   .lide a { @apply flex min-h-[60px] flex-col justify-center rounded-[20px] px-4 py-2 no-underline; background: var(--ti); box-shadow: var(--tis); transition: background .18s } .lide b { @apply truncate font-medium }
   .vz-l { @apply mb-6 } .prvni { @apply flex flex-col } .prvni .vz-l { @apply order-1 } .prvni .vz-p { @apply order-2 } .vz:not(.prvni) .vz-l { @apply hidden }
-  .tec { @apply flex flex-none items-center gap-[5px] } .tec i { @apply size-2 rounded-full }
+  /* příprava: tři kroky schůzky na jedné ose */
+  .prip .kroky { @apply m-0 mt-4 list-none p-0 }
+  .prip .kroky > li { @apply relative pb-7 pl-7 } .prip .kroky > li:last-child { @apply pb-0 }
+  .prip .kroky > li::before { content: ""; @apply absolute top-[8px] left-0 size-3 rounded-full; box-shadow: inset 0 0 0 2.5px var(--f-ok) }
+  .prip .kroky > li:not(:last-child)::after { content: ""; @apply absolute top-[26px] bottom-[-2px] left-[5px] w-0.5 rounded-full; background: var(--c) }
+  .prip h2 { @apply text-[21px]/[28px] font-semibold; letter-spacing: -.015em } .prip .kroky > li > p:not(.m) { @apply mt-1 text-[17px]/[26px] text-pretty }
+  .otz { @apply m-0 mt-2.5 grid list-none gap-4 p-0 } .otz > li > b { @apply block text-[17px]/[25px] font-semibold text-pretty } .otz > li > p { @apply mt-0.5 text-[15px]/[22px] text-pretty text-telo }
+  .ukr { @apply -ml-2.5 flex min-h-9 items-center gap-1 rounded-[14px] px-2.5 py-1.5 text-left text-[15px]/[21px]; transition: background .18s } .ukr .po { color: var(--po) } .ukr .ic { @apply size-4 flex-none text-vedl; transition: transform .18s } .ukr[aria-expanded=true] .ic { transform: rotate(90deg) }
+  .otu { @apply -mx-3 mt-1 }
+  .zdr { @apply mt-6 border-0 pt-4; border-top: 1px solid var(--c) }
   .dilek { @apply grid grid-cols-[22px_minmax(0,1fr)_auto] items-start gap-x-2.5 px-3 py-2 text-[16px]/[23px] } .dilek .zna .ic { @apply mt-[2px] size-[18px]; stroke-width: 2.25 } .dilek .m { @apply leading-[23px] } .dilek.bezs .m { @apply hidden }
   .roz-t .dilek { @apply px-0 text-[15px]/[22px] }
   .body { @apply m-0 grid list-none gap-4 p-0 pt-1 text-[15px]/[22px] text-telo } .body b { @apply font-semibold text-text } .body li > b { @apply mb-0.5 block }
   .pri { @apply mt-1.5 flex gap-2 text-text } .pri .ic { @apply mt-[3px] size-4 text-vedl }
-  .rad .roz > summary > span:first-child { @apply flex items-baseline gap-2 } .rad .roz-t { @apply pt-1 }
+  .rad:not(.dal) .roz > summary > span:first-child { @apply flex items-baseline gap-2 } .rad .roz-t { @apply pt-1 }
   .zv .ic { @apply inline-block size-4 align-[-2px]; stroke-width: 2.5 } .zv.ok { color: var(--f-ok) } .zv.ne { color: var(--f-z) } .zv.pul { color: var(--f-c) } .kol { @apply inline-block size-2.5 rounded-full }
   .zapust .md h2, .zapust .md h3, .zapust .md h4 { @apply text-[16px]/[23px] text-text } .roz-t .md p:first-child { @apply mt-0 }
   /* mřížka měsíců */
@@ -319,7 +328,7 @@
 
   /* ---------- myš: odezva pod kurzorem ---------- */
   @media (hover: hover) and (pointer: fine) {
-    nav a:hover, a.r:hover, button.r:hover, summary.r:hover, summary.mrr:hover, .lide a:hover, .dalsi:hover, .lid:hover, .k-udaje button:hover, .odl button:hover, .txt:hover, .k-vr:not(:disabled):hover, .k-blok:hover, .prep a:hover, .prep button:hover { background: var(--pod) }
+    nav a:hover, a.r:hover, button.r:hover, summary.r:hover, summary.mrr:hover, .ukr:hover, .lide a:hover, .dalsi:hover, .lid:hover, .k-udaje button:hover, .odl button:hover, .txt:hover, .k-vr:not(:disabled):hover, .k-blok:hover, .prep a:hover, .prep button:hover { background: var(--pod) }
     nav a[aria-current]:hover, .prep [aria-current]:hover, .prep [aria-pressed=true]:hover { background: var(--k3) }
     .ik:hover, .b:not(.b-ok):hover, .moz button:not([aria-pressed=true]):not(.b-ok):hover, .velke.vedl:hover, .dole .b-e:hover, .k-rada button:not(.b-ok):hover, .ctyri button:not([aria-pressed=true]):not(.b-ok):hover, .sest > button:not(.b-ok):hover i { background: var(--b-h) }
     .velke:not(.vedl):hover, .dole .b-ok:hover, .k-rada .b-ok:hover, .sest .b-ok:hover i { box-shadow: var(--zare2); transform: translateY(-1px) }
@@ -349,11 +358,12 @@
     .ctyri { @apply grid-cols-4 }
     #obr:is([data-s=vazba], [data-s=clovek], [data-s=schuzka], [data-s=mesic], [data-s=schuzky]) { @apply max-w-[1360px] }
     .vz, .prvni { @apply grid grid-cols-[210px_minmax(0,1fr)_minmax(300px,380px)] items-start gap-x-9 } .vz .vz-l, .vz:not(.prvni) .vz-l { @apply order-none block } .prvni .vz-p { @apply order-none }
-    .vz-l { @apply sticky top-24 mb-0 } .vz-l h2, .rad .leg, .rad > h2 { @apply mx-3.5 } .vz-l .txt { @apply mx-1 }
+    .vz-l { @apply sticky top-24 mb-0 } .vz-l h2, .rad > h2 { @apply mx-3.5 } .vz-l .txt { @apply mx-1 }
     .lide { @apply mt-1 grid-cols-1 gap-0.5 } .lide a { @apply min-h-10 flex-row items-center justify-between gap-2 rounded-[20px] bg-transparent px-3.5 py-1.5 shadow-none } .lide a[aria-current] { background: var(--k3) }
     .zved { @apply p-8 } .tren h2 { @apply text-[36px]/[43px] font-medium } .tren.tich { @apply px-8 } .tren .velke { @apply w-auto min-w-[220px] inline-flex } .tent h2 { @apply text-[27px]/[35px] }
     .vz-s .hl { @apply mt-0 mb-4 min-h-0 } .vz-s .hl h1 { @apply text-[30px]/[38px] }
     .vz-p .tich > h2, .vz-p .rad > h2 { @apply mt-0.5 } .verd { @apply text-[18px]/[28px] } .zapust { @apply px-7 py-5 }
+    .prip .kroky { @apply mt-5 } .prip .kroky > li { @apply pl-9 } .prip h2 { @apply text-[23px]/[30px] } .prip .kroky > li::before { @apply top-[9px] } .otz { @apply gap-4 } .otz > li > b { @apply text-[18px]/[26px] } .prip .kroky > li > p:not(.m) { @apply text-[18px]/[27px] }
 
     #zast { @apply items-center } .list { @apply rounded-[32px] pb-4.5 }
     #tost { @apply bottom-8 }
