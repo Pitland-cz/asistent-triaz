@@ -37,6 +37,7 @@
     --hrana: inset 0 0 0 1px rgba(255,255,255,.1), inset 0 1px 0 rgba(255,255,255,.18); --hranaS: inset 0 0 0 1px rgba(255,255,255,.1), inset 0 1px 0 rgba(255,255,255,.2);
     --stin: var(--hrana), 0 24px 48px -24px rgba(0,0,0,.6); --stin2: inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.22), 0 24px 60px -12px rgba(0,0,0,.7);
     --on: #F5FAF9; --onf: #0B181B; --plus: #D5F77A; --zaves: rgba(4,12,14,.6);
+    --zv: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.12)); --zvs: inset 0 0 0 1px rgba(255,255,255,.17), inset 0 1px 0 rgba(255,255,255,.38), 0 34px 64px -26px rgba(0,0,0,.85), 0 10px 22px -12px rgba(0,0,0,.5); --ti: rgba(255,255,255,.045); --tis: inset 0 0 0 1px rgba(255,255,255,.06); --za: rgba(3,12,14,.42); --zas: inset 0 2px 12px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.05); --f-ok: #C5F03A;
     --zare: inset 0 1px 0 rgba(255,255,255,.7), 0 10px 28px -12px rgba(186,242,3,.5); --zare2: inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 6px rgba(186,242,3,.14), 0 14px 34px -10px rgba(186,242,3,.55);
   }
   :root[data-svetlo] {
@@ -53,6 +54,7 @@
     --hrana: inset 0 0 0 1px rgba(255,255,255,.75), 0 0 0 1px rgba(18,52,56,.06); --hranaS: 0 0 0 1px rgba(18,52,56,.09), 0 1px 2px rgba(18,52,56,.08);
     --stin: var(--hrana), 0 22px 44px -26px rgba(18,52,56,.34); --stin2: 0 0 0 1px rgba(18,52,56,.08), 0 24px 60px -14px rgba(18,52,56,.4);
     --on: #0E2023; --onf: #FFFFFF; --plus: #3F5400; --zaves: rgba(14,32,35,.38);
+    --zv: linear-gradient(180deg, #FFFFFF, #FBFDFD); --zvs: 0 0 0 1px rgba(18,52,56,.08), 0 34px 60px -28px rgba(18,52,56,.5), 0 8px 18px -10px rgba(18,52,56,.22); --ti: rgba(255,255,255,.42); --tis: inset 0 0 0 1px rgba(255,255,255,.55); --za: rgba(18,52,56,.07); --zas: inset 0 2px 9px rgba(18,52,56,.13); --f-ok: #4F6B00;
     --zare: inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 1px rgba(110,145,0,.28), 0 10px 24px -12px rgba(110,145,0,.7); --zare2: inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 6px rgba(150,200,0,.24), 0 14px 30px -10px rgba(110,145,0,.6);
   }
   @media (prefers-reduced-transparency: reduce) { :root { --k: #1A2F34; --l: #182D32 } :root[data-svetlo] { --k: #FFFFFF; --l: #F8FBFB } }
@@ -273,13 +275,53 @@
   .kr b { @apply text-[15px]/[20px] font-semibold } .kr b span { @apply font-normal text-telo }
   .ctyri { @apply mt-4 grid grid-cols-2 gap-2 }
   .ctyri button { @apply flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-[24px] text-[15px] font-semibold; background: var(--b-e); box-shadow: var(--hranaS); transition: background .18s, transform .14s } .ctyri .ic { @apply size-4 }
+  .ctyri button.b-ok:not([aria-pressed=true]) { background: var(--lime); color: var(--naLime); box-shadow: var(--zare) }
   .ctyri button[aria-pressed=true] { background: var(--on); color: var(--onf); box-shadow: none }
+
+  /* ---------- zpětná vazba: čtyři hloubky ----------
+     zved = jediný zvednutý panel na obrazovce, tich = druhotné, rad = řádky bez panelu, zapust = důkazy pod povrchem */
+  .zved { @apply mb-5 rounded-[30px] p-6; background: var(--zv); box-shadow: var(--zvs) }
+  .tich { @apply mb-4 rounded-[24px] px-3 pt-4 pb-3; background: var(--ti); box-shadow: var(--tis) }
+  .rad { @apply mb-5 }
+  .zapust { @apply my-3 rounded-[22px] px-5 py-4 text-[15px]/[23px] text-telo; background: var(--za); box-shadow: var(--zas) }
+  .tich > h2, .rad > h2, .vz-l h2 { @apply mx-3 mb-1.5 text-[15px]/[22px] font-semibold text-vedl; letter-spacing: 0 }
+  .leg { @apply mx-3 -mt-1.5 mb-1.5 text-[13px]/[18px] } .vz-l .txt { @apply mx-0.5 }
+  .nad { @apply text-[15px]/[22px] font-medium text-vedl }
+  .tren h2 { @apply mt-1.5 text-[29px]/[35px] text-balance; letter-spacing: -.025em } .tren p:not(.nad) { @apply mt-2.5 text-telo } .tren.tich { @apply px-6 py-5 } .tren.tich h2 { @apply mx-0 text-[21px]/[27px] text-text }
+  .poz { @apply text-[15px]/[22px] text-telo } .poz b { @apply font-semibold text-text }
+  .dalsi { @apply -mx-3 mt-3 -mb-2 flex min-h-12 items-center justify-between gap-3 rounded-radek px-3 text-[15px]/[21px] font-medium no-underline; transition: background .18s } .tich:not(.tren) .dalsi { @apply mx-0 mb-0 } .dalsi .ic { @apply size-[18px] text-vedl }
+  .tent h2 { @apply mt-1.5 text-[23px]/[30px] text-pretty; letter-spacing: -.02em } .tent ul { @apply mt-4 mb-1 grid list-none gap-3 p-0 text-telo } .tent li { @apply relative pl-4.5 } .tent li::before { content: ""; @apply absolute top-[10px] left-0.5 size-1.5 rounded-full; background: var(--t3) }
+  .tent .txt { @apply mt-1.5 } .tent .ctyri { @apply mt-5 } .tent .pozn { background: var(--k2) }
+  .cl { @apply mb-3 } .cl .m { @apply mt-1 }
+  .jed { @apply px-5 pt-4 pb-4.5 } .jed p:not(.nad) { @apply mt-1 text-[16px]/[24px] }
+  .verd { @apply mx-1.5 mb-5 text-[17px]/[26px] text-pretty text-telo }
+  .reak { @apply mt-4 flex min-h-11 items-center gap-2 text-[15px]/[22px] text-telo } .reak > .ic { @apply size-[18px]; color: var(--f-ok) } .reak .txt { @apply m-0 text-[15px] }
+  .vz-s > .reak, .vz-s > .ctyri { @apply mx-1.5 }
+  .nov { @apply mb-4; background: var(--okb) }
+  .lide { @apply mt-2 grid grid-cols-2 gap-2 }
+  .lide a { @apply flex min-h-[60px] flex-col justify-center rounded-[20px] px-4 py-2 no-underline; background: var(--ti); box-shadow: var(--tis); transition: background .18s } .lide b { @apply truncate font-medium }
+  .vz-l { @apply mb-6 } .prvni { @apply flex flex-col } .prvni .vz-l { @apply order-1 } .prvni .vz-p { @apply order-2 } .vz:not(.prvni) .vz-l { @apply hidden }
+  .tec { @apply flex flex-none items-center gap-[5px] } .tec i { @apply size-2 rounded-full }
+  .dilek { @apply grid grid-cols-[22px_minmax(0,1fr)_auto] items-start gap-x-2.5 px-3 py-2 text-[16px]/[23px] } .dilek .zna .ic { @apply mt-[2px] size-[18px]; stroke-width: 2.25 } .dilek .m { @apply leading-[23px] } .dilek.bezs .m { @apply hidden }
+  .roz-t .dilek { @apply px-0 text-[15px]/[22px] }
+  .body { @apply m-0 grid list-none gap-4 p-0 pt-1 text-[15px]/[22px] text-telo } .body b { @apply font-semibold text-text } .body li > b { @apply mb-0.5 block }
+  .pri { @apply mt-1.5 flex gap-2 text-text } .pri .ic { @apply mt-[3px] size-4 text-vedl }
+  .rad .roz > summary > span:first-child { @apply flex items-baseline gap-2 } .rad .roz-t { @apply pt-1 }
+  .zv .ic { @apply inline-block size-4 align-[-2px]; stroke-width: 2.5 } .zv.ok { color: var(--f-ok) } .zv.ne { color: var(--f-z) } .zv.pul { color: var(--f-c) } .kol { @apply inline-block size-2.5 rounded-full }
+  .zapust .md h2, .zapust .md h3, .zapust .md h4 { @apply text-[16px]/[23px] text-text } .roz-t .md p:first-child { @apply mt-0 }
+  /* mřížka měsíců */
+  .mrr, .mrh { @apply grid grid-cols-[minmax(0,1fr)_auto_104px] items-center gap-x-3 px-3 text-[16px]/[22px] } .mrr { @apply min-h-11 rounded-radek py-2; transition: background .18s } .mrr b { @apply font-medium }
+  .mrh { @apply pb-0.5 } .mri { @apply grid auto-cols-[24px] grid-flow-col items-center justify-items-center } .mri em { @apply text-[13px]/[18px] text-vedl not-italic } .mri i { @apply size-2 rounded-full; opacity: .55 } .mri i.ted { @apply size-3; opacity: 1 }
+  .sta { @apply text-[14px]/[20px] text-vedl }
+  .mrd > .mrr { @apply grid-cols-[minmax(0,1fr)_auto_18px] } .mrd .sta { @apply col-start-1 row-start-2 } .mrd .sip { @apply col-start-3 row-start-1 text-vedl } .mrp > .mrh { @apply grid-cols-[minmax(0,1fr)_auto_18px] }
+  .mrd .duk { @apply col-span-3 row-start-3 mt-1 text-[15px]/[22px] text-telo } .drh b { @apply text-[18px]/[24px] font-semibold } .drh .sta { color: var(--po) }
+  .cile .cl1 { @apply mt-3 } .cile .cl1 + .cl1 { @apply mt-5 border-0 pt-5; border-top: 1px solid var(--c) } .cile h2 { @apply text-[21px]/[27px]; letter-spacing: -.015em } .cile p:not(.nad) { @apply mt-1.5 text-telo }
 
   /* ---------- myš: odezva pod kurzorem ---------- */
   @media (hover: hover) and (pointer: fine) {
-    nav a:hover, a.r:hover, button.r:hover, summary.r:hover, .lid:hover, .k-udaje button:hover, .odl button:hover, .txt:hover, .k-vr:not(:disabled):hover, .k-blok:hover, .prep a:hover, .prep button:hover { background: var(--pod) }
+    nav a:hover, a.r:hover, button.r:hover, summary.r:hover, summary.mrr:hover, .lide a:hover, .dalsi:hover, .lid:hover, .k-udaje button:hover, .odl button:hover, .txt:hover, .k-vr:not(:disabled):hover, .k-blok:hover, .prep a:hover, .prep button:hover { background: var(--pod) }
     nav a[aria-current]:hover, .prep [aria-current]:hover, .prep [aria-pressed=true]:hover { background: var(--k3) }
-    .ik:hover, .b:not(.b-ok):hover, .moz button:not([aria-pressed=true]):not(.b-ok):hover, .velke.vedl:hover, .dole .b-e:hover, .k-rada button:not(.b-ok):hover, .ctyri button:not([aria-pressed=true]):hover, .sest > button:not(.b-ok):hover i { background: var(--b-h) }
+    .ik:hover, .b:not(.b-ok):hover, .moz button:not([aria-pressed=true]):not(.b-ok):hover, .velke.vedl:hover, .dole .b-e:hover, .k-rada button:not(.b-ok):hover, .ctyri button:not([aria-pressed=true]):not(.b-ok):hover, .sest > button:not(.b-ok):hover i { background: var(--b-h) }
     .velke:not(.vedl):hover, .dole .b-ok:hover, .k-rada .b-ok:hover, .sest .b-ok:hover i { box-shadow: var(--zare2); transform: translateY(-1px) }
     .zpet:hover .ic { transform: translateX(-3px) } .zpet .ic { transition: transform .18s }
   }
@@ -305,6 +347,14 @@
     .moz button { @apply min-h-9 rounded-[18px] px-3.5 py-1.5 text-[14px]/[20px] }
     .k-tel .moz button, .list .moz button, .kar:not(.mu) .moz button { @apply min-h-11 rounded-[22px] px-4 py-2 text-[15px]/[20px] }
     .ctyri { @apply grid-cols-4 }
+    #obr:is([data-s=vazba], [data-s=clovek], [data-s=schuzka], [data-s=mesic], [data-s=schuzky]) { @apply max-w-[1360px] }
+    .vz, .prvni { @apply grid grid-cols-[210px_minmax(0,1fr)_minmax(300px,380px)] items-start gap-x-9 } .vz .vz-l, .vz:not(.prvni) .vz-l { @apply order-none block } .prvni .vz-p { @apply order-none }
+    .vz-l { @apply sticky top-24 mb-0 } .vz-l h2, .rad .leg, .rad > h2 { @apply mx-3.5 } .vz-l .txt { @apply mx-1 }
+    .lide { @apply mt-1 grid-cols-1 gap-0.5 } .lide a { @apply min-h-10 flex-row items-center justify-between gap-2 rounded-[20px] bg-transparent px-3.5 py-1.5 shadow-none } .lide a[aria-current] { background: var(--k3) }
+    .zved { @apply p-8 } .tren h2 { @apply text-[36px]/[43px] font-medium } .tren.tich { @apply px-8 } .tren .velke { @apply w-auto min-w-[220px] inline-flex } .tent h2 { @apply text-[27px]/[35px] }
+    .vz-s .hl { @apply mt-0 mb-4 min-h-0 } .vz-s .hl h1 { @apply text-[30px]/[38px] }
+    .vz-p .tich > h2, .vz-p .rad > h2 { @apply mt-0.5 } .verd { @apply text-[18px]/[28px] } .zapust { @apply px-7 py-5 }
+
     #zast { @apply items-center } .list { @apply rounded-[32px] pb-4.5 }
     #tost { @apply bottom-8 }
 
