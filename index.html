@@ -4,197 +4,490 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#12302F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Triáž">
 <title>Triáž</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='%23BAF203' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B181B'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='%23BAF203' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;1,400&family=Saira:wdth,wght@75..100,400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..600;1,400&display=swap">
 <style>
-:root{color-scheme:dark;--p:#111111;--k:#222222;--k2:#2E2E2E;--k3:#333333;--l:#1A1A1A;--t:#F7F7F5;--t2:#CFCFC9;--t3:#B4B4AE;--c:#2E2E2E;--c2:#3A3A3A;--dr:#2A2A2A;--sv:#FFFFFF;--sv2:rgba(255,255,255,.16);--lime:#BAF203;--limet:#BAF203;--po:#FF9A92;--okraj:#4A4A4A;
---b-e:#2E2E2E;--f-e:#F7F7F5;--b-v:#1D2F4A;--f-v:#A9CCFF;--b-c:#402D08;--f-c:#FFCB6B;--b-n:#33274B;--f-n:#D2BDFA;--b-z:#431E1A;--f-z:#FFAAA2;
---s-schvaleno:#BAF203;--s-hotovo:#6FA8FF;--s-ctvrt:#FFB020;--s-nekdy:#B08CF0;--s-zamitnuto:#E0584C;--stin:none;--on:#F7F7F5;--onf:#111111;--plus:#CFE98A;--kerb:#FFFFFF}
-:root[data-svetlo]{color-scheme:light;--p:#F7F7F5;--k:#FFFFFF;--k2:#EFF0EA;--k3:#E9EAE4;--l:#E9EAE4;--t:#111111;--t2:#474743;--t3:#5C5C57;--c:#DCDED5;--c2:#E0E2DA;--dr:#DCDED5;--sv:#111111;--sv2:rgba(17,17,17,.16);--limet:#4B6100;--po:#B3261E;--okraj:#A5A79D;
---b-e:#E4E6DD;--f-e:#111111;--b-v:#D8E6FB;--f-v:#174C99;--b-c:#FFE6B8;--f-c:#6E4300;--b-n:#E6DBF8;--f-n:#53358C;--b-z:#FADAD5;--f-z:#9A2519;
---s-schvaleno:#93C400;--s-hotovo:#2F6FE0;--s-ctvrt:#F08C00;--s-nekdy:#7F56C9;--s-zamitnuto:#C93A2D;--stin:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.08);--on:#111111;--onf:#FFFFFF;--plus:#4B6100;--kerb:#C9CBC2}
-*{box-sizing:border-box}
+/* sestaveno z vzhled/styl.css, ruční změny tady přepíše příští sestavení */
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-outline-style:solid;--tw-font-weight:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-border-style:solid;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0}}}
+@layer theme{:root,:host{--font-sans:Figtree, system-ui, sans-serif;--spacing:.25rem;--font-weight-normal:400;--font-weight-medium:500;--font-weight-semibold:600;--radius-panel:28px;--radius-radek:18px}}
+@layer base{:root{color-scheme:dark;--p:#0b181b;--plna:#182d32;--l:#162a2fb8;--svetla:radial-gradient(60% 70% at 8% 0%, #2e8a869e, transparent 70%), radial-gradient(50% 60% at 100% 12%, #2c549680, transparent 70%), radial-gradient(60% 60% at 82% 108%, #8caa1e57, transparent 70%);--k:#ffffff13;--k2:#ffffff1a;--k3:#ffffff2e;--pod:#ffffff12;--t:#f5faf9;--t2:#d9e4e3;--t3:#c8d6d5;--c:#ffffff1a;--c2:#ffffff24;--dr:#ffffff2e;--okraj:#fff3;--sv:#f5faf9;--lime:#baf203;--naLime:#12180a;--limet:#d5f77a;--po:#ffc2bb;--pob:#ff786c33;--am:#ffdfa3;--amb:#ffc45c2b;--okb:#baf2032b;--okf:#d5f77a;--b-e:#ffffff1f;--f-e:#f5faf9;--b-v:var(--b-e);--f-v:#a9cbff;--b-c:var(--b-e);--f-c:#ffd07a;--b-n:var(--b-e);--f-n:#d0c0ff;--b-z:var(--b-e);--f-z:#ffb0a8;--b-h:#fff3;--s-schvaleno:#baf203;--s-hotovo:#8fbbff;--s-ctvrt:#ffc45c;--s-nekdy:#bfa8ff;--s-zamitnuto:#ff8a80;--hrana:inset 0 0 0 1px #ffffff1a, inset 0 1px 0 #ffffff2e;--hranaS:inset 0 0 0 1px #ffffff1a, inset 0 1px 0 #fff3;--stin:var(--hrana), 0 24px 48px -24px #0009;--stin2:inset 0 0 0 1px #ffffff24, inset 0 1px 0 #ffffff38, 0 24px 60px -12px #000000b3;--on:#f5faf9;--onf:#0b181b;--plus:#d5f77a;--zaves:#040c0e99;--zare:inset 0 1px 0 #ffffffb3, 0 10px 28px -12px #baf20380;--zare2:inset 0 1px 0 #ffffffb3, 0 0 0 6px #baf20324, 0 14px 34px -10px #baf2038c}
+:root[data-svetlo]{color-scheme:light;--p:#e6efee;--plna:#f8fbfb;--l:#fafdfdc7;--svetla:radial-gradient(60% 70% at 8% 0%, #7ecec88c, transparent 70%), radial-gradient(50% 60% at 100% 12%, #96b8f080, transparent 70%), radial-gradient(60% 60% at 82% 108%, #ceec7899, transparent 70%);--k:#ffffffa8;--k2:#12343812;--k3:#fff;--pod:#1234380f;--t:#0e2023;--t2:#2a4145;--t3:#41565a;--c:#1234381a;--c2:#12343824;--dr:#12343829;--okraj:#12343842;--sv:#0e2023;--limet:#3f5400;--po:#9a2519;--pob:#d63c2c21;--am:#6b4300;--amb:#f096002e;--okb:#96c8004d;--okf:#354700;--b-e:#ffffffd9;--f-e:#0e2023;--f-v:#1b57b5;--f-c:#8a5200;--f-n:#5f3fa8;--f-z:#b02a1d;--b-h:#fff;--s-schvaleno:#8dbb00;--s-hotovo:#2f6fe0;--s-ctvrt:#e88a00;--s-nekdy:#7f56c9;--s-zamitnuto:#d2473a;--hrana:inset 0 0 0 1px #ffffffbf, 0 0 0 1px #1234380f;--hranaS:0 0 0 1px #12343817, 0 1px 2px #12343814;--stin:var(--hrana), 0 22px 44px -26px #12343857;--stin2:0 0 0 1px #12343814, 0 24px 60px -14px #12343866;--on:#0e2023;--onf:#fff;--plus:#3f5400;--zaves:#0e202361;--zare:inset 0 1px 0 #ffffffb3, 0 0 0 1px #6e910047, 0 10px 24px -12px #6e9100b3;--zare2:inset 0 1px 0 #ffffffb3, 0 0 0 6px #96c8003d, 0 14px 30px -10px #6e910099}
+@media (prefers-reduced-transparency:reduce){:root{--k:#1a2f34;--l:#182d32}
+:root[data-svetlo]{--k:#fff;--l:#f8fbfb}}
+*,:before,:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--p);color:var(--t);font:16px/24px Inter,system-ui,sans-serif;overflow-wrap:break-word}
+body{background:var(--p);color:var(--t);font:16px/24px var(--font-sans);overflow-wrap:break-word;-webkit-font-smoothing:antialiased;margin:0}
+body:before,#kolo:before{content:"";z-index:-1;background-color:var(--p);background-image:var(--svetla);pointer-events:none;height:100lvh;position:fixed;inset:0 0 auto}
 button,input,select,textarea{font:inherit;color:inherit}
-button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button:disabled{opacity:.5;cursor:default}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:0 0;border:0;padding:0}
+button:disabled{opacity:.45;cursor:default}
+option{background:var(--plna);color:var(--t)}
 h1,h2,h3,p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--sv);outline-offset:2px}
+h1{letter-spacing:-.02em;font-size:28px;font-weight:600;line-height:34px}
+h2{letter-spacing:-.005em;font-size:18px;font-weight:600;line-height:24px}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:currentColor}
+@supports (color:color-mix(in lab, red, red)){a{-webkit-text-decoration-color:color-mix(in srgb, currentColor 45%, transparent);-webkit-text-decoration-color:color-mix(in srgb, currentColor 45%, transparent);text-decoration-color:color-mix(in srgb, currentColor 45%, transparent)}}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+:focus-visible{outline:2px solid var(--sv);outline-offset:3px}
 [hidden]{display:none!important}
-.s,h1,h2,h3,button{font-family:Saira,system-ui,sans-serif}
-h1{font-size:34px;line-height:44px;font-weight:600}
-h2{font-size:19px;line-height:26px;font-weight:600}
-.m{font-size:14px;line-height:20px;color:var(--t3)}
-.po{color:var(--po)}.limet{color:var(--limet)}
-#obr{max-width:760px;margin:0 auto;padding:max(20px,calc(env(safe-area-inset-top) + 10px)) 16px calc(120px + env(safe-area-inset-bottom))}
-.hl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;min-height:44px;margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}}
+@layer components{.ic{width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5);fill:none;stroke:currentColor;stroke-width:1.75px;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m{color:var(--t3);font-size:14px;line-height:20px}
+.po{color:var(--po)}
+.limet{color:var(--limet)}
+#obr{max-width:720px;padding-inline:calc(var(--spacing) * 4);padding-top:max(20px, calc(env(safe-area-inset-top) + 10px));padding-bottom:calc(124px + env(safe-area-inset-bottom));margin-inline:auto}
+.hl{margin-bottom:calc(var(--spacing) * 4);min-height:calc(var(--spacing) * 12);justify-content:space-between;align-items:center;gap:calc(var(--spacing) * 3);padding-inline:calc(var(--spacing) * 1.5);display:flex}
 .hl h1{min-width:0}
-.ik{width:44px;height:44px;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.zpet{display:flex;align-items:center;gap:4px;min-height:44px;margin:-6px 0 4px;font-size:16px;font-weight:600;color:var(--limet)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--l);padding:8px 14px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-nav a{height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 14px/18px Saira,system-ui,sans-serif;text-decoration:none;position:relative}
-nav a[aria-current]{color:var(--limet)}
-nav i{position:absolute;top:4px;left:calc(50% + 11px);width:9px;height:9px;border-radius:5px;background:var(--s-zamitnuto)}
-.prep{height:52px;padding:4px;border-radius:16px;background:var(--l);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-bottom:20px}
-.prep a,.prep button{height:44px;border-radius:12px;color:var(--t2);font:600 17px/44px Saira,system-ui,sans-serif;text-align:center;text-decoration:none;white-space:nowrap}
-.prep [aria-current],.prep [aria-pressed=true]{background:var(--k3);color:var(--t)}
-:root[data-svetlo] .prep [aria-current],:root[data-svetlo] .prep [aria-pressed=true]{background:#fff}
-.kar{padding:20px;border-radius:26px;background:var(--k);box-shadow:var(--stin);margin-bottom:20px}
-.kar h2{font-size:25px;line-height:31px;font-weight:500}
-.kerb{display:flex;align-items:center;gap:10px;font:600 16px/20px Saira,system-ui,sans-serif;color:var(--po);margin-bottom:12px}
-.kerb:before{content:"";width:42px;height:9px;border-radius:2px;flex:none;background:repeating-linear-gradient(-55deg,#E8382D 0 8px,var(--kerb) 8px 16px)}
-.velke{display:block;width:100%;min-height:56px;margin-top:18px;border-radius:18px;background:var(--lime);color:#111;font-size:19px;font-weight:600;text-align:center}
-.sek{margin:22px 0}
-.sek>h2{margin:0 6px 6px}
-.r{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:8px 6px;border-top:1px solid var(--c);text-align:left;text-decoration:none;color:var(--t);font:16px/22px Inter,system-ui,sans-serif}
-.r>span:first-child,.r>div:first-child{flex:1 1 auto;min-width:0}
-.r b{font-weight:600}
-.r .m{display:block}
-.sip{flex:none;color:var(--t3)}
-.ot{padding:14px;margin:0 0 8px;border-radius:20px;background:var(--k);box-shadow:var(--stin)}
-.ot .tit{display:block;width:100%;text-align:left;font:500 17px/23px Inter,system-ui,sans-serif}
-.ot .podr{white-space:pre-wrap;font-size:15px;line-height:22px;color:var(--t2);margin-top:10px}
+.ik{width:calc(var(--spacing) * 12);height:calc(var(--spacing) * 12);background:var(--b-e);box-shadow:var(--hranaS);border-radius:2147483647px;flex:none;justify-content:center;align-items:center;transition:background .18s,transform .14s;display:inline-flex}
+.zpet{margin-top:calc(var(--spacing) * -1.5);margin-bottom:var(--spacing);min-height:calc(var(--spacing) * 11);align-items:center;gap:var(--spacing);padding-right:calc(var(--spacing) * 3);--tw-font-weight:var(--font-weight-semibold);font-size:16px;font-weight:var(--font-weight-semibold);text-decoration-line:none;display:inline-flex}
+nav{inset-inline:calc(var(--spacing) * 3);z-index:5;padding:calc(var(--spacing) * 1.5);bottom:max(12px, calc(env(safe-area-inset-bottom) - 8px));background:var(--l);box-shadow:var(--stin2);-webkit-backdrop-filter:blur(24px)saturate(1.4);backdrop-filter:blur(24px)saturate(1.4);border-radius:34px;grid-template-columns:repeat(4,minmax(0,1fr));display:grid;position:fixed}
+nav a{height:calc(var(--spacing) * 14);justify-content:center;align-items:center;gap:calc(var(--spacing) * .5);--tw-font-weight:var(--font-weight-medium);font-size:13px;line-height:16px;font-weight:var(--font-weight-medium);color:var(--t2);border-radius:28px;flex-direction:column;text-decoration-line:none;transition:background .18s,color .18s;display:flex;position:relative}
+nav .ic{width:22px;height:22px}
+nav a[aria-current]{color:var(--t);background:var(--k3);box-shadow:inset 0 1px #fff3}
+nav i{top:calc(var(--spacing) * 1.5);width:calc(var(--spacing) * 2.5);height:calc(var(--spacing) * 2.5);background:var(--s-zamitnuto);border-radius:2147483647px;position:absolute;left:calc(50% + 10px)}
+.kar,.sek,.ot{border-radius:var(--radius-panel);background:var(--k);box-shadow:var(--stin)}
+.kar{margin-bottom:calc(var(--spacing) * 4);padding:calc(var(--spacing) * 5.5)}
+.kar h2{letter-spacing:-.015em;font-size:22px;line-height:28px}
+.sek{margin-block:calc(var(--spacing) * 4);padding-inline:calc(var(--spacing) * 2);padding-top:calc(var(--spacing) * 4);padding-bottom:calc(var(--spacing) * 2)}
+.sek>h2{margin-inline:calc(var(--spacing) * 3.5);margin-bottom:calc(var(--spacing) * 1.5)}
+.sek:not(:has(>h2)){padding-top:calc(var(--spacing) * 2)}
+.sek.vol{--tw-shadow:0 0 #0000;box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);background-color:#0000;padding-inline:0}
+.sek.vol>h2{margin-inline:calc(var(--spacing) * 1.5)}
+.ot{margin-bottom:calc(var(--spacing) * 2.5);padding-inline:calc(var(--spacing) * 4.5);padding-block:calc(var(--spacing) * 4);border-radius:24px}
+.ot .tit{text-align:left;--tw-font-weight:var(--font-weight-medium);width:100%;font-size:17px;line-height:23px;font-weight:var(--font-weight-medium);display:block}
+.ot .podr{margin-top:calc(var(--spacing) * 2.5);white-space:pre-wrap;color:var(--t2);font-size:15px;line-height:22px}
 .cit{font-style:italic}
-.lis{display:flex;gap:6px;margin-top:12px}
+.kerb{margin-bottom:calc(var(--spacing) * 3);max-width:100%;padding-inline:calc(var(--spacing) * 3);padding-block:var(--spacing);--tw-font-weight:var(--font-weight-medium);font-size:14px;line-height:20px;font-weight:var(--font-weight-medium);background:var(--pob);color:var(--po);border-radius:15px;align-items:center;display:inline-flex}
+.kerb.dnes{background:var(--amb);color:var(--am)}
+.r{min-height:calc(var(--spacing) * 14);align-items:center;gap:calc(var(--spacing) * 3);width:100%;padding-inline:calc(var(--spacing) * 3.5);padding-block:calc(var(--spacing) * 2.5);text-align:left;color:var(--t);font-size:16px;line-height:22px;text-decoration-line:none;display:flex}
+.r>span:first-child,.r>div:first-child{flex:auto;min-width:0}
+.r b{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}
+.r .m{display:block}
+.r .ic{color:var(--t3)}
+.kar>.r:not([style*=padding]){margin-inline:calc(var(--spacing) * -3.5);width:calc(100% + 28px)}
+a.r,button.r,summary.r{border-radius:var(--radius-radek);transition:background .18s}
+div.r{border-top:1px solid var(--c)}
+div.r:first-child,h2+div.r,h3+div.r{border-top:0}
+.sip{width:18px;height:18px;transition:transform .2s}
+details[open]>summary .sip{transform:rotate(90deg)}
+.roz-t{padding-inline:calc(var(--spacing) * 3.5);padding-bottom:calc(var(--spacing) * 3.5)}
+.pre>span:first-child{justify-content:space-between;align-items:baseline;column-gap:calc(var(--spacing) * 4);flex-wrap:wrap;display:flex}
+.pre b{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}
+.velke{margin-top:calc(var(--spacing) * 4.5);min-height:calc(var(--spacing) * 14);justify-content:center;align-items:center;gap:calc(var(--spacing) * 3);width:100%;padding-inline:calc(var(--spacing) * 5);text-align:center;--tw-font-weight:var(--font-weight-semibold);font-size:17px;line-height:22px;font-weight:var(--font-weight-semibold);background:var(--lime);color:var(--naLime);box-shadow:var(--zare);border-radius:28px;transition:box-shadow .25s,transform .18s,background .18s;display:flex}
+.velke.vedl{background:var(--b-e);color:var(--f-e);box-shadow:var(--hranaS)}
+.b{height:calc(var(--spacing) * 11);justify-content:center;align-items:center;gap:calc(var(--spacing) * 2);--tw-font-weight:var(--font-weight-semibold);font-size:15px;font-weight:var(--font-weight-semibold);white-space:nowrap;border-radius:22px;transition:background .18s,color .18s,transform .14s;display:inline-flex}
+.b-e,.b-v,.b-c,.b-n,.b-z{background:var(--b-e);box-shadow:var(--hranaS)}
+.b-e{color:var(--f-e)}
+.b-v{color:var(--f-v)}
+.b-c{color:var(--f-c)}
+.b-n{color:var(--f-n)}
+.b-z{color:var(--f-z)}
+.b-ok{background:var(--lime);color:var(--naLime);box-shadow:var(--zare)}
+.lis{margin-top:calc(var(--spacing) * 3);gap:calc(var(--spacing) * 2);display:flex}
 .lis>*{flex:1 1 0;min-width:0}
-.b{height:48px;border-radius:14px;font-size:18px;font-weight:600;white-space:nowrap}
-.b-e{background:var(--b-e);color:var(--f-e)}.b-ok{background:var(--lime);color:#111}.b-v{background:var(--b-v);color:var(--f-v)}.b-c{background:var(--b-c);color:var(--f-c)}.b-n{background:var(--b-n);color:var(--f-n)}.b-z{background:var(--b-z);color:var(--f-z)}
-.ctv{width:44px;height:44px;flex:none}
-.lis .b{font-stretch:80%}
-.dd{letter-spacing:-4px;padding-right:4px}
-.vys{display:flex;align-items:center;gap:10px;min-height:44px}
-.txt{min-height:44px;padding:0 8px;margin:0 -8px;border-radius:10px;font-size:16px;font-weight:600;color:var(--limet)}
-.pole{display:block;width:100%;min-height:50px;margin-top:6px;padding:12px 14px;border:1px solid var(--okraj);border-radius:14px;background:var(--p);color:var(--t);font:16px/24px Inter,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
+.txt{margin-inline:calc(var(--spacing) * -2.5);min-height:calc(var(--spacing) * 11);align-items:center;gap:calc(var(--spacing) * 1.5);padding-inline:calc(var(--spacing) * 2.5);text-align:left;--tw-font-weight:var(--font-weight-semibold);font-size:16px;line-height:22px;font-weight:var(--font-weight-semibold);border-radius:22px;transition:background .18s;display:inline-flex}
+.txt .ic{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}
+.vys{min-height:calc(var(--spacing) * 11);align-items:center;gap:calc(var(--spacing) * 2.5);display:flex}
+.pole{margin-top:calc(var(--spacing) * 1.5);appearance:none;width:100%;min-height:50px;padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3);color:var(--t);border:1px solid var(--okraj);background:var(--pod);border-radius:18px;font-size:16px;line-height:24px;transition:border-color .18s,background .18s;display:block}
+.pole:focus{border-color:var(--sv);outline:1px solid var(--sv);outline-offset:0}
+.pole::placeholder{color:var(--t3);opacity:1}
 textarea.pole{resize:vertical}
-select.pole{background-image:linear-gradient(45deg,transparent 50%,var(--t3) 50%),linear-gradient(-45deg,transparent 50%,var(--t3) 50%);background-size:7px 7px;background-position:right 21px center,right 15px center;background-repeat:no-repeat;padding-right:36px;text-overflow:ellipsis}
-label.pop{display:block;margin-top:14px;font-size:14px;line-height:20px;color:var(--t2)}
-.dva{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.zas{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-size:15px}
-.zas input{width:22px;height:22px;accent-color:#7BA300;flex:none}
-.moz{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.moz button{min-height:44px;padding:8px 14px;border-radius:14px;background:var(--k2);font-size:15px;line-height:20px;font-weight:600;text-align:left}
-.moz button[aria-pressed=true]{background:var(--on);color:var(--onf)}
-.prub{height:8px;border-radius:2px;background:var(--dr);margin:8px 0 2px;overflow:hidden}.prub i{display:block;height:100%;background:var(--lime)}
+select.pole{padding-right:calc(var(--spacing) * 11);text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%237F9796' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 16px center;background-repeat:no-repeat}
+label.pop,.pop{margin-top:calc(var(--spacing) * 3.5);color:var(--t2);font-size:14px;line-height:20px;display:block}
+.dva{gap:calc(var(--spacing) * 3);grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+.zas{margin-top:calc(var(--spacing) * 2);min-height:calc(var(--spacing) * 11);align-items:center;gap:calc(var(--spacing) * 2.5);font-size:15px;display:flex}
+.zas input{width:calc(var(--spacing) * 5.5);height:calc(var(--spacing) * 5.5);accent-color:#8dbb00;flex:none}
+.moz{margin-top:calc(var(--spacing) * 2.5);gap:calc(var(--spacing) * 2);flex-wrap:wrap;display:flex}
+.moz button{min-height:calc(var(--spacing) * 11);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 2);text-align:left;--tw-font-weight:var(--font-weight-medium);font-size:15px;line-height:20px;font-weight:var(--font-weight-medium);background:var(--b-e);box-shadow:var(--hranaS);border-radius:22px;transition:background .18s,color .18s,transform .14s}
+.moz button[aria-pressed=true]{background:var(--on);color:var(--onf);box-shadow:none}
+.moz button.b-ok{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);background:var(--lime);color:var(--naLime);box-shadow:var(--zare)}
+.prep{margin-bottom:calc(var(--spacing) * 5);gap:var(--spacing);padding:var(--spacing);background:var(--k);box-shadow:var(--hrana);border-radius:26px;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;display:grid}
+.prep a,.prep button{height:calc(var(--spacing) * 11);padding-inline:var(--spacing);text-align:center;--tw-font-weight:var(--font-weight-medium);font-size:16px;line-height:44px;font-weight:var(--font-weight-medium);white-space:nowrap;color:var(--t2);border-radius:22px;text-decoration-line:none;transition:background .18s,color .18s}
+.prep [aria-current],.prep [aria-pressed=true]{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);color:var(--t);background:var(--k3);box-shadow:inset 0 1px #fff3}
+:root[data-svetlo] .prep [aria-current],:root[data-svetlo] .prep [aria-pressed=true],:root[data-svetlo] nav a[aria-current]{box-shadow:var(--hranaS)}
+.prub{margin-top:calc(var(--spacing) * 2);height:calc(var(--spacing) * 1.5);background:var(--dr);border-radius:2147483647px;overflow:hidden}
+.prub i{background:var(--s-schvaleno);border-radius:2147483647px;height:100%;display:block}
 .prub.nad i{background:var(--s-ctvrt)}
-.pr{border-radius:3px;padding:0 6px;font:600 13px/19px Saira,system-ui,sans-serif;background:var(--k2);color:var(--t2)}
-.md h2,.md h3,.md h4{margin:20px 0 6px;font:600 19px/26px Saira,system-ui,sans-serif}.md h2{font-size:23px;line-height:30px}.md p{margin:8px 0}.md ul{margin:6px 0;padding-left:20px}.md li{margin:5px 0}.md li.v{margin-left:18px}.md hr{border:0;border-top:1px solid var(--c);margin:16px 0}
-.md table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px;margin:10px 0}.md th,.md td{border-top:1px solid var(--c);padding:7px 8px 7px 0;text-align:left;vertical-align:top}.md .tab{overflow-x:auto}
-/* list zdola */
-#zast{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
-.list{width:100%;max-width:560px;max-height:calc(100dvh - 40px);overflow:auto;padding:24px 22px calc(18px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;background:var(--k);animation:nahoru .2s cubic-bezier(.2,.8,.2,1)}
-.list h2{font-size:24px;line-height:32px;margin-bottom:10px}
-.dole{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px;position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));padding:10px 0 calc(18px + env(safe-area-inset-bottom));margin-bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--k)}
-.dole button{min-height:60px;border-radius:18px;font-size:18px;font-weight:600}
-@keyframes nahoru{from{transform:translateY(40px);opacity:0}}
-@keyframes karta{from{opacity:0;transform:translateY(16px)}}
-/* kolo */
-#kolo{position:fixed;inset:0;z-index:10;background:var(--p);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);max-width:560px;margin:0 auto}
-#kolo:before{content:"";position:fixed;inset:0;background:var(--p);z-index:-1}
-.k-hl{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 0 22px;flex:none}
-.k-hl h1{font-size:24px;line-height:36px}
-#draha{position:relative;flex:1 1 auto;min-height:300px}
-#draha>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.k-por{position:absolute;right:20px;top:11px;font:600 20px/26px Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.k-zdr{position:absolute;left:36px;top:32px;width:calc(62% - 75px);font-size:13px;line-height:20px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.k-kar{position:absolute;left:32px;right:32px;top:64px;bottom:64px;border-radius:26px;background:var(--k);box-shadow:var(--stin);display:flex;flex-direction:column;overflow:hidden;animation:karta .2s cubic-bezier(.2,.8,.2,1)}
-.k-tel{flex:1 1 auto;overflow:auto;padding:22px 22px 12px;-webkit-overflow-scrolling:touch}
-.k-kar h2{font-size:27px;line-height:33px;font-weight:500;text-wrap:pretty}
-.k-kar h2.st{font-size:23px;line-height:29px}.k-kar h2.mal{font-size:19px;line-height:26px}
-.k-proc{margin-top:12px;font-size:15px;line-height:22px;color:var(--t2);white-space:pre-wrap}
-.k-proc.zkr{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.k-navrh{margin-top:18px}
-.k-navrh .box{margin-top:6px;padding:14px 16px;border-radius:14px;background:var(--k2);white-space:pre-wrap}
-.k-udaje{flex:none;display:grid;grid-template-columns:1fr 1.25fr .85fr;margin:0 14px;border-top:1px solid var(--c2);padding-bottom:8px}
-.k-udaje button{min-height:62px;padding:9px 8px 5px;text-align:left;min-width:0}
-.k-udaje span{display:block;font:13px/18px Inter,system-ui,sans-serif;color:var(--t3)}
-.k-udaje b{display:block;font:600 17px/24px Saira,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.k-pot{position:absolute;right:34px;bottom:22px;width:min(172px,46%);height:34px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:13px;line-height:17px;color:var(--t3)}
-.k-vr{position:absolute;left:10px;bottom:-8px;height:44px;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
-.k-tl{flex:none;padding:14px 16px 10px;min-height:160px}
-.sest{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.sest button{height:78px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-top:4px;min-width:0}
-.sest b{font-size:23px;line-height:30px;font-weight:600}.sest b.dd{letter-spacing:-5px;padding-right:5px}
-.sest span{font-size:13px;line-height:17px;font-weight:600;font-stretch:78%}
+.pr{padding-inline:calc(var(--spacing) * 2);--tw-font-weight:var(--font-weight-medium);font-size:13px;line-height:20px;font-weight:var(--font-weight-medium);color:var(--t2);background:var(--k2);border-radius:10px;display:inline-block}
+.stitek{padding-inline:calc(var(--spacing) * 3);padding-block:var(--spacing);--tw-font-weight:var(--font-weight-medium);font-size:14px;line-height:20px;font-weight:var(--font-weight-medium);color:var(--t2);background:var(--k2);border-radius:15px}
+.stitek.zivy{background:var(--okb);color:var(--okf)}
+.stitek.zly{background:var(--pob);color:var(--po)}
+.pozn{margin-top:calc(var(--spacing) * 3);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3);white-space:pre-wrap;background:var(--k2);border-radius:18px;font-size:15px;line-height:22px}
+.pozn b,.md b{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}
+.kod{margin-block:calc(var(--spacing) * 2.5);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3);white-space:pre;background:var(--k2);border-radius:18px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:19px;overflow-x:auto}
+.md h2,.md h3,.md h4,.roz-t h2,.roz-t h3{margin-top:calc(var(--spacing) * 5);margin-bottom:calc(var(--spacing) * 1.5);--tw-font-weight:var(--font-weight-semibold);font-size:18px;line-height:25px;font-weight:var(--font-weight-semibold)}
+.md h2{font-size:21px;line-height:28px}
+.md p{margin-block:calc(var(--spacing) * 2)}
+.md ul{margin-block:calc(var(--spacing) * 1.5);padding-left:calc(var(--spacing) * 5);list-style-type:disc}
+.md li{margin-block:calc(var(--spacing) * 1.5)}
+.md li.v{margin-left:calc(var(--spacing) * 4.5)}
+.md hr{margin-block:calc(var(--spacing) * 4);border-style:var(--tw-border-style);border-width:0;border-top:1px solid var(--c)}
+.md table{margin-block:calc(var(--spacing) * 2.5);border-collapse:collapse;width:100%;font-size:14px;line-height:20px}
+.md th,.md td{padding-block:calc(var(--spacing) * 2);padding-right:calc(var(--spacing) * 2);text-align:left;vertical-align:top;border-top:1px solid var(--c)}
+.md .tab{overflow-x:auto}
+.cekej{padding-inline:calc(var(--spacing) * 1.5);padding-block:calc(var(--spacing) * 15);text-align:center;color:var(--t3)}
+.chyba{margin-top:calc(var(--spacing) * 2.5);min-height:calc(var(--spacing) * 6);color:var(--po);font-size:15px}
+.prihl{max-width:420px;padding-inline:calc(var(--spacing) * 5.5);padding-bottom:calc(var(--spacing) * 10);margin-inline:auto;padding-top:max(12vh,60px)}
+.prihl p{margin-top:calc(var(--spacing) * 2);margin-bottom:calc(var(--spacing) * 1.5);color:var(--t2)}
+#tost{pointer-events:none;z-index:30;width:max-content;padding-inline:calc(var(--spacing) * 5);padding-block:calc(var(--spacing) * 3);--tw-font-weight:var(--font-weight-semibold);font-size:15px;line-height:22px;font-weight:var(--font-weight-semibold);opacity:0;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));background:var(--on);max-width:calc(100vw - 32px);color:var(--onf);border-radius:24px;transition:opacity .18s,transform .22s;position:fixed;transform:translate(-50%,16px);box-shadow:0 18px 40px -16px #0009}
+#tost.je{opacity:1;transform:translate(-50%)}
+#tost.nahore{bottom:auto;top:calc(env(safe-area-inset-top) + 72px)}
+#neul{z-index:25;justify-content:space-between;align-items:center;gap:calc(var(--spacing) * 3);padding-inline:calc(var(--spacing) * 4);padding-bottom:calc(var(--spacing) * 2);padding-top:calc(8px + env(safe-area-inset-top));color:#fff;inset-inline:0;background:#9a2519;font-size:15px;line-height:20px;display:flex;position:fixed;top:0}
+#neul button{min-height:calc(var(--spacing) * 11);padding-inline:calc(var(--spacing) * 4);--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);color:#0e2023;background:#fff;border-radius:22px;flex:none}
+#zast{z-index:20;background:var(--zaves);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);justify-content:center;align-items:flex-end;display:flex;position:fixed;inset:0}
+.list{width:100%;max-width:560px;padding-inline:calc(var(--spacing) * 5.5);padding-top:calc(var(--spacing) * 6);max-height:calc(100dvh - 40px);padding-bottom:calc(18px + env(safe-area-inset-bottom));background:var(--plna);box-shadow:var(--stin2);border-top-left-radius:32px;border-top-right-radius:32px;animation:.24s cubic-bezier(.2,.8,.2,1) nahoru;overflow:auto}
+.list h2{margin-bottom:calc(var(--spacing) * 2);letter-spacing:-.015em;font-size:22px;line-height:28px}
+.dole{margin-top:calc(var(--spacing) * 3.5);gap:calc(var(--spacing) * 2.5);padding-top:calc(var(--spacing) * 2.5);bottom:calc(-18px - env(safe-area-inset-bottom));margin-bottom:calc(-18px - env(safe-area-inset-bottom));padding-bottom:calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent, var(--plna) 12px);grid-template-columns:1fr 2fr;display:grid;position:sticky}
+.dole button{min-height:calc(var(--spacing) * 14);justify-content:center;align-items:center;gap:calc(var(--spacing) * 2);padding-inline:calc(var(--spacing) * 3);--tw-font-weight:var(--font-weight-semibold);font-size:17px;line-height:22px;font-weight:var(--font-weight-semibold);border-radius:28px;transition:box-shadow .25s,background .18s,transform .14s;display:flex}
+.dn{flex-direction:column;display:flex}
+.dn-l,.dn-p{display:contents}
+.dn .vecer{order:1}
+.dn .prehl{order:2}
+.dn .chy{order:3}
+.stoh{padding-top:calc(var(--spacing) * 5);position:relative}
+.stoh:before,.stoh:after{content:"";height:calc(var(--spacing) * 16);background:var(--k);opacity:.7;position:absolute;box-shadow:inset 0 1px #ffffff29}
+.stoh:before{inset-inline:calc(var(--spacing) * 9);border-radius:26px;top:0}
+.stoh:after{inset-inline:calc(var(--spacing) * 4.5);top:calc(var(--spacing) * 2.5);border-radius:27px}
+.stoh[data-zb="0"]:before,.stoh[data-zb="0"]:after,.stoh[data-zb="1"]:before{display:none}
+.stoh>*{z-index:1;position:relative}
+.start{padding:calc(var(--spacing) * 6);background:var(--k);box-shadow:var(--stin);-webkit-backdrop-filter:blur(28px)saturate(1.3);backdrop-filter:blur(28px)saturate(1.3);border-radius:28px}
+.start .cis{--tw-font-weight:var(--font-weight-semibold);font-size:25px;line-height:31px;font-weight:var(--font-weight-semibold);letter-spacing:-.02em}
+.start .cis b{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}
+.start svg#s-svg{margin-top:calc(var(--spacing) * 4);height:var(--spacing);width:100%;display:block}
+.cas-r{padding-inline:calc(var(--spacing) * 3.5);padding-block:calc(var(--spacing) * 2);grid-template-columns:58px minmax(0,1fr);display:grid}
+.cas-r b{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}
+.cas-r span{color:var(--t2)}
+.uk .lis .b{height:calc(var(--spacing) * 11)}
+.uk .lis .b.b-e{color:var(--t3)}
+.uk .lis .b.zp{color:var(--t);flex:2.4 1 0}
+#kolo{z-index:10;max-width:560px;padding-inline:calc(var(--spacing) * 4);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);flex-direction:column;margin-inline:auto;display:flex;position:fixed;inset:0}
+.k-hl{padding-inline:var(--spacing);padding-top:calc(var(--spacing) * 3);padding-bottom:calc(var(--spacing) * 3);flex:none;justify-content:space-between;align-items:center;display:flex}
+.k-hl h1{font-size:22px;line-height:28px}
+.k-por{color:var(--t3);--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );font-size:14px;line-height:20px}
+#draha{flex-direction:column;flex:auto;min-height:0;display:flex}
+#k-svg{margin-bottom:calc(var(--spacing) * 4);height:var(--spacing);width:100%;padding-inline:var(--spacing);flex:none;display:block}
+#k-karta{flex:auto;min-height:0}
+.k-kar{background:var(--k);height:100%;box-shadow:var(--stin);-webkit-backdrop-filter:blur(28px)saturate(1.3);backdrop-filter:blur(28px)saturate(1.3);border-radius:30px;flex-direction:column;animation:.26s cubic-bezier(.2,.8,.2,1) karta;display:flex;overflow:hidden}
+.k-zh{align-items:center;gap:calc(var(--spacing) * 2);padding-inline:calc(var(--spacing) * 5.5);padding-top:calc(var(--spacing) * 5);color:var(--t3);flex:none;font-size:14px;line-height:20px;display:flex}
+.k-zh .ic{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}
+.k-zh span:not(.kerb){text-overflow:ellipsis;white-space:nowrap;min-width:0;overflow:hidden}
+.k-zh .kerb{margin:0;flex:none;margin-left:auto}
+.k-tel{padding-inline:calc(var(--spacing) * 5.5);padding-top:calc(var(--spacing) * 3.5);padding-bottom:calc(var(--spacing) * 6);flex:auto;overflow:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),#0000);mask-image:linear-gradient(#000 calc(100% - 26px),#0000)}
+.k-kar h2{--tw-font-weight:var(--font-weight-semibold);font-size:27px;line-height:33px;font-weight:var(--font-weight-semibold);text-wrap:pretty;letter-spacing:-.02em}
+.k-kar h2.st{font-size:23px;line-height:29px}
+.k-kar h2.mal{letter-spacing:-.01em;font-size:19px;line-height:26px}
+.k-proc{margin-top:calc(var(--spacing) * 3);white-space:pre-wrap;color:var(--t2);font-size:16px;line-height:24px}
+.k-proc.zkr{-webkit-line-clamp:3;-webkit-box-orient:vertical;display:-webkit-box;overflow:hidden}
+.k-odk{margin-top:var(--spacing);align-items:center;column-gap:calc(var(--spacing) * 6);flex-wrap:wrap;display:flex}
+.k-odk [aria-expanded=true] .ic{transform:rotate(90deg)}
+.k-odk .ic{transition:transform .2s}
+.k-odk small{display:none}
+.k-navrh{margin-top:calc(var(--spacing) * 4.5)}
+.k-navrh .box{margin-top:calc(var(--spacing) * 1.5);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3.5);white-space:pre-wrap;background:var(--k2);border-radius:18px}
+.k-udaje{margin-inline:calc(var(--spacing) * 3);margin-bottom:calc(var(--spacing) * 3);gap:var(--spacing);flex:none;grid-template-columns:1fr 1.25fr .85fr;display:grid}
+.k-udaje button{min-height:calc(var(--spacing) * 14);border-radius:var(--radius-radek);min-width:0;padding-inline:calc(var(--spacing) * 2.5);padding-block:calc(var(--spacing) * 1.5);text-align:left;transition:background .18s}
+.k-udaje span{color:var(--t3);font-size:14px;line-height:20px;display:block}
+.k-udaje b{text-overflow:ellipsis;white-space:nowrap;--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);display:block;overflow:hidden}
+.k-lis{justify-content:space-between;align-items:center;gap:calc(var(--spacing) * 3);padding-inline:calc(var(--spacing) * 1.5);padding-block:calc(var(--spacing) * 1.5);flex:none;display:flex}
+.k-vr{margin-left:calc(var(--spacing) * -2);min-height:calc(var(--spacing) * 11);align-items:center;gap:calc(var(--spacing) * 2);padding-inline:calc(var(--spacing) * 2);--tw-font-weight:var(--font-weight-medium);font-size:15px;font-weight:var(--font-weight-medium);border-radius:22px;flex:none;transition:background .18s;display:flex}
+.k-vr .ic{width:18px;height:18px}
+.k-pot{text-align:right;color:var(--t3);font-size:14px;line-height:18px}
+.k-tl{padding-top:var(--spacing);padding-bottom:calc(var(--spacing) * 4);flex:none}
+.sest{grid-template-columns:repeat(4,minmax(0,1fr));display:grid;position:relative}
+.sest>button{align-items:center;gap:calc(var(--spacing) * 2);min-width:0;color:var(--t);box-shadow:none;-webkit-user-select:none;user-select:none;background:0 0;flex-direction:column;display:flex}
+.sest i{width:calc(var(--spacing) * 16);height:calc(var(--spacing) * 16);background:var(--b-e);box-shadow:var(--hranaS);border-radius:2147483647px;place-items:center;transition:background .18s,box-shadow .25s,transform .16s;display:grid}
+.sest i .ic{width:26px;height:26px}
+.sest>button>span{--tw-font-weight:var(--font-weight-medium);font-size:14px;line-height:18px;font-weight:var(--font-weight-medium)}
 .sest small{display:none}
-.k-blok{display:block;width:100%;min-height:48px;margin-top:4px;color:var(--limet);font-size:16px;font-weight:600}
-.k-rada{display:flex;gap:8px;margin-bottom:8px}
-.k-rada button{flex:1 1 0;min-width:0;min-height:60px;padding:0 4px;border-radius:18px;font-size:19px;font-weight:600;font-stretch:90%}
-.k-rada+.k-rada button{font-size:16px}
-.k-bok{display:none}
-.cil{display:flex;flex-direction:column;overflow:auto;flex:1 1 auto;padding:12px 22px 14px}
-.cil h1{font-size:32px;line-height:38px}
-.cil .okr{position:relative;width:min(250px,62vw);aspect-ratio:250/360;margin:14px auto 18px;flex:0 1 auto}
-.cil .okr svg{position:absolute;inset:0;width:100%;height:100%}
-.cil .cas{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--t2)}
-.cil .cas b{font:600 64px/66px Saira,system-ui,sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums;color:var(--t)}
-.sou{display:flex;flex-wrap:wrap;gap:8px 22px;font:600 18px/26px Saira,system-ui,sans-serif}
-.sou span{display:flex;align-items:center;gap:10px}.sou i{width:18px;height:6px;border-radius:1px}
-/* dnes */
-.start{position:relative;height:318px;margin:0 -16px 24px}
-.start>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.start .in{position:absolute;left:40px;right:40px;top:40px}
-.start .cis{display:flex;align-items:baseline;gap:12px}
-.start .cis b{font:600 92px/92px Saira,system-ui,sans-serif;font-stretch:80%;font-variant-numeric:tabular-nums}
-.start .cis span{font:500 21px/26px Saira,system-ui,sans-serif}
-.start button{position:absolute;left:36px;right:36px;top:196px;height:60px;border-radius:20px;background:var(--lime);color:#111;font-size:21px;font-weight:600}
-.cas-r{display:grid;grid-template-columns:62px minmax(0,1fr);padding:11px 6px;border-top:1px solid var(--c)}
-.cas-r b{font:600 18px/24px Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-/* tým */
-.lid{display:grid;grid-template-columns:102px minmax(0,1fr) 66px 40px;align-items:center;width:100%;min-height:44px;padding:0 6px;text-align:left;font:16px/20px Saira,system-ui,sans-serif}
-.lid b{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lid .pruh{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}.lid .pruh i{height:12px;border-radius:2px;background:var(--lime);min-width:2px}
-.lid .zm{font-size:14px;color:var(--t3)}.lid .vic{color:var(--plus)}.lid .min{color:var(--po)}
-.lid .ote{text-align:right;font-size:17px;color:var(--t2)}
-.kr{display:grid;grid-template-columns:minmax(0,1fr) 62px 118px;align-items:center;min-height:32px;font-size:16px;line-height:20px}
-.kr .dil{display:flex;gap:3px}.kr .dil i{width:16px;height:8px;border-radius:1px;background:var(--c2)}
-.kr b{font:600 15px/20px Saira,system-ui,sans-serif}.kr b span{font-weight:400;color:var(--t2)}
-.ctyri{display:grid;grid-template-columns:.75fr 1.25fr 1.05fr 1.15fr;gap:6px;margin:16px -8px 0}
-.ctyri button{min-width:0;height:52px;border-radius:16px;background:var(--b-e);color:var(--f-e);font-size:16px;font-weight:600;font-stretch:84%}
-.ctyri button[aria-pressed=true]{background:var(--lime);color:#111}
-.pozn{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--k2);font-size:15px;line-height:22px;white-space:pre-wrap}
-#tost{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:30;max-width:calc(100vw - 32px);width:max-content;padding:12px 18px;border-radius:14px;background:var(--on);color:var(--onf);font:600 16px/22px Saira,system-ui,sans-serif;opacity:0;pointer-events:none;transition:.18s}
-#tost.je{opacity:1;transform:translate(-50%,0)}
-#tost.nahore{bottom:auto;top:calc(env(safe-area-inset-top) + 56px)}
-#neul{position:fixed;left:0;right:0;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:#B3261E;color:#fff;font-size:15px;line-height:20px}
-#neul button{min-height:44px;padding:0 14px;border-radius:12px;background:#fff;color:#111;font-weight:600;flex:none}
-.prihl{max-width:420px;margin:0 auto;padding:max(12vh,60px) 22px 40px}
-.prihl p{color:var(--t2);margin:8px 0 6px}
-.chyba{min-height:24px;margin-top:10px;color:var(--po);font-size:15px}
-.cekej{padding:60px 6px;color:var(--t3);text-align:center}
-@media (max-height:700px){.k-tl{min-height:0;padding-top:12px}.sest button{height:66px}.k-rada button{min-height:52px}.k-kar{top:58px;bottom:58px}.k-tel{padding:16px 18px 8px}.k-kar h2{font-size:23px;line-height:29px}.k-udaje button{min-height:54px;padding-top:6px}.k-blok{min-height:44px;margin-top:0}}
-@media (max-width:359px){.sest{gap:4px}.sest span{font-size:12px}.lis{gap:4px}.lis .b{font-size:14px}.lis .ctv{width:38px}}
-@media (min-width:1000px){
-nav{position:sticky;top:0;bottom:auto;display:flex;gap:4px;padding:14px 28px;background:var(--p)}nav svg{display:none}nav a{height:44px;padding:0 14px;font-size:17px}nav i{left:auto;right:4px;top:8px}
-#obr{padding-top:16px;padding-bottom:60px}
-#zast{align-items:center}.list{border-radius:30px;padding-bottom:18px}
-#kolo{max-width:1360px;display:grid;grid-template:auto minmax(0,1fr) auto/280px minmax(0,680px) 300px;column-gap:28px;justify-content:center;padding:14px 28px 18px}
-#kolo.konec{display:flex;max-width:560px}
-.k-hl{grid-column:1/-1;padding:0 6px 6px}.k-hl h1{font-size:30px;line-height:40px}
-#draha{grid-column:2;grid-row:2}.k-tl{grid-column:2;grid-row:3;min-height:150px}
-.k-kar h2{font-size:34px;line-height:42px}.k-kar h2.st{font-size:29px;line-height:37px}.k-kar h2.mal{font-size:23px;line-height:31px}.k-tel{padding:30px 34px 14px}.k-proc{font-size:17px;line-height:26px}.k-proc.zkr{-webkit-line-clamp:6}.k-udaje{margin:0 26px}
-.k-bok{display:block;overflow:auto;grid-row:2/4;padding-top:8px}.k-lev{grid-column:1}.k-pra{grid-column:3}
-.k-lev div{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:center;min-height:42px;padding:0 12px;border-radius:12px;font-size:15px;line-height:20px}.k-lev div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k-lev div i{width:18px;height:6px;border-radius:1px;background:var(--dr)}.k-lev div.ted{background:var(--k)}.k-lev div.byl{color:var(--t3)}
-.k-pra h2{font-size:20px;line-height:28px;margin:0 0 6px}.k-pra p{font-size:16px;line-height:25px;margin-bottom:22px}.k-pra .rp{padding:11px 0;border-top:1px solid var(--c);font-size:16px;line-height:23px}
-.k-pra .velke{background:var(--k);color:var(--t);font-size:17px}
+.sest .b-ok i{background:var(--lime);color:var(--naLime);box-shadow:inset 0 1px #ffffffb3,0 10px 24px -8px #baf2038c}
+.sest .b-v i{color:var(--f-v)}
+.sest .b-c i{color:var(--f-c)}
+.sest .b-z i{color:var(--f-z)}
+.sest>button:active i{transform:scale(.93)}
+.sest [aria-expanded=true] i{background:var(--b-h)}
+.odl{z-index:3;width:300px;max-width:100%;padding:calc(var(--spacing) * 2);background:var(--plna);box-shadow:var(--stin2);transform-origin:62% 100%;border-radius:26px;animation:.18s cubic-bezier(.2,.8,.2,1) vyber;position:absolute;bottom:calc(100% + 10px);right:0}
+.odl button{min-height:calc(var(--spacing) * 16);align-items:center;gap:calc(var(--spacing) * 3.5);border-radius:var(--radius-radek);width:100%;padding-inline:calc(var(--spacing) * 3.5);padding-block:calc(var(--spacing) * 2);text-align:left;transition:background .18s;display:flex}
+.odl b{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);display:block}
+.odl .m{display:block}
+.odl .ic{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}
+.odl small{margin-left:auto}
+.k-blok{margin-top:calc(var(--spacing) * 2);min-height:calc(var(--spacing) * 11);justify-content:center;align-items:center;gap:calc(var(--spacing) * 2);--tw-font-weight:var(--font-weight-semibold);width:100%;font-size:15px;font-weight:var(--font-weight-semibold);border-radius:22px;transition:background .18s;display:flex}
+.k-blok .ic{width:18px;height:18px}
+.k-tl .k-blok{margin-bottom:calc(var(--spacing) * -2)}
+.k-rada{margin-bottom:calc(var(--spacing) * 2);gap:calc(var(--spacing) * 2);display:flex}
+.k-rada button{min-height:calc(var(--spacing) * 14);justify-content:center;align-items:center;gap:calc(var(--spacing) * 2);min-width:0;padding-inline:calc(var(--spacing) * 2);--tw-font-weight:var(--font-weight-semibold);font-size:16px;line-height:20px;font-weight:var(--font-weight-semibold);border-radius:28px;flex:1 1 0;transition:background .18s,box-shadow .25s,transform .14s;display:flex}
+.k-rada button:not(.b-ok){color:var(--t)}
+.k-rada .b-v .ic{color:var(--f-v)}
+.k-rada .b-n .ic{color:var(--f-n)}
+.k-rada .b-z .ic{color:var(--f-z)}
+.k-rada:has(>:nth-child(3)) button{padding-inline:var(--spacing);font-size:15px}
+.k-rada:has(>:nth-child(3)) .ic,.k-bok{display:none}
+.cil{padding-inline:calc(var(--spacing) * 1.5);padding-top:calc(var(--spacing) * 6);padding-bottom:calc(var(--spacing) * 4);flex-direction:column;flex:auto;display:flex;overflow:auto}
+.cil h1{font-size:30px;line-height:36px}
+.okr{padding-inline:calc(var(--spacing) * 6);padding-block:calc(var(--spacing) * 7);background:var(--k);box-shadow:var(--stin);border-radius:30px;margin-block:auto}
+.okr .cas{align-items:baseline;gap:calc(var(--spacing) * 3);color:var(--t2);display:flex}
+.okr .cas b{--tw-font-weight:var(--font-weight-medium);font-size:64px;line-height:64px;font-weight:var(--font-weight-medium);color:var(--t);--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );letter-spacing:-.04em}
+.okr svg{margin-top:calc(var(--spacing) * 6);height:calc(var(--spacing) * 2);width:100%;display:block}
+.sou{margin-top:calc(var(--spacing) * 5);column-gap:calc(var(--spacing) * 5);row-gap:calc(var(--spacing) * 2);--tw-font-weight:var(--font-weight-medium);font-size:16px;line-height:24px;font-weight:var(--font-weight-medium);flex-wrap:wrap;display:flex}
+.sou span{align-items:center;gap:calc(var(--spacing) * 2);display:flex}
+.sou i{width:calc(var(--spacing) * 2.5);height:calc(var(--spacing) * 2.5);border-radius:2147483647px}
+.lid{min-height:calc(var(--spacing) * 12);border-radius:var(--radius-radek);width:100%;padding-inline:calc(var(--spacing) * 3);text-align:left;grid-template-columns:102px minmax(0,1fr) 66px 40px;align-items:center;font-size:16px;line-height:20px;transition:background .18s;display:grid}
+.lid b{text-overflow:ellipsis;white-space:nowrap;--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);overflow:hidden}
+.lid .pruh{align-items:center;gap:calc(var(--spacing) * 2);--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );display:flex}
+.lid .pruh i{height:calc(var(--spacing) * 2);min-width:var(--spacing);background:var(--s-schvaleno);border-radius:2147483647px}
+.lid .zm{color:var(--t3);font-size:14px}
+.lid .vic{color:var(--plus)}
+.lid .min{color:var(--po)}
+.lid .ote{text-align:right;color:var(--t2);--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}
+.kr{min-height:calc(var(--spacing) * 9);grid-template-columns:minmax(0,1fr) 62px 118px;align-items:center;font-size:16px;line-height:20px;display:grid}
+.kr .dil{gap:var(--spacing);display:flex}
+.kr .dil i{height:calc(var(--spacing) * 1.5);width:calc(var(--spacing) * 3.5);background:var(--dr);border-radius:2147483647px}
+.kr b{--tw-font-weight:var(--font-weight-semibold);font-size:15px;line-height:20px;font-weight:var(--font-weight-semibold)}
+.kr b span{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal);color:var(--t2)}
+.ctyri{margin-top:calc(var(--spacing) * 4);gap:calc(var(--spacing) * 2);grid-template-columns:repeat(2,minmax(0,1fr));display:grid}
+.ctyri button{height:calc(var(--spacing) * 12);justify-content:center;align-items:center;gap:calc(var(--spacing) * 1.5);--tw-font-weight:var(--font-weight-semibold);min-width:0;font-size:15px;font-weight:var(--font-weight-semibold);background:var(--b-e);box-shadow:var(--hranaS);border-radius:24px;transition:background .18s,transform .14s;display:flex}
+.ctyri .ic{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}
+.ctyri button[aria-pressed=true]{background:var(--on);color:var(--onf);box-shadow:none}
+@media (hover:hover) and (pointer:fine){nav a:hover,a.r:hover,button.r:hover,summary.r:hover,.lid:hover,.k-udaje button:hover,.odl button:hover,.txt:hover,.k-vr:not(:disabled):hover,.k-blok:hover,.prep a:hover,.prep button:hover{background:var(--pod)}
+nav a[aria-current]:hover,.prep [aria-current]:hover,.prep [aria-pressed=true]:hover{background:var(--k3)}
+.ik:hover,.b:not(.b-ok):hover,.moz button:not([aria-pressed=true]):not(.b-ok):hover,.velke.vedl:hover,.dole .b-e:hover,.k-rada button:not(.b-ok):hover,.ctyri button:not([aria-pressed=true]):hover,.sest>button:not(.b-ok):hover i{background:var(--b-h)}
+.velke:not(.vedl):hover,.dole .b-ok:hover,.k-rada .b-ok:hover,.sest .b-ok:hover i{box-shadow:var(--zare2);transform:translateY(-1px)}
+.zpet:hover .ic{transform:translate(-3px)}
+.zpet .ic{transition:transform .18s}}
+.velke:active,.dole button:active,.k-rada button:active,.ctyri button:active{transform:scale(.97)!important}
+.ik:active,.b:active,.moz button:active{transform:scale(.95)}
+@media (min-height:780px){.k-proc.zkr{-webkit-line-clamp:5;-webkit-box-orient:vertical;display:-webkit-box;overflow:hidden}}
+@media (max-height:700px){.k-hl{padding-top:calc(var(--spacing) * 1.5);padding-bottom:calc(var(--spacing) * 1.5)}
+#k-svg{margin-bottom:calc(var(--spacing) * 2)}
+.k-zh{padding-top:calc(var(--spacing) * 3.5)}
+.k-tel{padding-top:calc(var(--spacing) * 2.5)}
+.k-kar h2{font-size:23px;line-height:29px}
+.k-udaje{margin-bottom:calc(var(--spacing) * 1.5)}
+.sest i{width:calc(var(--spacing) * 14);height:calc(var(--spacing) * 14)}
+.sest>button{gap:var(--spacing)}
+.k-tl{padding-bottom:calc(var(--spacing) * 2.5)}
+.k-rada button{min-height:calc(var(--spacing) * 12)}
+.k-blok{margin-top:calc(var(--spacing) * .5)}}
+@media (max-width:359px){.sest>button>span{font-size:13px}
+.sest i{width:calc(var(--spacing) * 14);height:calc(var(--spacing) * 14)}
+.uk .lis{gap:var(--spacing)}
+.lid{padding-inline:calc(var(--spacing) * 1.5);grid-template-columns:84px minmax(0,1fr) 60px 32px}
+.k-rada button{font-size:14px}
+.prep a,.prep button{font-size:15px}}
+@media (min-width:1000px){h1{--tw-font-weight:var(--font-weight-medium);font-size:34px;line-height:42px;font-weight:var(--font-weight-medium);letter-spacing:-.025em}
+.lista{z-index:5;justify-content:space-between;align-items:center;gap:calc(var(--spacing) * 4);max-width:1360px;padding-inline:calc(var(--spacing) * 9);padding-top:calc(var(--spacing) * 5);padding-bottom:calc(var(--spacing) * 3);margin-inline:auto;display:flex;position:sticky;top:0}
+.lista:before{content:"";z-index:calc(1 * -1);--tw-translate-x:calc(calc(1 / 2 * 100%) * -1);width:100vw;translate:var(--tw-translate-x) var(--tw-translate-y);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);pointer-events:none;position:absolute;top:0;bottom:-14px;left:50%;-webkit-mask-image:linear-gradient(#000 55%,#0000);mask-image:linear-gradient(#000 55%,#0000)}
+nav{gap:calc(var(--spacing) * .5);padding:var(--spacing);background:var(--k);box-shadow:var(--stin);border-radius:26px;display:flex;position:static}
+nav a{height:calc(var(--spacing) * 11);gap:calc(var(--spacing) * 2);padding-inline:calc(var(--spacing) * 4.5);border-radius:22px;flex-direction:row;font-size:16px;line-height:24px}
+nav .ic{width:18px;height:18px}
+nav i{top:calc(var(--spacing) * 2);right:calc(var(--spacing) * 2.5);width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);left:auto}
+.hled{align-items:center;gap:calc(var(--spacing) * 2.5);width:290px;height:52px;padding-inline:calc(var(--spacing) * 4.5);color:var(--t3);background:var(--k);box-shadow:var(--stin);border-radius:26px;transition:background .18s;display:flex}
+.hled .ic{width:18px;height:18px}
+.hled:hover{background:var(--k2)}
+.lista .ik{background:var(--k);width:52px;height:52px;box-shadow:var(--stin)}
+.lista .ik:hover{background:var(--k2)}
+#obr{max-width:900px;padding-inline:calc(var(--spacing) * 9);padding-top:calc(var(--spacing) * 3);padding-bottom:calc(var(--spacing) * 18)}
+#obr[data-s=dnes]{max-width:1360px}
+.moz button{min-height:calc(var(--spacing) * 9);padding-inline:calc(var(--spacing) * 3.5);padding-block:calc(var(--spacing) * 1.5);border-radius:18px;font-size:14px;line-height:20px}
+.k-tel .moz button,.list .moz button,.kar:not(.mu) .moz button{min-height:calc(var(--spacing) * 11);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 2);border-radius:22px;font-size:15px;line-height:20px}
+.ctyri{grid-template-columns:repeat(4,minmax(0,1fr))}
+#zast{align-items:center}
+.list{padding-bottom:calc(var(--spacing) * 4.5);border-radius:32px}
+#tost{bottom:calc(var(--spacing) * 8)}
+.dn{align-items:stretch;column-gap:calc(var(--spacing) * 7);flex-flow:wrap}
+.dn-l{gap:calc(var(--spacing) * 5);flex-direction:column;flex:5 380px;min-width:0;display:flex}
+.dn-p{gap:calc(var(--spacing) * 5);flex-direction:column;flex:8 540px;min-width:0;display:flex}
+.dn .hl{margin-top:var(--spacing);margin-bottom:0}
+.dn h1{letter-spacing:-.03em;font-size:46px;line-height:52px}
+.dn .sek{margin-block:0}
+.dn .prehl{padding:calc(var(--spacing) * 2.5)}
+.dn .prehl h2{display:none}
+.dn .chy{width:100%}
+.kar>.velke{width:auto;min-width:260px}
+.kar .velke{display:inline-flex}
+.dn .vecer{align-items:center;column-gap:calc(var(--spacing) * 5);row-gap:calc(var(--spacing) * 1.5);padding-block:calc(var(--spacing) * 4);padding-right:calc(var(--spacing) * 2.5);padding-left:calc(var(--spacing) * 6);flex-wrap:wrap;order:0;font-size:15px;line-height:22px;display:flex}
+.dn .vecer h2{margin:0}
+.dn .cas-r{gap:calc(var(--spacing) * 2);padding:0;display:flex}
+.dn .cas-r span{text-overflow:ellipsis;white-space:nowrap;max-width:34ch;overflow:hidden}
+.dn .vecer .r{width:calc(var(--spacing) * 11);height:calc(var(--spacing) * 11);border-radius:2147483647px;justify-content:center;min-height:0;margin-left:auto;padding:0}
+.dn .vecer .r>span{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}
+.start{padding:calc(var(--spacing) * 7)}
+.start .cis{font-size:26px;line-height:32px}
+.mu{padding-inline:calc(var(--spacing) * 3);padding-top:calc(var(--spacing) * 5);padding-bottom:calc(var(--spacing) * 3);flex:auto}
+.mu .moz{gap:calc(var(--spacing) * 1.5);padding-inline:calc(var(--spacing) * 3);padding-bottom:calc(var(--spacing) * 2.5);margin-top:0;margin-bottom:0}
+.dn .uk{padding-block:calc(var(--spacing) * 2)}
+.mu>.sez{--tw-shadow:0 0 #0000;box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);background-color:#0000;padding:0}
+.mu .hor{padding-inline:calc(var(--spacing) * 3);padding-bottom:calc(var(--spacing) * 3);justify-content:space-between;align-items:center;display:flex}
+.dn .uk .tit[aria-expanded=false]{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.sez{border-radius:var(--radius-panel);padding:calc(var(--spacing) * 2.5);background:var(--k);box-shadow:var(--stin)}
+.uk{align-items:center;column-gap:calc(var(--spacing) * 4);border-radius:var(--radius-radek);padding-block:calc(var(--spacing) * 2.5);padding-right:calc(var(--spacing) * 2);padding-left:calc(var(--spacing) * 3.5);--tw-shadow:0 0 #0000;box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);background-color:#0000;grid-template-columns:minmax(0,1fr) auto;margin:0;transition:background .18s;display:grid}
+.uk:hover,.uk:focus-within{background:var(--pod)}
+.uk>*{grid-column-start:1}
+.uk .tit{font-size:16px;line-height:23px}
+.uk>.podr,.uk>.vys{grid-column:span 2/span 2}
+.uk>.lis{grid-row:1/span 2;grid-column-start:2;gap:0;margin:0}
+.uk .lis .b{width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10);color:var(--t3);box-shadow:none;background:0 0;border-radius:2147483647px;flex:none}
+.uk .lis .b .ic{width:18px;height:18px}
+.uk .lis .b.zp{width:auto;padding-inline:calc(var(--spacing) * 3.5);font-size:14px}
+.uk .lis .b:hover,.uk .lis .b:focus-visible{background:var(--k3)}
+.uk .lis .b-v:hover{color:var(--f-v)}
+.uk .lis .b-c:hover{color:var(--f-c)}
+.uk .lis .b-n:hover{color:var(--f-n)}
+.uk .lis .b-z:hover{color:var(--f-z)}
+.uk .lis .b-ok:hover{background:var(--lime);color:var(--naLime)}
+#kolo{justify-content:center;column-gap:calc(var(--spacing) * 9);max-width:1360px;padding-inline:calc(var(--spacing) * 9);padding-top:calc(var(--spacing) * 3.5);padding-bottom:calc(var(--spacing) * 4.5);grid-template:auto minmax(0,1fr) auto/270px minmax(0,640px) 300px;display:grid}
+#kolo.konec{max-width:600px;display:flex}
+.k-hl{padding-inline:var(--spacing);padding-top:calc(var(--spacing) * 2);padding-bottom:calc(var(--spacing) * 4);grid-column:1/-1}
+.k-hl h1{font-size:28px;line-height:36px}
+#draha{grid-row-start:2;grid-column-start:2}
+.k-tl{padding-bottom:var(--spacing);grid-row-start:3;grid-column-start:2}
+.k-zh{padding-inline:calc(var(--spacing) * 8);padding-top:calc(var(--spacing) * 7)}
+.k-tel{padding-inline:calc(var(--spacing) * 8);padding-top:calc(var(--spacing) * 4);padding-bottom:calc(var(--spacing) * 7)}
+.k-udaje{margin-inline:calc(var(--spacing) * 5.5);margin-bottom:calc(var(--spacing) * 5)}
+.k-kar h2{font-size:32px;line-height:39px}
+.k-kar h2.st{font-size:27px;line-height:34px}
+.k-kar h2.mal{font-size:22px;line-height:30px}
+.k-proc{font-size:17px;line-height:26px}
+.k-proc.zkr{-webkit-line-clamp:6;-webkit-box-orient:vertical;display:-webkit-box;overflow:hidden}
+.k-odk small{margin-left:calc(var(--spacing) * .5);display:inline}
 #k-karta [data-k=detail]{display:none}
-.sest{gap:10px}.sest small{display:block;font:15px/20px Inter,system-ui,sans-serif;opacity:.75}.sest button{height:98px}.sest b{font-size:25px}.sest span{font-size:16px;font-stretch:100%}.k-blok{display:none}
-}
-@media (min-width:1000px) and (max-width:1199px){#kolo{grid-template-columns:minmax(0,1fr) 300px}#kolo:not(.konec) .k-lev{display:none}#draha,.k-tl{grid-column:1}.k-pra{grid-column:2}}
-/* registr */
-.stitek{border-radius:9px;padding:4px 10px;font:600 14px/20px Saira,system-ui,sans-serif;background:var(--k2);color:var(--t2)}.stitek.zivy{background:var(--lime);color:#111}.stitek.zly{background:var(--b-z);color:var(--f-z)}
-.kod{overflow-x:auto;margin:10px 0;padding:12px 14px;border-radius:14px;background:var(--k2);font:13px/19px ui-monospace,Menlo,monospace;white-space:pre}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.k-bok{padding-top:calc(var(--spacing) * 9);grid-row:2/4;display:block;overflow:auto}
+.k-lev{grid-column-start:1}
+.k-pra{grid-column-start:3}
+.k-lev div{min-height:calc(var(--spacing) * 10);align-items:center;gap:calc(var(--spacing) * 3);padding-inline:calc(var(--spacing) * 3.5);color:var(--t2);border-radius:20px;grid-template-columns:8px minmax(0,1fr);font-size:15px;line-height:20px;display:grid}
+.k-lev div span{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.k-lev div i{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);background:var(--dr);border-radius:2147483647px}
+.k-lev div.ted{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium);color:var(--t);background:var(--k3);box-shadow:inset 0 1px #fff3}
+.k-lev div.byl{color:var(--t3);opacity:.75}
+.k-pra h2{margin-bottom:calc(var(--spacing) * 1.5);font-size:18px;line-height:26px}
+.k-pra p{margin-bottom:calc(var(--spacing) * 5);color:var(--t2);font-size:16px;line-height:25px}
+.k-pra .rp{padding-block:calc(var(--spacing) * 2.5);color:var(--t2);border-top:1px solid var(--c);font-size:15px;line-height:22px}
+.k-pra h2+.rp{border-top:0}
+.sest{max-width:520px;margin-inline:auto}
+.sest small,.odl small,.k-odk small{--tw-font-weight:var(--font-weight-normal);font-size:13px;line-height:18px;font-weight:var(--font-weight-normal);color:var(--t3);display:block}
+.sest>button{gap:calc(var(--spacing) * 1.5)}
+.sest>button>small{margin-top:calc(var(--spacing) * -1)}
+.odl{width:320px;margin-left:-60px;left:50%;right:auto}
+.k-tl .k-blok{display:none}
+.k-rada{gap:calc(var(--spacing) * 2.5)}
+.k-rada:has(>:nth-child(3)) .ic{display:block}}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){.uk>.lis{opacity:0;transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1);transform:translate(8px)}
+.uk:hover>.lis,.uk:focus-within>.lis{opacity:1;transform:none}
+.dn .uk{display:block;position:relative}
+.dn .uk>.lis{top:50%;right:calc(var(--spacing) * 2);margin-top:calc(var(--spacing) * -5);position:absolute}
+.dn .uk:not(:has(>.vys)):hover>.tit[aria-expanded=false],.dn .uk:not(:has(>.vys)):focus-within>.tit[aria-expanded=false]{padding-right:212px}
+.r>.b{opacity:0;transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1),background .18s;transform:translate(8px)}
+.r:hover>.b,.r:focus-within>.b{opacity:1;transform:none}}
+@media (min-width:1000px) and (max-width:1199px){#kolo{grid-template-columns:minmax(0,1fr) 280px}
+#kolo:not(.konec) .k-lev{display:none}
+#draha,.k-tl{grid-column-start:1}
+.k-pra{grid-column-start:2}}
+@keyframes nahoru{0%{opacity:0;transform:translateY(40px)}}
+@keyframes karta{0%{opacity:0;transform:translateY(-14px)scale(.965)}}
+@keyframes vyber{0%{opacity:0;transform:translateY(8px)scale(.97)}}}
+@layer utilities{.mx-auto{margin-inline:auto}
+.mt-1{margin-top:var(--spacing)}
+.mt-2{margin-top:calc(var(--spacing) * 2)}
+.mt-2\.5{margin-top:calc(var(--spacing) * 2.5)}
+.mb-1{margin-bottom:var(--spacing)}
+.mb-4{margin-bottom:calc(var(--spacing) * 4)}
+.ml-1{margin-left:var(--spacing)}
+.flex{display:flex}
+.hidden{display:none}
+.w-11{width:calc(var(--spacing) * 11)}
+.w-13{width:calc(var(--spacing) * 13)}
+.flex-none{flex:none}
+.flex-none\!{flex:none!important}
+.resize{resize:both}
+.justify-between{justify-content:space-between}
+.gap-2\.5{gap:calc(var(--spacing) * 2.5)}
+.px-3{padding-inline:calc(var(--spacing) * 3)}
+.px-3\.5{padding-inline:calc(var(--spacing) * 3.5)}
+.py-2{padding-block:calc(var(--spacing) * 2)}
+.pb-2{padding-bottom:calc(var(--spacing) * 2)}
+.pb-3{padding-bottom:calc(var(--spacing) * 3)}
+.text-\[15px\]\/\[22px\]{font-size:15px;line-height:22px}
+.text-\(--f-c\){color:var(--f-c)}
+.text-\(--f-n\){color:var(--f-n)}
+.text-telo{color:var(--t2)}
+.text-vedl{color:var(--t3)}
+.no-underline{text-decoration-line:none}
+.outline{outline-style:var(--tw-outline-style);outline-width:1px}
+@media not all and (min-width:1000px){.max-lg\:hidden{display:none}}
+@media (min-width:1000px){.lg\:mb-0{margin-bottom:0}
+.lg\:hidden{display:none}
+.lg\:p-0{padding:0}}}
+@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}
+@property --tw-font-weight{syntax:"*";inherits:false}
+@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --tw-shadow-color{syntax:"*";inherits:false}
+@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}
+@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --tw-inset-shadow-color{syntax:"*";inherits:false}
+@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}
+@property --tw-ring-color{syntax:"*";inherits:false}
+@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --tw-inset-ring-color{syntax:"*";inherits:false}
+@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --tw-ring-inset{syntax:"*";inherits:false}
+@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}
+@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}
+@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}
+@property --tw-ordinal{syntax:"*";inherits:false}
+@property --tw-slashed-zero{syntax:"*";inherits:false}
+@property --tw-numeric-figure{syntax:"*";inherits:false}
+@property --tw-numeric-spacing{syntax:"*";inherits:false}
+@property --tw-numeric-fraction{syntax:"*";inherits:false}
+@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}
+@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}
+@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}
+
 </style>
 </head>
 <body>
+<!--ikony-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Lucide, licence ISC -->
+<symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-check-check" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5" /><path d="m22 10-7.5 7.5L13 16" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="m15 17 5-5-5-5" /><path d="M4 18v-2a4 4 0 0 1 4-4h12" /></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></symbol>
+<symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="M21 4v16" /><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></symbol>
+<symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" x2="19" y1="8" y2="14" /><line x1="22" x2="16" y1="11" y2="11" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+</svg>
+<!--/ikony-->
 <div id="start" class="cekej">Načítám…</div>
 <form id="prihl" class="prihl" hidden novalidate>
   <h1>Triáž</h1>
@@ -212,7 +505,12 @@ nav{position:sticky;top:0;bottom:auto;display:flex;gap:4px;padding:14px 28px;bac
   <button class="velke" id="zhBtn" style="margin-top:6px">Uložit heslo</button>
   <button type="button" class="txt" id="zhZpet" style="margin:10px 0 0">Zpět</button>
 </form></div>
-<div id="app" hidden><nav aria-label="Hlavní"><a href="#dnes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg>Dnes</a><a href="#kolo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h6c2 0 2 2.500 4 2.500h1A3 3 0 0 1 21 8.500V18a3 3 0 0 1-3 3h-7c-2 0-2-2.500-4-2.500H6a3 3 0 0 1-3-3V7a4 4 0 0 1 4-4z"/></svg>Kolo</a><a href="#ukoly"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 6.500l2 2 3.500-4M3.500 16.500l2 2 3.500-4M13 7h7.500M13 17h7.500"/></svg>Úkoly</a><a href="#tym"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18.500 14.500c1.700.9 2.700 2.700 3 5.500"/></svg>Tým<i id=t-tym hidden></i></a></nav><main id="obr"></main></div>
+<div id="app" hidden>
+<header class="lista">
+<nav aria-label="Hlavní"><a href="#dnes"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Dnes</a><a href="#kolo"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Kolo</a><a href="#ukoly"><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>Úkoly</a><a href="#tym"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Tým<i id=t-tym hidden></i></a></nav>
+<div class="flex gap-2.5 max-lg:hidden"><button class="hled" data-a="hledej"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Hledat ve všech úkolech</button><a class="ik" href="#nastaveni" aria-label="Nastavení"><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></a></div>
+</header>
+<main id="obr"></main></div>
 <div id="tost" role="status"></div>
 <script>
 'use strict';
@@ -238,7 +536,11 @@ const denTxt = d => { const x = dniOd(d); const s = DNY[new Date(d + 'T12:00').g
 const velke = s => s.charAt(0).toUpperCase() + s.slice(1);
 const minTxt = m => { m = m || 30; return m < 60 ? m + ' min' : (m % 60 ? String((m / 60).toFixed(m % 30 ? 2 : 1)).replace('.', ',') : m / 60) + ' h'; };
 const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const SIP = '<svg class="sip" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
+/* ikony Lucide z archu na začátku stránky */
+const ic = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const SIP = ic('chevron-right', 'sip');
+const MESICE = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
+const SIROKE = matchMedia('(min-width:1000px)');
 const nbsp = s => String(s ?? '').replace(/(\d) (?=\d{3}(\D|$))/g, '$1\u00a0').replace(/(\d) (Kč|min|h|ks|%)/g, '$1\u00a0$2').replace(/(\d{1,2}\.) (?=\d{1,2}\.)/g, '$1\u00a0');
 let tostT;
 function tost(t) { const e = $('tost'); e.textContent = t; e.classList.toggle('nahore', !!$('kolo')); e.classList.add('je'); clearTimeout(tostT); tostT = setTimeout(() => e.classList.remove('je'), 2600); }
@@ -383,12 +685,12 @@ const PRIO = { 1: 'bezpečnost', 2: 'zákazník nebo peníze', 3: 'blokuje ostat
 const snimek = t => ({ status: t.status, due_date: t.due_date || null, due_time: t.due_time || null, quick: !!t.quick, duration_min: t.duration_min || 30 });
 /* co které tlačítko pošle: stejné hodnoty jako stará podoba */
 const ROZH = {
-  schvaleno: { znak: '✓', slovo: 'Schválit', hotovo: 'Schváleno', b: 'b-ok', z: () => ({ status: 'schvaleny' }) },
-  hotovo: { znak: '✓✓', slovo: 'Hotovo', hotovo: 'Hotovo', b: 'b-v', z: () => ({ status: 'hotovo' }) },
-  ctvrt: { znak: '15', slovo: 'minut', hotovo: 'Na 15 minut', b: 'b-c', z: t => ({ quick: true, status: OTEVR.includes(t.status) ? t.status : 'schvaleny' }) },
-  nekdy: { znak: '?/!', slovo: 'Někdy', hotovo: 'Na někdy', b: 'b-n', z: () => ({ status: 'nekdy' }) },
-  zamitnuto: { znak: '✗', slovo: 'Zamítnout', hotovo: 'Zamítnuto', b: 'b-z', z: () => ({ status: 'zamitnuty' }) },
-  zpet: { znak: '↩', slovo: 'Zpět mezi úkoly', hotovo: 'Zpět mezi úkoly', b: 'b-e', z: t => t.quick ? { quick: false, duration_min: 30 } : { status: 'schvaleny' } },
+  schvaleno: { znak: 'check', slovo: 'Schválit', hotovo: 'Schváleno', b: 'b-ok', z: () => ({ status: 'schvaleny' }) },
+  hotovo: { znak: 'check-check', slovo: 'Hotovo', hotovo: 'Hotovo', b: 'b-v', z: () => ({ status: 'hotovo' }) },
+  ctvrt: { znak: 'timer', slovo: 'minut', hotovo: 'Na 15 minut', b: 'b-c', z: t => ({ quick: true, status: OTEVR.includes(t.status) ? t.status : 'schvaleny' }) },
+  nekdy: { znak: 'bookmark', slovo: 'Někdy', hotovo: 'Na někdy', b: 'b-n', z: () => ({ status: 'nekdy' }) },
+  zamitnuto: { znak: 'x', slovo: 'Zamítnout', hotovo: 'Zamítnuto', b: 'b-z', z: () => ({ status: 'zamitnuty' }) },
+  zpet: { znak: 'undo-2', slovo: 'Zpět mezi úkoly', hotovo: 'Zpět mezi úkoly', b: 'b-e', z: t => t.quick ? { quick: false, duration_min: 30 } : { status: 'schvaleny' } },
 };
 function mistne(t, z) {
   Object.assign(t, z);
@@ -543,12 +845,13 @@ function mozOdpovez(o, otazka, hotovo) {
 }
 /* akce tlačítek na kartě */
 const KA = {
+  odloz(b) { const o = $('k-odl'); o.hidden = !o.hidden; b.setAttribute('aria-expanded', !o.hidden); },
   volba(b) { const t = vec(kTed()); if (t) rozhodni(uKrok([t], b.dataset.v)); },
   uprav(b) { upravUkol(kTed().slice(2), b.dataset.p); },
   blok() {
     const t = vec(kTed()), L = [t, ...blokZbytek(t)], jdi = () => { zavriList(); rozhodni(uKrok(L, 'schvaleno')); };
     if (matchMedia('(min-width:1000px)').matches) return jdi();
-    otevriList(`<h2>Schválit celý blok</h2><p class="m">${esc(zdrojTxt(t))}</p><div style="margin-top:10px">${L.map(x => `<div class="r" style="min-height:0;padding:11px 0"><span>${esc(x.title)}<span class="m">${esc(kdoTxt(x.owner))}, ${esc(kdyTxt(x))}</span></span></div>`).join('')}</div>${DOLE('✓ Schválit ' + L.length + ' ' + plu(L.length, 'úkol', 'úkoly', 'úkolů'))}`, { nazev: 'Schválit celý blok', uloz: jdi });
+    otevriList(`<h2>Schválit celý blok</h2><p class="m">${esc(zdrojTxt(t))}</p><div style="margin-top:10px">${L.map(x => `<div class="r" style="min-height:0;padding:11px 0"><span>${esc(x.title)}<span class="m">${esc(kdoTxt(x.owner))}, ${esc(kdyTxt(x))}</span></span></div>`).join('')}</div>${DOLE(ic('check') + 'Schválit ' + L.length + ' ' + plu(L.length, 'úkol', 'úkoly', 'úkolů'))}`, { nazev: 'Schválit celý blok', uloz: jdi });
   },
   plati() {
     const t = vec(kTed()), d = new Date(), po = (8 - d.getDay()) % 7 || 7;
@@ -589,51 +892,63 @@ const KA = {
   staci() { const u = K.druh === 'uklid'; K = null; location.hash = u ? 'ukoly' : 'dnes'; },
 };
 
+/* čtyři hlavní rozhodnutí. Odložit otevře rychlý výběr: 15 minut, nebo Někdy. Klávesy 1 až 6 platí dál, viz KLAV. */
+const KLAV = { 1: '#k-karta [data-k=uprav][data-p=title]', 2: '#k-tl [data-v=schvaleno],#k-tl [data-k=plati]', 3: '#k-tl [data-v=hotovo]', 4: '#k-tl [data-v=ctvrt]', 5: '#k-tl [data-v=nekdy]', 6: '#k-tl [data-v=zamitnuto]' };
+function listaUkolu(uklid) {
+  const tl = (r, slovo, n, k) => `<button class="${ROZH[r].b}" ${k || `data-k="volba" data-v="${r}"`}><i>${ic(ROZH[r].znak)}</i><span>${slovo}</span><small>${n}</small></button>`;
+  const vyb = (r, nazev, popis, n) => `<button data-k="volba" data-v="${r}" aria-label="${nazev}">${ic(ROZH[r].znak, r === 'ctvrt' ? 'text-(--f-c)' : 'text-(--f-n)')}<span><b>${nazev}</b><span class="m">${popis}</span></span><small>${n}</small></button>`;
+  return `<div class="sest" role="group" aria-label="Rozhodnutí">${uklid ? tl('schvaleno', 'Platí', 2, 'data-k="plati"') : tl('schvaleno', 'Schválit', 2)}${tl('hotovo', 'Hotovo', 3)}
+    <button class="b-c" data-k="odloz" aria-expanded="false" aria-controls="k-odl"><i>${ic('clock')}</i><span>Odložit</span><small>4, 5</small></button><div class="odl" id="k-odl" role="group" aria-label="Kam to odložit" hidden>${vyb('ctvrt', '15 minut', 'Krátká věc do společného bloku', 4)}${vyb('nekdy', 'Někdy', 'Bez termínu, stranou seznamu', 5)}</div>
+    ${tl('zamitnuto', uklid ? 'Zrušit' : 'Zamítnout', 6)}</div>`;
+}
+function zavriOdlozit() { const o = $('k-odl'); if (!o || o.hidden) return false; o.hidden = true; document.querySelector('[data-k=odloz]').setAttribute('aria-expanded', 'false'); return true; }
+
 function kartaHtml(k, det) {
   const v = vec(k);
   if (k[0] === 't') {
     const uklid = K.druh === 'uklid', vek = dniOd(v.created_at), p = projekt(v.project_id);
     const dal = [v.priority && +v.priority <= 2 ? 'Důležité: ' + PRIO[v.priority] : '', p ? 'Projekt ' + p.name : '', vek >= 7 ? `Leží ${vek} dní` : '', v.quick ? 'Patnáctiminutovka' : ''].filter(Boolean);
     const dlouhy = v.detail && v.detail.length > 150;
-    return { zdroj: zdrojTxt(v), potom: uklid ? 'Platí to ještě?' : coDal(v), telo: `
-      ${poTerminu(v) ? `<div class="kerb">${zpozdeni(v)}</div>` : v.due_date === dnes() ? '<div class="kerb">Termín je dnes</div>' : ''}${nadpis(v.title)}
+    return { zdroj: zdrojTxt(v), ikona: zMailu(v) ? 'mail' : v.source_recording_id ? 'mic' : 'list-checks', stit: poTerminu(v) ? `<span class="kerb">${zpozdeni(v)}</span>` : v.due_date === dnes() ? '<span class="kerb dnes">Termín je dnes</span>' : '', potom: uklid ? 'Platí to ještě?' : coDal(v), telo: `
+      ${nadpis(v.title)}
       ${v.detail ? `<p class="k-proc${det ? '' : ' zkr'}">${esc(v.detail)}</p>` : ''}
       ${det && v.source_quote ? `<p class="k-proc cit">„${esc(v.source_quote.replace(/^✉️?\s*/, ''))}“</p>` : ''}${det && dal.length ? `<p class="k-proc">${dal.map(esc).join('. ')}.</p>` : ''}
-      ${dlouhy || v.source_quote || dal.length ? `<button class="txt" data-k="detail">${det ? 'Skrýt podrobnosti' : 'Podrobnosti'}</button>` : ''}`,
+      <div class="k-odk">${dlouhy || v.source_quote || dal.length ? `<button class="txt" data-k="detail" aria-expanded="${!!det}">${det ? 'Skrýt podrobnosti' : 'Podrobnosti'}${ic('chevron-right')}</button>` : ''}<button class="txt" data-k="uprav" data-p="title">${ic('pencil')}Upravit<small>1</small></button></div>`,
       pata: `<div class="k-udaje"><button data-k="uprav" data-p="owner" aria-label="Změnit, kdo to udělá"><span>Kdo</span><b>${esc(kdoTxt(v.owner))}</b></button><button data-k="uprav" data-p="due_date" aria-label="Změnit termín"><span>Kdy</span><b>${esc(kdyTxt(v))}</b></button><button data-k="uprav" data-p="duration_min" aria-label="Změnit délku"><span>Potrvá</span><b>${minTxt(v.duration_min)}</b></button></div>`,
-      tl: `<div class="sest"><button class="b-e" data-k="uprav" data-p="title" aria-label="Upravit"><b>✎</b><span>Upravit</span><small>1</small></button>${['schvaleno', 'hotovo', 'ctvrt', 'nekdy', 'zamitnuto'].map((r, n) => { const R = ROZH[r], pl = uklid && r === 'schvaleno', sl = pl ? 'Platí' : uklid && r === 'zamitnuto' ? 'Zrušit' : R.slovo; return `<button class="${R.b}" ${pl ? 'data-k="plati"' : `data-k="volba" data-v="${r}"`} aria-label="${r === 'ctvrt' ? '15 minut' : sl}"><b class="${r === 'hotovo' ? 'dd' : ''}">${R.znak}</b><span>${sl}</span><small>${n + 2}</small></button>`; }).join('')}</div>${!uklid && blokZbytek(v).length ? `<button class="k-blok" data-k="blok">✓ Schválit celý blok, ${blokZbytek(v).length + 1} ${plu(blokZbytek(v).length + 1, 'úkol', 'úkoly', 'úkolů')}</button>` : ''}`,
-      bok: `${v.detail ? `<h2>Co zaznělo</h2><p style="white-space:pre-wrap">${esc(v.detail)}</p>` : ''}${v.source_quote ? `<p class="cit" style="color:var(--t2)">„${esc(v.source_quote.replace(/^✉️?\s*/, ''))}“</p>` : ''}${dal.length ? `<p class="m">${dal.map(esc).join('. ')}.</p>` : ''}${!uklid && blokZbytek(v).length ? `<h2>Ze stejné nahrávky</h2>${blokZbytek(v).map(x => `<div class="rp">${esc(x.title)}</div>`).join('')}<button class="velke" data-k="blok">✓ Schválit celý blok, ${blokZbytek(v).length + 1} ${plu(blokZbytek(v).length + 1, 'úkol', 'úkoly', 'úkolů')}</button>` : ''}` };
+      tl: listaUkolu(uklid) + (!uklid && blokZbytek(v).length ? `<button class="k-blok" data-k="blok">${ic('check-check')}Schválit celý blok, ${blokZbytek(v).length + 1} ${plu(blokZbytek(v).length + 1, 'úkol', 'úkoly', 'úkolů')}</button>` : ''),
+      bok: `${v.detail ? `<h2>Co zaznělo</h2><p style="white-space:pre-wrap">${esc(v.detail)}</p>` : ''}${v.source_quote ? `<p class="cit" style="color:var(--t2)">„${esc(v.source_quote.replace(/^✉️?\s*/, ''))}“</p>` : ''}${dal.length ? `<p class="m">${dal.map(esc).join('. ')}.</p>` : ''}${!uklid && blokZbytek(v).length ? `<h2>Ze stejné nahrávky</h2>${blokZbytek(v).map(x => `<div class="rp">${esc(x.title)}</div>`).join('')}<button class="velke vedl" data-k="blok">${ic('check-check')}Schválit celý blok, ${blokZbytek(v).length + 1} ${plu(blokZbytek(v).length + 1, 'úkol', 'úkoly', 'úkolů')}</button>` : ''}` };
   }
   if (k[0] === 'm') {
     const kdo = v.from_name || v.from_email || '?', del = mDel(v), nej = v.category === 'nejiste', uk_ = v.task_id && S.maily.tasks && S.maily.tasks[v.task_id];
     const pozn = [v.new_activity ? 'Ve vlákně přibyla nová zpráva.' : '', v.status === 'vyrizeno_v_gmailu' ? 'Už jsi odpověděl v Gmailu, stačí archivovat.' : '', uk_ ? `K e-mailu patří úkol „${uk_.title}“.` : ''].filter(Boolean);
     const kontext = `${v.context_md ? md(v.context_md) : ''}${v.gmail_url ? `<p style="margin:12px 0"><a href="${esc(v.gmail_url)}" target="_blank" rel="noopener">Otevřít v Gmailu</a></p>` : ''}`;
-    const R = nej ? [[['✓ Odpovědět', 'mJinak', 'b-ok'], ['Jen archivovat', 'mArchiv', 'b-e']]]
-      : del ? [[['✓ Předat', 'mPredat', 'b-ok'], ['Jen archivovat', 'mArchiv', 'b-e']], [['Pokyn pro AI', 'mPokyn', 'b-n'], ['Odpovím sám', 'mSam', 'b-e'], ['Komu a text', 'mKomu', 'b-e']]]
-      : [[['✓ Odeslat', 'mPoslat', 'b-ok'], ['Jen archivovat', 'mArchiv', 'b-e']], [['Pokyn pro AI', 'mPokyn', 'b-n'], ['→ Delegovat', 'mKomu', 'b-v'], ['✗ Neodpovídat', 'mNe', 'b-z']]];
-    return { zdroj: 'E-mail, ' + casTxt(v.received_at), potom: nej ? 'AI to zpracuje při dalším běhu' : 'Odejde do 15 minut, do té doby jde vrátit', telo: `
+    const R = nej ? [[['Odpovědět', 'mJinak', 'b-ok'], ['Jen archivovat', 'mArchiv', 'b-e']]]
+      : del ? [[['Předat', 'mPredat', 'b-ok'], ['Jen archivovat', 'mArchiv', 'b-e']], [['Pokyn pro AI', 'mPokyn', 'b-n'], ['Odpovím sám', 'mSam', 'b-e'], ['Komu a text', 'mKomu', 'b-e']]]
+      : [[['Odeslat', 'mPoslat', 'b-ok'], ['Jen archivovat', 'mArchiv', 'b-e']], [['Pokyn pro AI', 'mPokyn', 'b-n'], ['Delegovat', 'mKomu', 'b-v'], ['Neodpovídat', 'mNe', 'b-z']]];
+    return { ikona: 'mail', zdroj: 'E-mail, ' + casTxt(v.received_at), potom: nej ? 'AI to zpracuje při dalším běhu' : 'Odejde do 15 minut, do té doby jde vrátit', telo: `
       ${v.status === 'chyba' ? `<div class="kerb">Odeslání se nepovedlo: ${esc(v.bot_error || 'neznámá chyba')}</div>` : ''}${nadpis(kdo + ': ' + (v.subject || 'bez předmětu'))}
       ${v.summary ? `<p class="k-proc">${esc(v.summary)}</p>` : ''}${pozn.map(p => `<p class="k-proc">${esc(p)}</p>`).join('')}${v.jno_note ? `<p class="k-proc">Tvůj pokyn: ${esc(v.jno_note)}</p>` : ''}
       ${nej ? `<div class="k-navrh"><div class="m">AI se ptá</div><div class="box">${esc(v.question || 'Co s tímhle?')}</div></div>${qMoz(v).length ? `<div class="moz">${qMoz(v).map(o => `<button data-k="mMoz" data-t="${esc(o)}">${mozTxt(o)}</button>`).join('')}</div>` : ''}`
         : del ? `<div class="k-navrh"><div class="m">Předat: ${esc(v.delegate_to || 'zatím nikdo nevybrán')}${v.delegate_email && v.delegate_email !== v.delegate_to ? ', ' + esc(v.delegate_email) : ''}</div><div class="box">${esc(v.delegate_body || 'Bez průvodního textu')}</div></div>`
-        : `<div class="k-navrh"><div class="m">${v.edit_body != null ? 'Tvoje odpověď' : 'Navržená odpověď'} pro ${esc(v.reply_to || v.from_email)}</div><div class="box">${esc(mText(v) || 'Zatím prázdná')}</div><button class="txt" data-k="mUprav">✎ Upravit text</button>${v.reply_cc ? `<label class="zas"><input type="checkbox" id="m-vsem" ${v.reply_all ? 'checked' : ''}> Odpovědět i ostatním: ${esc(v.reply_cc)}</label>` : ''}</div>`}
-      ${v.context_md || v.gmail_url ? `<button class="txt" data-k="detail">${det ? 'Skrýt souvislosti' : 'Souvislosti'}</button>${det ? kontext : ''}` : ''}`, pata: '', tl: rady(R), bok: kontext ? '<h2>Souvislosti</h2>' + kontext : '' };
+        : `<div class="k-navrh"><div class="m">${v.edit_body != null ? 'Tvoje odpověď' : 'Navržená odpověď'} pro ${esc(v.reply_to || v.from_email)}</div><div class="box">${esc(mText(v) || 'Zatím prázdná')}</div><button class="txt" data-k="mUprav">${ic('pencil')}Upravit text</button>${v.reply_cc ? `<label class="zas"><input type="checkbox" id="m-vsem" ${v.reply_all ? 'checked' : ''}> Odpovědět i ostatním: ${esc(v.reply_cc)}</label>` : ''}</div>`}
+      ${v.context_md || v.gmail_url ? `<div class="k-odk"><button class="txt" data-k="detail" aria-expanded="${!!det}">${det ? 'Skrýt souvislosti' : 'Souvislosti'}${ic('chevron-right')}</button></div>${det ? kontext : ''}` : ''}`, pata: '', tl: rady(R), bok: kontext ? '<h2>Souvislosti</h2>' + kontext : '' };
   }
   if (k[0] === 'q') {
     const n = ((S.dotazy && S.dotazy.recordings) || []).find(r => r.recording_id === v.recording_id), moz = qMoz(v).filter(o => o !== v.suggestion);
-    return { zdroj: 'Dotaz k nahrávce' + (n ? ', ' + DM(n.recorded_at) : ''), potom: 'Odpověď zapracuje nejbližší běh asistenta', telo: `${nadpis(v.question)}${v.context ? `<p class="k-proc">${esc(v.context)}</p>` : ''}
+    return { ikona: 'mic', zdroj: 'Dotaz k nahrávce' + (n ? ', ' + DM(n.recorded_at) : ''), potom: 'Odpověď zapracuje nejbližší běh asistenta', telo: `${nadpis(v.question)}${v.context ? `<p class="k-proc">${esc(v.context)}</p>` : ''}
       ${v.suggestion ? `<div class="k-navrh"><div class="m">Asistent si myslí</div><div class="box">${esc(v.suggestion)}</div></div>` : ''}${moz.length ? `<div class="moz">${moz.map(o => `<button data-k="qMoz" data-t="${esc(o)}">${mozTxt(o)}</button>`).join('')}</div>` : ''}`, pata: '',
-      tl: rady([v.suggestion ? [['✓ Ano, takhle', 'qAno', 'b-ok']] : [['✓ Odpovědět', 'qJinak', 'b-ok']], [...(v.suggestion ? [['Odpovědět jinak', 'qJinak', 'b-n']] : []), ['✗ Zahodit', 'qNe', 'b-z']]]), bok: n && n.summary_md ? `<h2>${esc(n.title || 'Nahrávka')}</h2>` + md(n.summary_md) : '' };
+      tl: rady([v.suggestion ? [['Ano, takhle', 'qAno', 'b-ok']] : [['Odpovědět', 'qJinak', 'b-ok']], [...(v.suggestion ? [['Odpovědět jinak', 'qJinak', 'b-n']] : []), ['Zahodit', 'qNe', 'b-z']]]), bok: n && n.summary_md ? `<h2>${esc(n.title || 'Nahrávka')}</h2>` + md(n.summary_md) : '' };
   }
   if (k[0] === 'i') {
     const per = v.period_from ? (v.period_from === v.period_to ? DM(v.period_from) : DM(v.period_from) + ' až ' + DM(v.period_to)) : '';
-    return { zdroj: 'Pro info' + (per ? ', ' + per : ''), potom: 'Nic dalšího se nestane', telo: `${nadpis(v.title)}${infoTelo(v)}`, pata: '', tl: rady([[['✓ Přečteno', 'iPrecteno', 'b-ok']]]), bok: '' };
+    return { ikona: 'info', zdroj: 'Pro info' + (per ? ', ' + per : ''), potom: 'Nic dalšího se nestane', telo: `${nadpis(v.title)}${infoTelo(v)}`, pata: '', tl: rady([[['Přečteno', 'iPrecteno', 'b-ok']]]), bok: '' };
   }
   const O = v.filter(l => l.verdict !== 'ok');
-  return { zdroj: 'Co AI udělala sama', potom: 'Opravy si AI zapamatuje', telo: `${nadpis(`AI vyřídila ${O.length} ${plu(O.length, 'e-mail', 'e-maily', 'e-mailů')} bez tebe`)}<p class="k-proc">Projdi je. Když něco skončilo jinde, než mělo, vyber správné místo.</p><div style="margin-top:12px">${O.map(logRadek).join('')}</div>`, pata: '', tl: rady([[['✓ Všechno v pořádku', 'lOk', 'b-ok']]]), bok: '' };
+  return { ikona: 'bot', zdroj: 'Co AI udělala sama', potom: 'Opravy si AI zapamatuje', telo: `${nadpis(`AI vyřídila ${O.length} ${plu(O.length, 'e-mail', 'e-maily', 'e-mailů')} bez tebe`)}<p class="k-proc">Projdi je. Když něco skončilo jinde, než mělo, vyber správné místo.</p><div style="margin-top:12px">${O.map(logRadek).join('')}</div>`, pata: '', tl: rady([[['Všechno v pořádku', 'lOk', 'b-ok']]]), bok: '' };
 }
 const nadpis = s => `<h2 class="${s.length > 125 ? 'mal' : s.length > 72 ? 'st' : ''}">${esc(nbsp(s))}</h2>`;
-const rady = R => R.map(r => `<div class="k-rada">${r.map(([t, k, b]) => `<button class="${b}" data-k="${k}">${t}</button>`).join('')}</div>`).join('');
+const IKO = { mPoslat: 'send', mPredat: 'forward', mArchiv: 'archive', mPokyn: 'bot', mKomu: 'user-plus', mNe: 'x', mJinak: 'message-square', mSam: 'pencil', qAno: 'check', qJinak: 'message-square', qNe: 'x', iPrecteno: 'check', lOk: 'check-check', preskoc: 'skip-forward', maily: 'mail', dotazy: 'mic', navrhy: 'inbox', registr: 'folder' };
+const rady = R => R.map(r => `<div class="k-rada">${r.map(([t, k, b]) => `<button class="${b}" data-k="${k}">${ic(IKO[k])}${t}</button>`).join('')}</div>`).join('');
 const infoTelo = b => `${b.kind === 'doklady' && b.doklady_count != null ? `<p class="k-proc">Ve složce Doklady je teď ${b.doklady_count} e-mailů.</p>` : ''}${b.note ? `<p class="k-proc">${esc(b.note.split(/\s*\|\s*/).filter(Boolean).join('\n'))}</p>` : ''}<div style="margin-top:10px">${(b.rows || []).map(r => `<div class="r" style="align-items:flex-start"><span><b>${esc(r.typ || '')}</b>${r.pocet != null && r.pocet !== '' ? ', ' + esc(r.pocet) : ''}<span class="m">${esc(r.detail || '')}</span></span></div>`).join('')}</div>`;
 const M_KAM = { archiv: 'Archiv', doklady: 'Doklady', todo: 'TO DO', inbox: 'Doručená' }, M_CO = { archiv: 'do Archivu', doklady: 'do Dokladů', todo: 'do TO DO', vyrizeno: 'vyřízeno', nejiste: 'nejisté' };
 function logRadek(l) {
@@ -643,8 +958,8 @@ function logRadek(l) {
 }
 
 /* ---------- vykreslení kola ---------- */
-const okruh = (w, h, y0) => { const a = w * .62, b = w * .382, y = y0 || 0, H = h + y; return `M60 ${y + 14}H${a - 27}C${a + 1} ${y + 14} ${a - 1} ${y + 46} ${a + 27} ${y + 46}H${w - 50}A34 34 0 0 1 ${w - 16} ${y + 80}V${H - 48}A34 34 0 0 1 ${w - 50} ${H - 14}H${b + 27}C${b - 1} ${H - 14} ${b + 1} ${H - 46} ${b - 27} ${H - 46}H50A34 34 0 0 1 16 ${H - 80}V${y + 58}A44 44 0 0 1 60 ${y + 14}Z`; };
-const useky = (d, kroky, n, sila) => kroky.map((s, x) => `<path d="${d}" pathLength="${n * 10}" style="stroke:var(--s-${s.barva})" stroke-width="${sila}" stroke-dasharray="8.9 ${n * 10 - 8.9}" stroke-dashoffset="${-(x * 10 + .55)}"/>`).join('');
+/* postup kola: tenké dílky, hotové mají barvu rozhodnutí, světlý je ten na řadě */
+const useky = (kroky, n, ted, w, v) => { const m = n > 1 ? 4 : 0, d = Math.max(1, (w - m * (n - 1)) / n); return Array.from({ length: n }, (_, x) => `<rect x="${(x * (d + m)).toFixed(2)}" y="0" width="${d.toFixed(2)}" height="${v}" rx="${v / 2}" style="fill:var(${kroky[x] ? '--s-' + kroky[x].barva : x === ted ? '--sv' : '--dr'})"/>`).join(''); };
 const nazevKarty = k => { const v = vec(k); return !v ? '' : k[0] === 't' ? v.title : k[0] === 'm' ? (v.from_name || v.from_email || '') + ': ' + (v.subject || '') : k[0] === 'q' ? v.question : k[0] === 'i' ? v.title : 'Co AI udělala sama'; };
 function kresliKolo() {
   if (!K) noveKolo(location.hash === '#uklid' ? 'uklid' : 'triaz');
@@ -655,25 +970,18 @@ function kresliKolo() {
   if (kKonec()) return kresliCil(e);
   if (!$('draha')) {
     e.className = '';
-    e.innerHTML = `<div class="k-hl"><h1 id="k-nad"></h1><button class="ik" data-k="zavri" aria-label="Zavřít kolo"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button></div>
+    e.innerHTML = `<div class="k-hl"><div><h1 id="k-nad"></h1><div class="k-por" id="k-por"></div></div><button class="ik" data-k="zavri" aria-label="Zavřít kolo">${ic('x')}</button></div>
       <aside class="k-bok k-lev" id="k-lev" aria-label="Karty v tomhle kole"></aside>
-      <section id="draha"><svg id="k-svg" fill="none" role="img"></svg><div class="k-por" id="k-por"></div><div class="k-zdr" id="k-zdr"></div><div id="k-karta"></div><div class="k-pot" id="k-pot"></div><button class="k-vr" data-k="vratit"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.500L3 7l3.500 3.500M3 7h7.500a4 4 0 0 1 0 8H7"/></svg>Vrátit</button></section>
+      <section id="draha"><svg id="k-svg" role="img"></svg><div class="stoh" id="k-karta"></div><div class="k-lis"><button class="k-vr" data-k="vratit">${ic('undo-2')}Vrátit</button><div class="k-pot" id="k-pot"></div></div></section>
       <div class="k-tl" id="k-tl"></div><aside class="k-bok k-pra" id="k-pra" aria-label="Podrobnosti"></aside>`;
   }
   kresliKartu(); kresliDrahu();
 }
 function kresliDrahu() {
   const s = $('k-svg'); if (!s) return;
-  const w = s.parentNode.clientWidth, h = s.parentNode.clientHeight, n = K.ids.length, i = kPos(), key = [w, h, n].join();
-  if (s.dataset.key !== key) {
-    const d = okruh(w, h); s.dataset.key = key; s.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const sv = (o, x) => `<path class="sv" d="${d}" pathLength="${n * 10}" style="stroke:var(--sv);stroke-opacity:${o};stroke-dashoffset:${-(i * 10 + 5)};${klid() ? '' : 'transition:stroke-dashoffset .42s cubic-bezier(.2,.8,.2,1)'}" stroke-width="${x}" stroke-linecap="round" stroke-dasharray="0.01 ${n * 10 - .01}"/>`;
-    s.innerHTML = `<path d="${d}" style="stroke:var(--dr)" stroke-width="10"/><g id="k-us"></g>${sv(.16, 34)}${sv(1, 18)}<path d="M60 4V24" style="stroke:var(--sv)" stroke-width="3"/>`;
-    s.dataset.d = d;
-  }
-  s.setAttribute('aria-label', `${i} z ${n} rozhodnuto`);
-  $('k-us').innerHTML = useky(s.dataset.d, K.kroky, n, 10);
-  for (const p of s.querySelectorAll('.sv')) p.style.strokeDashoffset = -(i * 10 + 5);
+  const w = Math.round(s.getBoundingClientRect().width) || 320, n = K.ids.length, i = kPos();
+  s.setAttribute('viewBox', `0 0 ${w} 4`); s.setAttribute('aria-label', `Karta ${i + 1} z ${n}`);
+  s.innerHTML = useky(K.kroky, n, i, w, 4);
 }
 function kresliKartu(bezAnimace) {
   if (!K || !$('draha')) return kresliKolo();
@@ -681,11 +989,11 @@ function kresliKartu(bezAnimace) {
   let c; try { c = kartaHtml(k, K.det); } catch(x) { console.error('Karta nejde vykreslit', k, x); c = { zdroj: '', potom: '', telo: nadpis(nazevKarty(k) || 'Karta bez textu') + '<p class="k-proc">Tahle karta je špatně uložená a nejde zobrazit celá. Ostatní fungují dál.</p>', pata: '', tl: rady([[['Přeskočit', 'preskoc', 'b-e']]]), bok: '' }; }
   const n = K.ids.length, i = kPos(), byl = bezAnimace && $('k-karta').querySelector('.k-tel'), sc = byl ? byl.scrollTop : 0;
   $('k-nad').textContent = K.druh === 'uklid' ? 'Úklidové kolo' : horiK(k) ? 'Co hoří' : 'Na řadě';
-  $('k-por').textContent = `${i + 1} z ${n}`; $('k-zdr').textContent = c.zdroj; $('k-pot').textContent = c.potom;
-  $('k-karta').innerHTML = `<article class="k-kar" ${bezAnimace ? 'style="animation:none"' : ''} aria-live="polite"><div class="k-tel">${c.telo}</div>${c.pata}</article>`;
+  $('k-por').textContent = `${i + 1} z ${n}`; $('k-pot').textContent = c.potom; $('k-karta').dataset.zb = Math.min(2, n - i - 1);
+  $('k-karta').innerHTML = `<article class="k-kar" ${bezAnimace ? 'style="animation:none"' : ''} aria-live="polite"><div class="k-zh">${c.ikona ? ic(c.ikona) : ''}<span id="k-zdr"></span>${c.stit || ''}</div><div class="k-tel">${c.telo}</div>${c.pata}</article>`; $('k-zdr').textContent = c.zdroj;
   if (sc) $('k-karta').querySelector('.k-tel').scrollTop = sc;
   $('k-tl').innerHTML = c.tl; $('k-pra').innerHTML = c.bok || '';
-  document.querySelector('.k-vr').style.color = K.kroky.length ? '' : 'var(--t3)'; document.querySelector('.k-vr').disabled = !K.kroky.length;
+  document.querySelector('.k-vr').disabled = !K.kroky.length;
   $('k-lev').innerHTML = K.ids.map((x, m) => `<div class="${m === i ? 'ted' : m < i ? 'byl' : ''}"><i ${m < i ? `style="background:var(--s-${K.kroky[m].barva})"` : m === i ? 'style="background:var(--sv)"' : ''}></i><span>${esc(nazevKarty(x))}</span></div>`).join('');
   kresliDrahu();
 }
@@ -693,20 +1001,20 @@ const horiK = k => { const v = vec(k); return k[0] === 'm' || (k[0] === 't' && !
 KA.preskoc = () => { const k = kTed(); K.ids.splice(kPos(), 1); K.vynech = (K.vynech || []).concat(k); kresliKolo(); };
 function kresliCil(e) {
   e.className = 'konec';
-  const s = Math.max(1, Math.round(K.doba / 1000)), cnt = v => K.kroky.reduce((a, x) => a + (x.barva === v ? x.pocet : 0), 0), min = K.kroky.reduce((a, x) => a + (x.minuty || 0), 0), n = K.ids.length, zb = sestav(K.druh).length, u = K.druh === 'uklid', d = okruh(390, 536);
+  const s = Math.max(1, Math.round(K.doba / 1000)), cnt = v => K.kroky.reduce((a, x) => a + (x.barva === v ? x.pocet : 0), 0), min = K.kroky.reduce((a, x) => a + (x.minuty || 0), 0), n = K.ids.length, zb = sestav(K.druh).length, u = K.druh === 'uklid';
   const nazvy = [['schvaleno', u ? 'přesunuto' : 'schváleno'], ['hotovo', 'hotovo'], ['ctvrt', 'na 15 minut'], ['nekdy', 'na někdy'], ['zamitnuto', u ? 'zrušeno' : 'zamítnuto']];
-  e.innerHTML = `<div class="cil"><h1>Kolo dojeté</h1><div class="okr"><svg viewBox="0 0 390 550" fill="none" role="img" aria-label="Trasa kola, každý úsek je jedno tvoje rozhodnutí"><path d="${d}" style="stroke:var(--dr)" stroke-width="18"/>${useky(d, K.kroky, n, 18)}</svg><div class="cas"><b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</b><span>na ${n} ${plu(n, 'rozhodnutí', 'rozhodnutí', 'rozhodnutí')}</span></div></div>
-    <div class="sou">${nazvy.filter(([v]) => cnt(v)).map(([v, t]) => `<span><i style="background:var(--s-${v})"></i>${cnt(v)} ${t}</span>`).join('')}</div>
-    <p style="margin-top:14px;color:var(--t2)">${u ? '' : min ? `Do kalendáře ti přibude ${min >= 60 ? Math.floor(min / 60) + ' h ' : ''}${min % 60 ? min % 60 + ' min ' : ''}práce. ` : 'Do kalendáře ti nic nepřibude. '}${zb ? `Zbývá ${zb} ${plu(zb, 'karta', 'karty', 'karet')}.` : 'Víc už nic nečeká.'}</p>
-    <div style="flex:1 1 auto"></div>${zb ? '<button class="velke" data-k="dalsi">Další kolo</button>' : ''}<button class="velke" style="background:var(--b-e);color:var(--f-e);margin-top:10px" data-k="staci">Pro dnešek stačí</button><button class="txt" style="margin:10px auto 0" data-k="vratit">Vrátit poslední rozhodnutí</button></div>`;
+  e.innerHTML = `<div class="cil"><h1>Kolo dojeté</h1><div class="okr"><div class="cas"><b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</b><span>na ${n} ${plu(n, 'rozhodnutí', 'rozhodnutí', 'rozhodnutí')}</span></div><svg viewBox="0 0 480 8" preserveAspectRatio="none" role="img" aria-label="Každý dílek je jedno tvoje rozhodnutí">${useky(K.kroky, n, -1, 480, 8)}</svg>
+    <div class="sou">${nazvy.filter(([v]) => cnt(v)).map(([v, t]) => `<span><i style="background:var(--s-${v})"></i>${cnt(v)} ${t}</span>`).join('')}</div></div>
+    <p class="text-telo">${u ? '' : min ? `Do kalendáře ti přibude ${min >= 60 ? Math.floor(min / 60) + ' h ' : ''}${min % 60 ? min % 60 + ' min ' : ''}práce. ` : 'Do kalendáře ti nic nepřibude. '}${zb ? `Zbývá ${zb} ${plu(zb, 'karta', 'karty', 'karet')}.` : 'Víc už nic nečeká.'}</p>
+    ${zb ? '<button class="velke" data-k="dalsi">Další kolo</button>' : ''}<button class="velke vedl" style="margin-top:10px" data-k="staci">Pro dnešek stačí</button><button class="txt mx-auto mt-2.5" data-k="vratit">${ic('undo-2')}Vrátit poslední rozhodnutí</button></div>`;
 }
 
 /* ---------- stránky ---------- */
 const OTV = new Set();
-const roz = (id, nazev, meta, telo) => `<details class="roz" data-o="${id}" ${OTV.has(id) ? 'open' : ''}><summary class="r"><span>${nazev}${meta ? `<span class="m">${meta}</span>` : ''}</span>${SIP}</summary><div style="padding:0 6px 14px">${OTV.has(id) ? telo() : ''}</div></details>`;
-const radek = (a, nazev, meta) => `<a class="r" href="#${a}"><span>${nazev}${meta ? `<span class="m">${meta}</span>` : ''}</span>${SIP}</a>`;
+const roz = (id, nazev, meta, telo) => `<details class="roz" data-o="${id}" ${OTV.has(id) ? 'open' : ''}><summary class="r"><span>${nazev}${meta ? `<span class="m">${meta}</span>` : ''}</span>${SIP}</summary><div class="roz-t">${OTV.has(id) ? telo() : ''}</div></details>`;
+const radek = (a, nazev, meta) => IKO[a] ? `<a class="r pre" href="#${a}">${ic(IKO[a])}<span><b>${nazev}</b>${meta ? `<span class="m">${meta}</span>` : ''}</span></a>` : `<a class="r" href="#${a}"><span>${nazev}${meta ? `<span class="m">${meta}</span>` : ''}</span>${SIP}</a>`;
 const prepinac = P => `<div class="prep" role="navigation">${P.map(([h, t]) => `<a href="#${h}" ${cesta() === h ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</div>`;
-const ZPET = (h, t) => `<a class="zpet s" href="#${h}" style="text-decoration:none"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>${t}</a>`;
+const ZPET = (h, t) => `<a class="zpet" href="#${h}">${ic('chevron-left')}${t}</a>`;
 const cekej = k => S.chyby[k] ? `<div class="cekej">Tahle část se nenačetla: ${esc(S.chyby[k])}<br><button class="txt" data-a="obnov">Zkusit znovu</button></div>` : '<div class="cekej">Načítám…</div>';
 const odkaz = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
 
@@ -728,16 +1036,23 @@ ST.dnes = () => {
   const nac = !S.nacteno;
   const mTxt = !M ? '' : [mailyKarty().length ? mailyKarty().length + ' ' + plu(mailyKarty().length, 'čeká', 'čekají', 'čeká') + ' na tebe' : '', wait ? wait + ' ' + plu(wait, 'odejde', 'odejdou', 'odejde') + ' do 15 minut' : '', info ? info + '× pro info' : '', log ? log + ' ke kontrole po AI' : ''].filter(Boolean).join(', ') || 'všechno vyřízené';
   const navrhy = S.ukoly.filter(t => t.status === 'navrzeny').length, dd = new Date();
-  return `<div class="hl"><h1>${velke(DNY[dd.getDay()])} ${dd.getDate()}. ${dd.getMonth() + 1}.</h1><a class="ik" href="#nastaveni" aria-label="Nastavení"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></a></div>
-  ${nac ? '<div class="cekej">Načítám…</div>' : f.length || jede ? `<section class="start" id="start-k"><svg id="s-svg" fill="none" aria-hidden="true"></svg><div class="in"><div class="cis"><b>${n}</b><span>${nas === n ? plu(n, 'karta, která hoří', 'karty, které hoří', 'karet, které hoří') : jede ? 'do konce kola' : plu(n, 'karta', 'karty', 'karet') + ' na jedno kolo'}</span></div><p style="margin-top:8px;font-size:15px;line-height:22px;color:var(--t2)">Asi ${min} ${plu(min, 'minuta', 'minuty', 'minut')}.${zb > 0 ? ` ${plu(zb, 'Další', 'Další', 'Dalších')} ${zb} počká na jindy.` : ''}</p></div><button data-a="kolo">${jede ? 'Pokračovat' : 'Vyrazit'}</button></section>`
-    : '<section class="kar"><h2>Čistý stůl</h2><p class="m" style="margin-top:8px;font-size:15px">Nic nečeká na tvoje rozhodnutí.</p></section>'}
-  <section class="sek"><h2>Do večera</h2>${P === null ? `<div class="cas-r" style="display:block"><span class="m">${S.chyby.brief ? 'Program se nenačetl.' : nac ? '' : 'Dnešní příprava ještě nevznikla.'}</span></div>` : P.length ? P.map(([c, t]) => `<div class="cas-r"><b>${c}</b><span>${esc(t)}</span></div>`).join('') : '<div class="cas-r" style="display:block"><span class="m">V kalendáři už dnes nic není.</span></div>'}
-    ${radek('priprava', 'Celá ranní příprava', '')}</section>
-  <section class="sek"><h2>Přehledy</h2>${radek('maily', 'Maily', mTxt)}${radek('dotazy', 'Dotazy a nahrávky', S.dotazy ? (dot ? dot + ' ' + plu(dot, 'čeká', 'čekají', 'čeká') + ' na odpověď' : 'nic nečeká') : '')}${radek('navrhy', 'Všechny návrhy úkolů', navrhy ? navrhy + ' v seznamu podle nahrávek' : 'žádné nečekají')}${radek('registr', 'Registr projektů', regTxt())}</section>${chybyTxt()}`;
+  return `<div class="dn"><div class="dn-l"><div class="hl"><h1>${velke(DNY[dd.getDay()])}<br class="max-lg:hidden"> ${dd.getDate()}. ${MESICE[dd.getMonth()]}</h1><a class="ik lg:hidden" href="#nastaveni" aria-label="Nastavení">${ic('sliders-horizontal')}</a></div>
+  ${nac ? '<div class="cekej">Načítám…</div>' : f.length || jede ? `<div class="stoh mb-4 lg:mb-0"><section class="start" id="start-k"><div class="cis"><b>${n}</b> <span>${nas === n ? plu(n, 'karta, která hoří', 'karty, které hoří', 'karet, které hoří') : jede ? 'do konce kola' : plu(n, 'karta', 'karty', 'karet') + ' na jedno kolo'}</span></div><p class="mt-1 text-vedl">Asi ${min} ${plu(min, 'minuta', 'minuty', 'minut')}.${zb > 0 ? ` ${plu(zb, 'Další', 'Další', 'Dalších')} ${zb} počká na jindy.` : ''}</p>${jede ? '<svg id="s-svg" aria-hidden="true"></svg>' : ''}<button class="velke" data-a="kolo">${jede ? 'Pokračovat' : 'Vyrazit'}${ic('arrow-right')}</button></section></div>`
+    : '<section class="kar"><h2>Čistý stůl</h2><p class="mt-2 text-vedl">Nic nečeká na tvoje rozhodnutí.</p></section>'}
+  <section class="sek prehl"><h2>Přehledy</h2>${radek('maily', 'Maily', mTxt)}${radek('dotazy', 'Dotazy a nahrávky', S.dotazy ? (dot ? dot + ' ' + plu(dot, 'čeká', 'čekají', 'čeká') + ' na odpověď' : 'nic nečeká') : '')}${radek('navrhy', 'Návrhy úkolů', navrhy ? navrhy + ' podle nahrávek' : 'žádné nečekají')}${radek('registr', 'Registr projektů', regTxt())}</section></div>
+  <div class="dn-p"><section class="sek vecer"><h2>Do večera</h2>${P === null ? `<p class="m px-3.5 py-2 lg:p-0">${S.chyby.brief ? 'Program se nenačetl.' : nac ? '' : 'Dnešní příprava ještě nevznikla.'}</p>` : P.length ? P.map(([c, t]) => `<div class="cas-r"><b>${c}</b><span title="${esc(t)}">${esc(t)}</span></div>`).join('') : '<p class="m px-3.5 py-2 lg:p-0">V kalendáři už dnes nic není.</p>'}
+    ${radek('priprava', 'Celá ranní příprava', '')}</section>${mojePanel()}</div><div class="chy">${chybyTxt()}</div></div>`;
 };
+/* na počítači jsou vlastní úkoly rovnou na první stránce; filtr i vracení jsou společné se stránkou Úkoly */
+const mojeZaklad = () => S.ukoly.filter(t => (opravdu(t) || ctvrt(t) || nekdy(t)) && moje(t));
+function mojePanel() {
+  if (!SIROKE.matches || !S.nacteno || (S.chyby.ukoly && !S.ukoly.length)) return '';
+  const v = F.moje.v, Z = mojeZaklad(), L = vidim(['moje', v, '', '', '', F.sort].join('|'), () => Z.filter(POHL[v][1]).sort(razeniU(v)));
+  return `<section class="kar mu"><div class="hor"><h2>Moje úkoly</h2><a class="txt no-underline" href="#ukoly">Všechny${ic('chevron-right')}</a></div>${cipy('moje', Z)}<div class="sez">${L.slice(0, 8).map(t => ukolRadek(t, tlPro(t), false)).join('') || '<p class="m px-3 pb-3">Tady nic není.</p>'}</div>${L.length > 8 ? `<a class="txt mt-1 ml-1 no-underline" href="#ukoly">${plu(L.length - 8, 'Ještě 1 úkol', `Další ${L.length - 8} úkoly`, `Dalších ${L.length - 8} úkolů`)}${ic('chevron-right')}</a>` : ''}</section>`;
+}
 const chybyTxt = () => { const c = Object.keys(S.chyby); return c.length ? `<div class="pozn">Nenačetlo se: ${c.map(k => NAZVY[k]).join(', ')}. <button class="txt" data-a="obnov">Zkusit znovu</button></div>` : ''; };
-function kresliStart() { const s = $('s-svg'); if (!s) return; const w = s.parentNode.clientWidth, d = okruh(w, 320, -2); s.setAttribute('viewBox', `0 0 ${w} 318`); s.innerHTML = `<path d="${d}" style="stroke:var(--dr)" stroke-width="10"/>${K && K.druh === 'triaz' && !kKonec() ? useky(d, K.kroky, K.ids.length, 10) : ''}<path d="M60 2V22" style="stroke:var(--sv)" stroke-width="3"/><circle cx="60" cy="12" r="17" style="fill:var(--sv2)"/><circle cx="60" cy="12" r="9" style="fill:var(--sv)"/>`; }
-ST.priprava = () => { const b = S.brief; return ZPET('dnes', 'Dnes') + `<div class="hl"><h1>Ranní příprava</h1></div>` + (!S.nacteno || S.chyby.brief ? cekej('brief') : !b ? '<p class="m">Zatím žádná není. Vzniká každé ráno.</p>' : (b.brief_date !== dnes() ? `<div class="kerb">Poslední je z ${DM(b.brief_date)}, dnešní ještě nevznikla</div>` : `<p class="m" style="padding:0 6px">Připraveno ${casTxt(b.created_at)}</p>`) + `<div style="padding:0 6px">${md(b.content_md)}</div>`); };
+function kresliStart() { const s = $('s-svg'); if (!s || !K) return; const w = Math.round(s.getBoundingClientRect().width) || 300; s.setAttribute('viewBox', `0 0 ${w} 4`); s.innerHTML = useky(K.kroky, K.ids.length, kPos(), w, 4); }
+ST.priprava = () => { const b = S.brief; return ZPET('dnes', 'Dnes') + `<div class="hl"><h1>Ranní příprava</h1></div>` + (!S.nacteno || S.chyby.brief ? cekej('brief') : !b ? '<p class="m">Zatím žádná není. Vzniká každé ráno.</p>' : (b.brief_date !== dnes() ? `<div class="kerb">Poslední je z ${DM(b.brief_date)}, dnešní ještě nevznikla</div>` : `<p class="m" style="padding:0 6px">Připraveno ${casTxt(b.created_at)}</p>`) + `<section class="kar md">${md(b.content_md)}</section>`); };
 
 /* úkoly */
 const F = { moje: { v: ['vse', 'rada', 'tyden', 'po', 'bez', 'ctvrt', 'nekdy'].includes(LS.cti('uPohled')) ? LS.cti('uPohled') : 'rada' }, ostatni: { v: 'vse', kdo: '' }, q: '', p: '', sort: LS.cti('uSort') || 'prio', hledat: false, n: 30 };
@@ -746,14 +1061,17 @@ const podlePrio = (a, b) => ((a.priority || 9) - (b.priority || 9)) || ((a.due_d
 const podleData = (a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999') || ((a.priority || 9) - (b.priority || 9));
 const POHL = { rada: ['Na řadě', t => opravdu(t) && t.due_date >= dnes()], vse: ['Všechny', opravdu], po: ['Po termínu', t => opravdu(t) && poTerminu(t)], tyden: ['Do týdne', t => opravdu(t) && t.due_date >= dnes() && t.due_date <= zaDni(7)], bez: ['Bez termínu', t => opravdu(t) && !t.due_date], ctvrt: ['15 minut', ctvrt], nekdy: ['Někdy', nekdy] };
 const PREP_U = () => { const o = S.ukoly.filter(opravdu), m = o.filter(moje).length, p = S.proj.filter(x => x.status === 'aktivni' || x.status === 'navrzeny').length; return prepinac([['ukoly', `Moje ${m || ''}`], ['ostatni', `Ostatní ${o.length - m || ''}`], ['projekty', `Projekty ${p || ''}`]]); };
+const KLICE = { moje: ['vse', 'rada', 'tyden', 'po', 'bez', 'ctvrt', 'nekdy'], ostatni: ['vse', 'po', 'tyden', 'bez', 'ctvrt', 'nekdy'] };
+const razeniU = v => v === 'rada' || v === 'po' || v === 'tyden' ? podleData : F.sort === 'old' ? (a, b) => (a.created_at || '').localeCompare(b.created_at || '') : F.sort === 'new' ? (a, b) => (b.created_at || '').localeCompare(a.created_at || '') : podlePrio;
+const cipy = (kde, L) => `<div class="moz mb-4" role="group" aria-label="Které úkoly">${KLICE[kde].map(k => `<button data-a="pohled" data-kde="${kde}" data-v="${k}" aria-pressed="${F[kde].v === k}">${POHL[k][0]} ${L.filter(POHL[k][1]).length}</button>`).join('')}</div>`;
 function ukolRadek(t, tl, vlastnik) {
   const det = OTV.has('u' + t.id), p = projekt(t.project_id), vek = t.created_at ? dniOd(t.created_at) : 0;
-  if (t._akce) return `<div class="ot"><div class="vys"><span style="flex:1;min-width:0"><b>${ROZH[t._akce].hotovo}</b><span class="m" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.title)}</span></span><button class="txt" data-a="uZpet" data-id="${t.id}">Vrátit</button></div></div>`;
+  if (t._akce) return `<div class="ot uk"><div class="vys"><span style="flex:1;min-width:0"><b>${ROZH[t._akce].hotovo}</b><span class="m" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.title)}</span></span><button class="txt" data-a="uZpet" data-id="${t.id}">Vrátit</button></div></div>`;
   const cas = t.due_date ? `<span class="${poTerminu(t) ? 'po' : ''}">${poTerminu(t) ? zpozdeni(t) : kdyTxt(t).toLowerCase()}</span>` : t.status === 'nekdy' ? '' : 'bez termínu';
   const meta = [vlastnik || !jeJNO(t.owner) || /[+/]/.test(t.owner || '') ? `<b>${esc(kdoTxt(t.owner))}</b>` : '', cas, minTxt(t.duration_min), t.priority && +t.priority <= 2 ? `<span class="pr">${PRIO[t.priority]}</span>` : '', t.status === 'ceka_na_nekoho' ? 'čeká na někoho' : '', t.trello_done_at ? '<span class="limet">hotovo v Trellu</span>' : ''].filter(Boolean).join(', ');
-  return `<div class="ot"><button class="tit" data-a="uDet" data-id="${t.id}" aria-expanded="${det}">${esc(nbsp(t.title))}</button><div class="m" style="margin-top:3px">${meta}</div>
+  return `<div class="ot uk"><button class="tit" data-a="uDet" data-id="${t.id}" aria-expanded="${det}">${esc(nbsp(t.title))}</button><div class="m" style="margin-top:3px">${meta}</div>
     ${det ? `<div class="podr">${esc(t.detail || 'Bez podrobností.')}</div>${t.source_quote ? `<div class="podr cit">„${esc(t.source_quote.replace(/^✉️?\s*/, ''))}“</div>` : ''}<div class="m" style="margin-top:10px">${[esc(zdrojTxt(t)), p ? 'projekt ' + esc(p.name) : '', vek >= 7 ? `leží ${vek} dní` : '', t.calendar_event_id ? 'je v kalendáři' : '', t.priority ? 'důležitost ' + PRIO[t.priority] : ''].filter(Boolean).join(', ')}</div>` : ''}
-    <div class="lis"><button class="b b-e ctv" data-a="uUprav" data-id="${t.id}" aria-label="Upravit">✎</button>${tl.map(r => `<button class="b ${ROZH[r].b}" ${r === 'zpet' ? 'style="font-size:15px;flex:2 1 0"' : ''} data-a="uAkce" data-id="${t.id}" data-v="${r}" aria-label="${r === 'ctvrt' ? '15 minut' : ROZH[r].slovo}"><span class="${r === 'hotovo' ? 'dd' : ''}">${r === 'ctvrt' ? '15 min' : r === 'zpet' ? '↩ Mezi úkoly' : ROZH[r].znak}</span></button>`).join('')}</div></div>`;
+    <div class="lis"><button class="b b-e" data-a="uUprav" data-id="${t.id}" aria-label="Upravit" title="Upravit">${ic('pencil')}</button>${tl.map(r => { const n = r === 'ctvrt' ? '15 minut' : ROZH[r].slovo; return `<button class="b ${ROZH[r].b}${r === 'zpet' ? ' zp' : ''}" data-a="uAkce" data-id="${t.id}" data-v="${r}" aria-label="${n}" title="${n}">${ic(ROZH[r].znak)}${r === 'zpet' ? 'Mezi úkoly' : ''}</button>`; }).join('')}</div></div>`;
 }
 const tlPro = t => t.status === 'navrzeny' ? ['schvaleno', 'hotovo', 'ctvrt', 'nekdy', 'zamitnuto'] : t.status === 'nekdy' ? ['zpet', 'hotovo', 'zamitnuto'] : t.quick ? ['zpet', 'hotovo', 'nekdy', 'zamitnuto'] : ['hotovo', 'ctvrt', 'nekdy', 'zamitnuto'];
 function filtruj(zaklad) {
@@ -770,20 +1088,18 @@ function strankaUkoly(kde) {
   if (!S.nacteno || (S.chyby.ukoly && !S.ukoly.length)) return `<div class="hl"><h1>Úkoly</h1></div>${PREP_U()}${cekej('ukoly')}`;
   const lide = {}; if (kde === 'ostatni') for (const t of zaklad.filter(opravdu)) for (const o of komu(t)) lide[o] = (lide[o] || 0) + 1;
   const osobni = f.kdo ? zaklad.filter(t => komu(t).includes(f.kdo)) : zaklad, hledam = !!(F.q.trim() || F.p), sel = filtruj(osobni), po = osobni.filter(POHL.po[1]).length;
-  const klice = kde === 'moje' ? ['vse', 'rada', 'tyden', 'po', 'bez', 'ctvrt', 'nekdy'] : ['vse', 'po', 'tyden', 'bez', 'ctvrt', 'nekdy'];
-  const razeni = f.v === 'rada' || f.v === 'po' || f.v === 'tyden' ? podleData : F.sort === 'old' ? (a, b) => (a.created_at || '').localeCompare(b.created_at || '') : F.sort === 'new' ? (a, b) => (b.created_at || '').localeCompare(a.created_at || '') : podlePrio;
   const vse = hledam && F.q.trim();   /* hledání jde napříč pohledy */
-  const L = vidim([kde, vse ? '*' : f.v, f.kdo, F.q, F.p, F.sort].join('|'), () => (!vse ? sel.filter(POHL[f.v][1]) : f.kdo ? sel : filtruj(S.ukoly.filter(t => opravdu(t) || ctvrt(t) || nekdy(t)))).slice().sort(razeni));
+  const L = vidim([kde, vse ? '*' : f.v, f.kdo, F.q, F.p, F.sort].join('|'), () => (!vse ? sel.filter(POHL[f.v][1]) : f.kdo ? sel : filtruj(S.ukoly.filter(t => opravdu(t) || ctvrt(t) || nekdy(t)))).slice().sort(razeniU(f.v)));
   const mam = zaklad.filter(t => opravdu(t) && t.status !== 'ceka_na_nekoho').length, pc = {}; for (const t of osobni) pc[t.project_id || '_'] = (pc[t.project_id || '_'] || 0) + 1;
-  return `<div class="hl"><h1>Úkoly</h1><button class="ik" data-a="hledat" aria-label="Hledat a filtrovat" aria-expanded="${F.hledat}"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9.500" cy="9.500" r="6"/><path d="M14 14l4.500 4.500"/></svg></button></div>${PREP_U()}
+  return `<div class="hl"><h1>Úkoly</h1><button class="ik" data-a="hledat" aria-label="Hledat a filtrovat" aria-expanded="${F.hledat}">${ic('search')}</button></div>${PREP_U()}
   ${F.hledat ? `<div style="margin:-6px 0 18px"><input class="pole" id="u-q" type="search" placeholder="Hledat ve všech úkolech" aria-label="Hledat ve všech úkolech" value="${esc(F.q)}"><div class="dva"><select class="pole" data-f="p" aria-label="Projekt"><option value="">Všechny projekty</option>${Object.keys(pc).filter(k => k !== '_').map(k => [k, (projekt(k) || {}).name || '?', pc[k]]).sort((a, b) => b[2] - a[2]).map(([k, n, c]) => `<option value="${k}" ${F.p === k ? 'selected' : ''}>${esc(n)} (${c})</option>`).join('')}${pc._ ? `<option value="_" ${F.p === '_' ? 'selected' : ''}>Bez projektu (${pc._})</option>` : ''}</select><select class="pole" data-f="sort" aria-label="Řazení">${[['prio', 'Podle důležitosti'], ['old', 'Od nejstarších'], ['new', 'Od nejnovějších']].map(([k, n]) => `<option value="${k}" ${F.sort === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>` : ''}
-  ${kde === 'moje' && po && !hledam ? `<section class="kar"><div class="kerb">${po} po termínu</div><h2>Úklidové kolo: ${po > 12 ? 'dvanáct nejstarších' : 'všechny propadlé'}, u každého jen „platí to ještě?“</h2><button class="velke" data-a="uklid">Vyrazit</button></section>` : ''}
+  ${kde === 'moje' && po && !hledam ? `<section class="kar"><div class="kerb">${po} po termínu</div><h2>Úklidové kolo: ${po > 12 ? 'dvanáct nejstarších' : 'všechny propadlé'}, u každého jen „platí to ještě?“</h2><button class="velke" data-a="uklid">Vyrazit${ic('arrow-right')}</button></section>` : ''}
   ${kde === 'moje' && !hledam ? `<div style="padding:0 6px;margin-bottom:18px"><div class="m">Otevřených máš ${mam}, cíl je nejvýš ${CIL}</div><div class="prub ${mam > CIL ? 'nad' : ''}"><i style="width:${Math.min(100, mam > CIL ? CIL / mam * 100 : mam / CIL * 100)}%"></i></div></div>` : ''}
   ${kde === 'ostatni' ? `<select class="pole" style="margin:0 0 14px" data-f="kdo" aria-label="Člověk"><option value="">Všichni lidé</option>${Object.keys(lide).sort((a, b) => lide[b] - lide[a] || a.localeCompare(b, 'cs')).map(o => `<option value="${esc(o)}" ${f.kdo === o ? 'selected' : ''}>${esc(o)} (${lide[o]})</option>`).join('')}</select>` : ''}
-  ${vse ? '' : `<div class="moz" style="margin:0 0 16px" role="group" aria-label="Které úkoly">${klice.map(k => `<button data-a="pohled" data-kde="${kde}" data-v="${k}" aria-pressed="${f.v === k}">${POHL[k][0]} ${sel.filter(POHL[k][1]).length}</button>`).join('')}</div>`}
+  ${vse ? '' : cipy(kde, sel)}
   <h2 style="padding:0 6px;margin-bottom:10px">${vse ? `Nalezeno ${L.length}` : POHL[f.v][0]}</h2>${!vse && f.v === 'rada' && sel.filter(opravdu).length > sel.filter(POHL.rada[1]).length ? `<p class="m" style="padding:0 6px;margin:-6px 0 12px">Jen úkoly s termínem ode dneška, ${sel.filter(POHL.rada[1]).length} z ${sel.filter(opravdu).length}. Zbytek je pod tlačítky nahoře.</p>` : ''}
-  ${L.slice(0, F.n).map(t => ukolRadek(t, tlPro(t), vse || kde === 'ostatni')).join('') || `<p class="m" style="padding:0 6px">${vse ? 'Nic neodpovídá.' : f.v === 'rada' ? 'Žádný úkol s termínem dnes nebo později.' : 'Tady nic není.'}</p>`}
-  ${L.length > F.n ? `<button class="velke" style="background:var(--b-e);color:var(--f-e)" data-a="dalsich">Zobrazit dalších ${Math.min(30, L.length - F.n)}</button>` : ''}`;
+  ${L.length ? `<div class="sez">${L.slice(0, F.n).map(t => ukolRadek(t, tlPro(t), vse || kde === 'ostatni')).join('')}</div>` : `<p class="m" style="padding:0 6px">${vse ? 'Nic neodpovídá.' : f.v === 'rada' ? 'Žádný úkol s termínem dnes nebo později.' : 'Tady nic není.'}</p>`}
+  ${L.length > F.n ? `<button class="velke vedl" data-a="dalsich">Zobrazit dalších ${Math.min(30, L.length - F.n)}</button>` : ''}`;
 }
 ST.ukoly = () => strankaUkoly('moje');
 ST.ostatni = () => strankaUkoly('ostatni');
@@ -793,17 +1109,17 @@ ST.navrhy = () => {
   for (const t of L) { const k = zMailu(t) ? '_m' : t.source_recording_id || '_o'; if (!g.has(k)) g.set(k, []); g.get(k).push(t); }
   const cas = (k, x) => k[0] === '_' ? x.map(t => t.created_at || '').sort().pop() : (S.nahr[k] || {}).recorded_at || '';
   const B = [...g].sort((a, b) => cas(...b).localeCompare(cas(...a)));
-  return ZPET('dnes', 'Dnes') + `<div class="hl"><h1>Návrhy úkolů</h1></div>` + (B.map(([k, x]) => { const zb = x.filter(t => t.status === 'navrzeny').length; return `<section class="sek"><h2>${esc(k === '_m' ? 'Z e-mailů' : k === '_o' ? 'Ostatní' : (S.nahr[k] || {}).title || 'Nahrávka')}</h2><div class="m" style="padding:0 6px;margin-bottom:10px">${k[0] === '_' ? '' : DM(cas(k, x)) + ', '}${zb} ${plu(zb, 'návrh', 'návrhy', 'návrhů')}</div>${x.map(t => ukolRadek(t, tlPro({ status: 'navrzeny' }), true)).join('')}${zb > 1 ? `<button class="k-blok" data-a="blok" data-id="${esc(k)}">✓ Schválit celý blok, ${zb} ${plu(zb, 'úkol', 'úkoly', 'úkolů')}</button>` : ''}</section>`; }).join('') || '<p class="m" style="padding:0 6px">Žádný návrh nečeká.</p>');
+  return ZPET('dnes', 'Dnes') + `<div class="hl"><h1>Návrhy úkolů</h1></div>` + (B.map(([k, x]) => { const zb = x.filter(t => t.status === 'navrzeny').length; return `<section class="sek vol"><h2>${esc(k === '_m' ? 'Z e-mailů' : k === '_o' ? 'Ostatní' : (S.nahr[k] || {}).title || 'Nahrávka')}</h2><div class="m" style="padding:0 6px;margin-bottom:10px">${k[0] === '_' ? '' : DM(cas(k, x)) + ', '}${zb} ${plu(zb, 'návrh', 'návrhy', 'návrhů')}</div><div class="sez">${x.map(t => ukolRadek(t, tlPro({ status: 'navrzeny' }), true)).join('')}</div>${zb > 1 ? `<button class="k-blok" data-a="blok" data-id="${esc(k)}">${ic('check-check')}Schválit celý blok, ${zb} ${plu(zb, 'úkol', 'úkoly', 'úkolů')}</button>` : ''}</section>`; }).join('') || '<p class="m" style="padding:0 6px">Žádný návrh nečeká.</p>');
 };
 
 /* projekty */
 ST.projekty = () => {
   const nad = `<div class="hl"><h1>Úkoly</h1></div>${PREP_U()}`; if (!S.proj.length) return nad + (S.nacteno && !S.chyby.projekty ? '<p class="m">Zatím žádné projekty.</p>' : cekej('projekty'));
   const st = s => S.proj.filter(p => s.includes(p.status)), poc = p => { const c = S.pocty[p.id] || {}, u = c.tasks_open || 0, n = c.recordings || 0; return `${u} ${plu(u, 'úkol', 'úkoly', 'úkolů')}, ${n} ${plu(n, 'nahrávka', 'nahrávky', 'nahrávek')}`; };
-  const tl = (p, s, z, b, a) => `<button class="b ${b}" ${z.length < 3 ? 'style="flex:none;width:52px"' : ''} data-a="pStav" data-id="${p.id}" data-v="${s}" aria-label="${a}">${z}</button>`, ed = (p, s) => `<button class="b b-e" ${s ? `style="flex:none;width:52px"` : ''} data-a="pUprav" data-id="${p.id}" aria-label="Upravit projekt">✎</button>`;
+  const tl = (p, s, z, b, a) => `<button class="b ${b}${z ? '' : ' w-13 flex-none!'}" data-a="pStav" data-id="${p.id}" data-v="${s}" aria-label="${a}" title="${a}">${z || ic('x')}</button>`, ed = (p, s) => `<button class="b b-e${s ? ' w-13 flex-none!' : ''}" data-a="pUprav" data-id="${p.id}" aria-label="Upravit projekt" title="Upravit projekt">${ic('pencil')}</button>`;
   const nav = st(['navrzeny']), akt = st(['aktivni']).sort((a, b) => ((S.pocty[b.id] || {}).tasks_open || 0) - ((S.pocty[a.id] || {}).tasks_open || 0)), zav = st(['archiv', 'zamitnuty']);
-  return nad + nav.map(p => `<section class="kar"><div class="m">Asistent navrhuje nový projekt</div><h2 style="margin-top:4px">${esc(p.name)}</h2><p style="margin-top:8px;font-size:15px;line-height:22px;color:var(--t2)">${esc(p.description || '')} ${poc(p)}.</p><div class="lis" style="margin-top:16px">${ed(p, 1)}${tl(p, 'aktivni', '✓ Založit', 'b-ok', 'Založit projekt')}${tl(p, 'zamitnuty', '✗', 'b-z', 'Odmítnout projekt')}</div></section>`).join('')
-    + `<section class="sek"><h2>Aktivní projekty</h2>${akt.map(p => `<div class="r"><div><button style="text-align:left;font:16px/22px Inter,system-ui,sans-serif" data-a="pDet" data-id="${p.id}" aria-expanded="${OTV.has('p' + p.id)}">${esc(p.name)}</button><span class="m">${poc(p)}</span>${OTV.has('p' + p.id) ? `<div style="font-size:15px;color:var(--t2);margin-top:6px">${esc(p.description || 'Bez popisu.')}</div><button class="txt" data-a="pUkoly" data-id="${p.id}">Ukázat úkoly</button>` : ''}</div>${ed(p, 1)}${tl(p, 'archiv', '✗', 'b-z', 'Uzavřít projekt')}</div>`).join('')}</section>`
+  return nad + nav.map(p => `<section class="kar"><div class="m">Asistent navrhuje nový projekt</div><h2 style="margin-top:4px">${esc(p.name)}</h2><p style="margin-top:8px;font-size:15px;line-height:22px;color:var(--t2)">${esc(p.description || '')} ${poc(p)}.</p><div class="lis" style="margin-top:16px">${ed(p, 1)}${tl(p, 'aktivni', ic('check') + 'Založit', 'b-ok', 'Založit projekt')}${tl(p, 'zamitnuty', '', 'b-z', 'Odmítnout projekt')}</div></section>`).join('')
+    + `<section class="sek"><h2>Aktivní projekty</h2>${akt.map(p => `<div class="r"><div><button style="text-align:left;font:16px/22px Figtree,system-ui,sans-serif" data-a="pDet" data-id="${p.id}" aria-expanded="${OTV.has('p' + p.id)}">${esc(p.name)}</button><span class="m">${poc(p)}</span>${OTV.has('p' + p.id) ? `<div style="font-size:15px;color:var(--t2);margin-top:6px">${esc(p.description || 'Bez popisu.')}</div><button class="txt" data-a="pUkoly" data-id="${p.id}">Ukázat úkoly</button>` : ''}</div>${ed(p, 1)}${tl(p, 'archiv', '', 'b-z', 'Uzavřít projekt')}</div>`).join('')}</section>`
     + (zav.length ? `<section class="sek">${roz('pzav', 'Uzavřené a odmítnuté', zav.length, () => zav.map(p => `<div class="r"><div>${esc(p.name)}<span class="m">${p.status === 'archiv' ? 'uzavřený' : 'odmítnutý'}, ${poc(p)}</span></div><button class="txt" style="flex:none" data-a="pStav" data-id="${p.id}" data-v="aktivni">Obnovit</button></div>`).join(''))}</section>` : '');
 };
 
@@ -817,7 +1133,7 @@ ST.maily = () => {
   return nad + (run ? `<p class="m" style="padding:0 6px;margin-bottom:14px">Poslední běh ${casTxt(run.finished_at || run.started_at)}</p>` : '')
     + (nek ? `<section class="kar"><h2>${nek} ${plu(nek, 'karta čeká', 'karty čekají', 'karet čeká')} v kole</h2><button class="velke" data-a="koloM">Projít teď</button></section>` : '<section class="kar"><h2>Žádný mail na tebe nečeká</h2></section>')
     + (wait.length ? `<section class="sek"><h2>Odejde do 15 minut</h2>${wait.map(i => R(i, 1)).join('')}</section>` : '') + (ai.length ? `<section class="sek"><h2>Má u sebe AI</h2>${ai.map(i => R(i, 1)).join('')}</section>` : '')
-    + `<section class="sek">${done.length ? roz('mdone', 'Vyřízeno za poslední 3 dny', done.length, () => done.map(i => R(i)).join('')) : ''}${inf.length ? roz('minfo', 'Přečtené pro info', inf.length, () => inf.map(b => `<div class="r" style="display:block;padding:12px 0"><b>${esc(b.title)}</b>, ${b.period_from ? DM(b.period_from) : ''} <button class="txt" data-a="iZpet" data-id="${b.id}">Znovu do kola</button>${infoTelo(b)}</div>`).join('')) : ''}${(M.logs || []).length ? roz('mlog', 'Co AI udělala sama', M.logs.length + ' e-mailů', () => [...logBehy()].map(([k, L]) => { const r = (M.runs || []).find(x => x.id === k); return `<h2 style="margin:16px 0 4px">Běh ${casTxt(r ? r.started_at : L[0].created_at)}</h2>${L.map(logRadek).join('')}`; }).join('')) : ''}</section>`;
+    + `<section class="sek">${done.length ? roz('mdone', 'Vyřízeno za poslední 3 dny', done.length, () => done.map(i => R(i)).join('')) : ''}${inf.length ? roz('minfo', 'Přečtené pro info', inf.length, () => inf.map(b => `<div class="r" style="display:block;padding:12px 0"><b>${esc(b.title)}</b>, ${b.period_from ? DM(b.period_from) : ''} <button class="txt" data-a="iZpet" data-id="${b.id}">Znovu do kola</button>${infoTelo(b)}</div>`).join('')) : ''}${(M.logs || []).length ? roz('mlog', 'Co AI udělala sama', M.logs.length + ' ' + plu(M.logs.length, 'e-mail', 'e-maily', 'e-mailů'), () => [...logBehy()].map(([k, L]) => { const r = (M.runs || []).find(x => x.id === k); return `<h2 style="margin:16px 0 4px">Běh ${casTxt(r ? r.started_at : L[0].created_at)}</h2>${L.map(logRadek).join('')}`; }).join('')) : ''}</section>`;
 };
 
 /* dotazy a nahrávky */
@@ -827,9 +1143,9 @@ ST.dotazy = () => {
   const Q = D.questions || [], o = dotazyOtevr(), a = Q.filter(q => q.status === 'answered'), h = Q.filter(q => q.status === 'applied' || q.status === 'dismissed'), N = D.recordings || [];
   const R = q => `<div class="r" style="display:block;padding:12px 0"><b>${esc(q.question)}</b><span class="m">${DRUH[q.kind] || esc(q.kind)}, ${q.status === 'answered' ? 'čeká na zpracování' : q.status === 'applied' ? 'zpracováno ' + casTxt(q.applied_at) : 'zahozeno'}</span>${q.answer_text ? `<div style="margin-top:6px">Odpověděl jsi: ${esc(q.answer_text)}</div>` : ''}${q.apply_note ? `<div class="m" style="margin-top:4px">Asistent: ${esc(q.apply_note)}</div>` : ''}<button class="txt" data-a="qZnovu" data-id="${q.id}">Znovu otevřít</button></div>`;
   return nad + (o.length ? `<section class="kar"><h2>${o.length} ${plu(o.length, 'dotaz čeká', 'dotazy čekají', 'dotazů čeká')} v kole</h2><button class="velke" data-a="koloQ">Odpovědět teď</button></section>` : '<section class="kar"><h2>Žádný dotaz nečeká</h2></section>')
-    + `<button class="txt" style="margin:0 0 6px;padding:0 14px" data-a="qPozn">+ Poznámka k nahrávce</button>`
+    + `<button class="txt" style="margin:0 0 6px;padding:0 14px" data-a="qPozn">${ic('plus')}Poznámka k nahrávce</button>`
     + (a.length ? `<section class="sek"><h2>Čeká na zpracování</h2>${a.map(R).join('')}</section>` : '')
-    + `<section class="sek">${N.length ? roz('qnahr', 'Nahrávky, ke kterým se asistent ptal', N.length, () => N.map(n => roz('n' + n.recording_id, esc(n.title || 'Bez názvu'), `${casTxt(n.recorded_at)}${n.duration_sec ? ', ' + Math.round(n.duration_sec / 60) + ' min' : ''}`, () => (n.summary_md ? md(n.summary_md) : '<p class="m">Bez shrnutí.</p>') + `<button class="txt" data-a="qPozn" data-id="${esc(n.recording_id)}">+ Poznámka</button>`)).join('')) : ''}${h.length ? roz('qhist', 'Vyřízené za 14 dní', h.length, () => h.map(R).join('')) : ''}</section>`;
+    + `<section class="sek">${N.length ? roz('qnahr', 'Nahrávky, ke kterým se asistent ptal', N.length, () => N.map(n => roz('n' + n.recording_id, esc(n.title || 'Bez názvu'), `${casTxt(n.recorded_at)}${n.duration_sec ? ', ' + Math.round(n.duration_sec / 60) + ' min' : ''}`, () => (n.summary_md ? md(n.summary_md) : '<p class="m">Bez shrnutí.</p>') + `<button class="txt" data-a="qPozn" data-id="${esc(n.recording_id)}">${ic('plus')}Poznámka</button>`)).join('')) : ''}${h.length ? roz('qhist', 'Vyřízené za 14 dní', h.length, () => h.map(R).join('')) : ''}</section>`;
 };
 
 /* tým: Trello */
@@ -851,9 +1167,9 @@ ST.tym = () => {
   const pos = (D.posuny_list || []).filter(e => e.day >= W.od && e.day <= W.do && (!P || e.resitel === P)), bez = pos.filter(e => !e.komentar).length, l = L[P] || { hotovo: 0, nove: 0, hotovo_pred: 0 }, sm = SM[P];
   const trend = (a, b) => { const d = a - (b || 0); return d > 0 ? `<span class="zm vic">o ${d} víc</span>` : d < 0 ? `<span class="zm min">o ${-d} míň</span>` : '<span class="zm">stejně</span>'; };
   const smL = P ? (D.smeny_list || []).filter(x => x.resitel === P && x.day >= W.od) : [];
-  return nad + (P ? `<button class="zpet" data-a="tKdo" data-id="">${ZPET('', '').match(/<svg.*<\/svg>/)[0]}Všichni</button>` : '') + `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px;margin-bottom:10px"><h2 style="font-size:22px">${P ? esc(P) : 'Dokončené karty'}</h2><button class="b b-e" style="height:44px;padding:0 16px;font-size:16px" data-a="tOkno">${T.w === 'w7' ? 'posledních 7 dní' : 'poslední 4 týdny'}</button></div>
+  return nad + (P ? `<button class="zpet" data-a="tKdo" data-id="">${ic('chevron-left')}Všichni</button>` : '') + `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px;margin-bottom:10px"><h2 style="font-size:22px">${P ? esc(P) : 'Dokončené karty'}</h2><button class="b b-e" style="height:44px;padding:0 16px;font-size:16px" data-a="tOkno">${T.w === 'w7' ? 'posledních 7 dní' : 'poslední 4 týdny'}</button></div>
   ${P ? `<div class="kar">${[['Dokončil', `<b>${l.hotovo}</b>, ${trend(l.hotovo, l.hotovo_pred)} než v období předtím`], ['Přibylo', l.nove], ['Odklikl sám', KL[P] ? KL[P].n : 0], ['Otevřených', O[P] ? O[P].n + (O[P].po_terminu ? `, <span class="po">${O[P].po_terminu} po termínu</span>` : '') : 0], ['Posunul termíny', PO[P] ? `${PO[P].n}×, ${PO[P].opak ? PO[P].opak + ' karet opakovaně, ' : ''}${PO[P].bez_kom} bez komentáře` : 0], ...((D.pl || []).includes(P) ? [['Směny', sm ? `${dniTxt(sm.dni)}, ${String(sm.hodin).replace('.', ',')} h, z toho agenda ${String(sm.agenda_h || 0).replace('.', ',')} h` : 0]] : [])].map(([a, b], i) => `<div class="r" style="min-height:0;padding:10px 0;${i ? '' : 'border:0'}"><span class="m" style="flex:none;width:118px;font-size:15px">${a}</span><span style="flex:1">${b}</span></div>`).join('')}</div>`
-    : `<div class="m" style="display:flex;justify-content:space-between;padding:0 6px">${DM(W.od)} až ${DM(W.do)}<span>otevřených</span></div>${jmena.map(n => { const r = L[n] || { hotovo: 0, hotovo_pred: 0 }; return `<button class="lid" data-a="tKdo" data-id="${esc(n)}"><b>${esc(n)}</b><span class="pruh"><i style="width:${Math.round(r.hotovo / max * 72)}%"></i>${r.hotovo}</span>${trend(r.hotovo, r.hotovo_pred)}<span class="ote">${O[n] ? O[n].n : 0}</span></button>`; }).join('')}`}
+    : `<section class="sek"><div class="m mb-1 flex justify-between px-3">${DM(W.od)} až ${DM(W.do)}<span>otevřených</span></div>${jmena.map(n => { const r = L[n] || { hotovo: 0, hotovo_pred: 0 }; return `<button class="lid" data-a="tKdo" data-id="${esc(n)}"><b>${esc(n)}</b><span class="pruh"><i style="width:${Math.round(r.hotovo / max * 72)}%"></i>${r.hotovo}</span>${trend(r.hotovo, r.hotovo_pred)}<span class="ote">${O[n] ? O[n].n : 0}</span></button>`; }).join('')}</section>`}
   ${po.length ? `<section class="kar" style="margin-top:22px"><div class="kerb">${po.length} ${plu(po.length, 'karta', 'karty', 'karet')} po termínu</div>${po.slice(0, OTV.has('tpo') ? 999 : 4).map(c => rk(odkaz(c.url, c.name), `${esc(c.kdo)}, ${dniTxt(c.dni)}`)).join('')}${po.length > 4 ? `<button class="txt" data-a="det" data-id="tpo">${OTV.has('tpo') ? 'Ukázat méně' : 'Ukázat všechny'}</button>` : ''}</section>` : ''}
   <section class="sek">${roz('thot', 'Co se udělalo po dnech', `${hot.length} ${plu(hot.length, 'karta', 'karty', 'karet')}`, () => poDnech(hot, e => rk(esc(e.name), `${esc(e.resitel)}, ${BOARD[e.board] || esc(e.board)}${e.klikl && e.klikl !== e.resitel ? ', odklikl ' + esc(e.klikl) : ''}`)) || '<p class="m">V tomhle období nic.</p>')}
   ${roz('tpos', 'Posunuté termíny', `${pos.length}×${bez ? `, ${bez} bez komentáře` : ''}`, () => poDnech(pos, e => rk(odkaz(e.url, e.name), `${esc(e.resitel)}, ${esc((e.detail || '').replace(/\d{4}-\d\d-\d\d/g, DM))}, o ${dniTxt(e.dni)}${e.kolikrat > 1 ? `, ${e.poradi}. posun z ${e.kolikrat}` : ''}${e.kdo && e.kdo !== e.resitel ? ', posunul ' + esc(e.kdo) : ''}`, `<span class="m">${e.komentar ? 'Proč: ' + esc(e.komentar) : '<span class="po">bez komentáře</span>'}</span>`)) || '<p class="m">Žádný posun termínu.</p>')}
@@ -880,15 +1196,15 @@ const KRIT = [['smer', 'Směr a priority'], ['rozhodovani', 'Rozhodování'], ['
 const STAVY = { zelena: [3, 'Daří se'], zluta: [2, 'Jde to'], cervena: [1, 'Vázne'] }, TREND = { up: 'lepší', flat: 'stejné', down: 'horší' };
 const VST = { nova: 'nové', prectena: 'přečtené', beru: 'bereš', nesouhlas: 'nesouhlasíš', archiv: 'v archivu', historie: 'historie' };
 const poznTxt = x => `${x.jno_note ? `<div class="pozn"><b>Tvoje poznámka:</b> ${esc(x.jno_note)}<div class="m">${x.note_pending ? 'Zapracuje nejbližší běh asistenta' : x.note_applied_at ? 'Zapracováno ' + casTxt(x.note_applied_at) : ''}</div></div>` : ''}${x.apply_note && !x.note_pending ? `<div class="pozn"><b>Co asistent upravil:</b> ${esc(x.apply_note)}</div>` : ''}`;
-const vTl = (x, a) => `<div class="ctyri" ${a === 'fb_update' ? 'style="margin:14px 0 0"' : ''}><button data-a="vStav" data-akce="${a}" data-id="${x.id}" data-v="beru" aria-pressed="${x.status === 'beru'}">Beru</button><button data-a="vNe" data-akce="${a}" data-id="${x.id}" aria-pressed="${x.status === 'nesouhlas'}">Nesouhlasím</button><button data-a="vPozn" data-akce="${a}" data-id="${x.id}">Poznámka</button><button data-a="vStav" data-akce="${a}" data-id="${x.id}" data-v="prectena" aria-pressed="${x.status === 'prectena'}">✓ Přečteno</button></div>`;
+const vTl = (x, a) => `<div class="ctyri" ${a === 'fb_update' ? 'style="margin:14px 0 0"' : ''}><button data-a="vStav" data-akce="${a}" data-id="${x.id}" data-v="beru" aria-pressed="${x.status === 'beru'}">Beru</button><button data-a="vNe" data-akce="${a}" data-id="${x.id}" aria-pressed="${x.status === 'nesouhlas'}">Nesouhlasím</button><button data-a="vPozn" data-akce="${a}" data-id="${x.id}">Poznámka</button><button data-a="vStav" data-akce="${a}" data-id="${x.id}" data-v="prectena" aria-pressed="${x.status === 'prectena'}">${ic('check')}Přečteno</button></div>`;
 const mes = l => new Date(l.obdobi + 'T12:00').toLocaleDateString('cs-CZ', { month: 'long' });
 function leader(l) { const h = l.hodnoceni || {}; return `<section class="kar"><h2 style="font-size:21px;line-height:28px;font-weight:600;margin-bottom:10px">Jak vedeš lidi, ${mes(l)}</h2>${KRIT.map(([k, n]) => { const c = h[k] || {}, [d, t] = STAVY[c.stav] || [0, 'bez hodnocení']; return `<div class="kr"><span>${n}</span><span class="dil">${[1, 2, 3].map(i => `<i ${i <= d ? `style="background:var(${d === 3 ? '--s-schvaleno' : d === 2 ? '--s-ctvrt' : '--s-zamitnuto'})"` : ''}></i>`).join('')}</span><b>${t}${TREND[c.trend] ? `, <span>${TREND[c.trend]}</span>` : ''}</b></div>`; }).join('')}<p style="margin-top:14px">${esc(l.shrnuti || '')}</p><button class="txt" data-a="det" data-id="l${l.id}">${OTV.has('l' + l.id) ? 'Skrýt celé hodnocení' : 'Celé hodnocení'}</button>${OTV.has('l' + l.id) ? md(l.content_md) : ''}${poznTxt(l)}${vTl(l, 'lr_update')}</section>`; }
 ST.vazba = () => {
   const nad = `<div class="hl"><h1>Tým</h1></div>${PREP_T()}`, D = S.vazba; if (!D) return nad + cekej('vazba');
   const A = D.feedback || [], N = Object.fromEntries((D.recordings || []).map(r => [r.recording_id, r])), lide = {}; for (const f of A) lide[f.osoba || '?'] = (lide[f.osoba || '?'] || 0) + 1;
   const Le = D.leader || [], posl = Le[0], star = Le.slice(1), hist = A.filter(f => f.status === 'historie').length, L = A.filter(f => (!V.kdo || (f.osoba || '?') === V.kdo) && (V.kdo || V.hist || V.arch || f.status !== 'historie')), sh = A.map(f => f.jno_share_pct).filter(x => x != null).map(Number), REZ = { koucovaci: 'koučovací', zadavaci: 'zadávací', rozhodovaci: 'rozhodovací', smiseny: 'smíšená' };
-  return nad + (!V.kdo && !V.arch && posl ? leader(posl) + (star.length ? roz('vstar', 'Starší měsíce', star.length, () => star.map(leader).join('')) : '') : '')
-  + `<section class="sek"><h2>Po schůzkách</h2>${sh.length ? `<p class="m" style="padding:0 6px">V průměru mluvíš ${Math.round(sh.reduce((a, b) => a + b, 0) / sh.length)} % času</p>` : ''}<select class="pole" style="margin:10px 0 14px" data-v="kdo" aria-label="Člověk"><option value="">Všichni lidé</option>${Object.keys(lide).sort((a, b) => a.localeCompare(b, 'cs')).map(o => `<option value="${esc(o)}" ${V.kdo === o ? 'selected' : ''}>${esc(o)} (${lide[o]})</option>`).join('')}</select>
+  return nad + (!V.kdo && !V.arch && posl ? leader(posl) + (star.length ? '<section class="sek">' + roz('vstar', 'Starší měsíce', star.length, () => star.map(leader).join('')) + '</section>' : '') : '')
+  + `<section class="sek vol"><h2>Po schůzkách</h2>${sh.length ? `<p class="m" style="padding:0 6px">V průměru mluvíš ${Math.round(sh.reduce((a, b) => a + b, 0) / sh.length)} % času</p>` : ''}<select class="pole" style="margin:10px 0 14px" data-v="kdo" aria-label="Člověk"><option value="">Všichni lidé</option>${Object.keys(lide).sort((a, b) => a.localeCompare(b, 'cs')).map(o => `<option value="${esc(o)}" ${V.kdo === o ? 'selected' : ''}>${esc(o)} (${lide[o]})</option>`).join('')}</select>
   ${L.map(f => { const n = N[f.recording_id] || {}, o = OTV.has('v' + f.id), lim = f.rezim === 'zadavaci' ? 70 : f.rezim === 'rozhodovaci' ? 60 : 50, pc = f.jno_share_pct, bt = (f.dohody || []).filter(d => !d.do_kdy).length; return `<div class="ot"><button class="tit" data-a="det" data-id="v${f.id}" aria-expanded="${o}"><b>${esc(f.osoba || '?')}</b>${f.rezim ? `, ${REZ[f.rezim] || esc(f.rezim)} schůzka` : ''}</button><div class="m" style="margin-top:3px">${f.held_at ? DM(f.held_at) : ''}${n.duration_sec ? ', ' + Math.round(n.duration_sec / 60) + ' min' : ''}${pc != null ? `, <span class="${pc > lim ? 'po' : ''}">mluvil jsi ${Math.round(pc)} % času</span>` : ''}${bt ? `, ${bt} ${plu(bt, 'dohoda', 'dohody', 'dohod')} bez termínu` : ''}, ${VST[f.status] || ''}</div>${f.verdikt ? `<p style="margin-top:8px;font-size:15px;line-height:22px;color:var(--t2)">${esc(o || f.verdikt.length < 170 ? f.verdikt : f.verdikt.slice(0, 150).replace(/\s\S*$/, '') + '…')}</p>` : ''}${o ? md(f.content_md) + `<p class="m" style="margin-top:10px">${esc(n.title || '')}</p>` + poznTxt(f) + (f.status === 'archiv' ? `<button class="txt" data-a="vStav" data-akce="fb_update" data-id="${f.id}" data-v="prectena">Vrátit z archivu</button>` : vTl(f, 'fb_update') + `<button class="txt" data-a="vStav" data-akce="fb_update" data-id="${f.id}" data-v="archiv">Do archivu</button>`) : ''}</div>`; }).join('') || '<p class="m" style="padding:0 6px">Nic tu není.</p>'}
   <div style="display:flex;gap:22px;flex-wrap:wrap;padding:6px 8px">${hist && !V.kdo ? `<button class="txt" data-a="vHist">${V.hist ? 'Skrýt historii' : `Ukázat historii, ${hist}`}</button>` : ''}<button class="txt" data-a="vArch">${V.arch ? 'Zavřít archiv' : 'Otevřít archiv'}</button></div></section>`;
 };
@@ -956,12 +1272,12 @@ ST.registr = () => {
   const C = rCeka(), u = C.length ? C[RG.posun % C.length] : null, dane = D.ukoly.filter(x => x.druh === 'k odsouhlasení' && x.stav === 'otevřený' && x.rozhodnuti), H = rHlidat(), UK = D.ukoly.filter(x => x.druh === 'úkol'), otev = UK.filter(x => x.stav === 'otevřený').length;
   const pr = { 'vysoká': 0, 'střední': 1, 'nízká': 2 };
   return nad + pole
-    + (u ? `<section class="kar"><div class="m">K rozhodnutí${C.length > 1 ? `, zbývá ${C.length}` : ''}</div><h2 style="margin-top:4px">${esc(nbsp(u.otazka || u.nazev))}</h2><p style="margin-top:10px;font-size:15px;line-height:22px;color:var(--t2)">${rText(u.kontext)}</p><div class="moz" style="margin-top:16px">${(Array.isArray(u.moznosti) && u.moznosti.length ? u.moznosti : ['Ano', 'Ne']).map((m, i) => `<button ${i ? '' : 'style="background:var(--lime);color:#111"'} data-a="rRozh" data-id="${u.id}" data-v="${i}">${mozTxt(m)}</button>`).join('')}<button data-a="rJinak" data-id="${u.id}">Jinak…</button></div>${C.length > 1 ? '<button class="txt" style="margin:12px 0 -8px -8px" data-a="rDalsi">Nechat na jindy, ukázat další</button>' : ''}</section>` : '')
+    + (u ? `<section class="kar"><div class="m">K rozhodnutí${C.length > 1 ? `, zbývá ${C.length}` : ''}</div><h2 style="margin-top:4px">${esc(nbsp(u.otazka || u.nazev))}</h2><p style="margin-top:10px;font-size:15px;line-height:22px;color:var(--t2)">${rText(u.kontext)}</p><div class="moz" style="margin-top:16px">${(Array.isArray(u.moznosti) && u.moznosti.length ? u.moznosti : ['Ano', 'Ne']).map((m, i) => `<button ${i ? '' : 'class="b-ok"'} data-a="rRozh" data-id="${u.id}" data-v="${i}">${mozTxt(m)}</button>`).join('')}<button data-a="rJinak" data-id="${u.id}">Jinak…</button></div>${C.length > 1 ? '<button class="txt" style="margin:12px 0 -8px -8px" data-a="rDalsi">Nechat na jindy, ukázat další</button>' : ''}</section>` : '')
     + (H.p.length + H.k.length ? `<section class="kar"><div class="kerb" style="margin-bottom:4px">Hlídat</div>${H.p.map((p, i) => `<a class="r" ${i ? '' : 'style="border:0"'} href="#projekt/${p.slug}"><span>${esc(p.nazev)}<span class="m">rozbité${p.detail ? ': ' + esc(p.detail) : ''}</span></span>${SIP}</a>`).join('')}${H.k.map((k, i) => { const x = rKlic(k), s = i || H.p.length ? '' : 'style="border:0"'; return x.v ? `<a class="r" ${s} href="#projekt/${x.v[0]}">${x.t}</span>${SIP}</a>` : `<div class="r" ${s}>${x.t}</span></div>`; }).join('')}</section>` : '')
     + `<section class="sek">${dane.length ? roz('rdane', 'Rozhodnuto, čeká na Clauda', dane.length, () => dane.map(x => `<div class="r"><span>${esc(x.otazka || x.nazev)}<span class="m">Tvoje odpověď: ${esc(x.rozhodnuti)}</span></span><button class="txt" style="flex:none" data-a="rZpet" data-id="${x.id}">Vrátit</button></div>`).join('')) : ''}
     ${roz('rvse', 'Všechny projekty', D.projekty.length, () => `<select class="pole" style="margin:0 0 6px" data-rg="nb" aria-label="Notebook"><option value="">Všechny notebooky</option>${Object.keys(RNB).map(k => [k, D.projekty.filter(p => p.notebook === k).length]).filter(x => x[1]).map(([k, n]) => `<option value="${k}" ${RG.nb === k ? 'selected' : ''}>${velke(RNB[k])} (${n})</option>`).join('')}</select>` + ['rozbité', 'běží', 'rozpracované', 'živé', 'pozastavené', 'spí', 'mrtvé'].map(s => { const L = D.projekty.filter(p => p.stav === s && (!RG.nb || p.notebook === RG.nb)); return L.length ? `<h2 style="margin:18px 0 4px">${RST[s][0]} ${L.length}</h2>${L.map(p => radek('projekt/' + p.slug, esc(p.nazev) + (p.soukrome ? ' <span class="pr">soukromé</span>' : ''), [RG.nb ? '' : RNB[p.notebook], 'naposledy ' + DM(p.upraveno)].filter(Boolean).join(', '))).join('')}` : ''; }).join(''))}
     ${roz('rzm', 'Co se změnilo za 14 dní', D.zmeny.length ? D.zmeny.length + ' ' + plu(D.zmeny.length, 'zápis', 'zápisy', 'zápisů') : 'nic', () => D.zmeny.map((z, i) => `${i && D.zmeny[i - 1].datum === z.datum ? '' : `<h2 style="margin:18px 0 2px;font-size:17px">${velke(denTxt(z.datum))}</h2>`}<div class="r" style="display:block;padding:10px 0"><a href="#projekt/${esc(z.projekt)}">${esc((rP(z.projekt) || {}).nazev || z.projekt)}</a><div style="font-size:15px;line-height:22px;color:var(--t2);margin-top:2px">${rText(z.text)}</div></div>`).join('') || '<p class="m">Nic nového.</p>')}
-    ${roz('ruk', 'Úkoly kolem projektů', otev, () => UK.slice().sort((a, b) => (a.stav !== 'otevřený') - (b.stav !== 'otevřený') || (a.termin || '9').localeCompare(b.termin || '9') || (pr[a.priorita] ?? 3) - (pr[b.priorita] ?? 3)).map(x => x.stav !== 'otevřený' ? `<div class="r"><span><b>${x.stav === 'hotový' ? 'Hotovo' : 'Zrušeno'}</b><span class="m">${esc(x.nazev)}</span></span><button class="txt" style="flex:none" data-a="rStav" data-id="${x.id}" data-v="otevřený">Vrátit</button></div>` : `<div class="r"><div><button style="text-align:left;font:16px/22px Inter,system-ui,sans-serif" data-a="det" data-id="ru${x.id}" aria-expanded="${OTV.has('ru' + x.id)}">${esc(String(x.nazev).replace(/`/g, ''))}</button><span class="m">${[x.termin ? 'do ' + DM(x.termin) : '', x.priorita ? x.priorita + ' důležitost' : '', x.projekt && rP(x.projekt) ? esc(rP(x.projekt).nazev) : ''].filter(Boolean).join(', ')}</span>${OTV.has('ru' + x.id) ? `<div style="font-size:15px;line-height:22px;color:var(--t2);margin-top:6px">${rText(String(x.kontext || '').replace(/\*\*/g, ''))}</div>` : ''}</div><button class="b b-v" style="flex:none;width:52px" data-a="rStav" data-id="${x.id}" data-v="hotový" aria-label="Hotovo"><span class="dd">✓✓</span></button><button class="b b-z" style="flex:none;width:52px" data-a="rStav" data-id="${x.id}" data-v="zrušený" aria-label="Zrušit úkol">✗</button></div>`).join(''))}
+    ${roz('ruk', 'Úkoly kolem projektů', otev, () => UK.slice().sort((a, b) => (a.stav !== 'otevřený') - (b.stav !== 'otevřený') || (a.termin || '9').localeCompare(b.termin || '9') || (pr[a.priorita] ?? 3) - (pr[b.priorita] ?? 3)).map(x => x.stav !== 'otevřený' ? `<div class="r"><span><b>${x.stav === 'hotový' ? 'Hotovo' : 'Zrušeno'}</b><span class="m">${esc(x.nazev)}</span></span><button class="txt" style="flex:none" data-a="rStav" data-id="${x.id}" data-v="otevřený">Vrátit</button></div>` : `<div class="r"><div><button style="text-align:left;font:16px/22px Figtree,system-ui,sans-serif" data-a="det" data-id="ru${x.id}" aria-expanded="${OTV.has('ru' + x.id)}">${esc(String(x.nazev).replace(/`/g, ''))}</button><span class="m">${[x.termin ? 'do ' + DM(x.termin) : '', x.priorita ? x.priorita + ' důležitost' : '', x.projekt && rP(x.projekt) ? esc(rP(x.projekt).nazev) : ''].filter(Boolean).join(', ')}</span>${OTV.has('ru' + x.id) ? `<div style="font-size:15px;line-height:22px;color:var(--t2);margin-top:6px">${rText(String(x.kontext || '').replace(/\*\*/g, ''))}</div>` : ''}</div><button class="b b-v w-11 flex-none" data-a="rStav" data-id="${x.id}" data-v="hotový" aria-label="Hotovo" title="Hotovo">${ic('check-check')}</button><button class="b b-z w-11 flex-none" data-a="rStav" data-id="${x.id}" data-v="zrušený" aria-label="Zrušit úkol" title="Zrušit úkol">${ic('x')}</button></div>`).join(''))}
     ${roz('rkl', 'Klíče a přístupy', D.klice.length, () => '<p class="m" style="margin-bottom:6px">Hodnoty klíčů tu nejsou, jen kde jsou uložené.</p>' + D.klice.map(k => `<div class="r">${rKlic(k).t}<span class="m">Uložený: ${rText(k.kde)}</span></span></div>`).join(''))}</section>
     <p class="m" style="padding:0 6px">Registr plní Claude na obou noteboocích.${D.kopie ? ` Kopie na soukromém Macu je z ${casTxt(D.kopie)}.` : ''}</p>`;
 };
@@ -976,9 +1292,9 @@ ST.projekt = () => {
   return nad + `<div class="hl" style="margin-bottom:10px"><h1 style="font-size:27px;line-height:34px">${esc(p.nazev)}</h1></div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 6px;margin-bottom:16px"><span class="stitek ${st[1]}">${st[0]}</span><span class="stitek">${velke(RNB[p.notebook] || p.notebook)}</span>${p.soukrome ? '<span class="stitek">Soukromé</span>' : ''}<span class="stitek">Naposledy ${DM(p.upraveno)}</span></div>
   <section class="kar"><p style="font-size:17px;line-height:25px">${rText(p.popis)}</p>${p.detail ? `<div class="pozn"><b>Teď:</b> ${rText(p.detail)}</div>` : ''}${p.pouziva ? `<p class="m" style="margin-top:12px">Používá: ${esc(p.pouziva)}</p>` : ''}</section>
-  <section class="sek"><h2>Kde to je</h2>${String(p.kde || '').split(' · ').filter(Boolean).map(x => `<div class="r" style="min-height:0;padding:10px 6px"><span>${rText(x)}</span></div>`).join('')}</section>
-  ${V.length ? `<section class="sek"><h2>Na co sahá</h2><div style="padding:0 6px">${RTYP.map(([t, n]) => { const L = V.filter(v => v[1] === t); return L.length ? `<h3 class="m" style="margin:14px 0 2px;font:600 15px/20px Saira,system-ui,sans-serif">${n}</h3>${L.map(vaz).join('')}` : ''; }).join('')}</div></section>` : ''}
-  ${p.zavislosti ? `<section class="sek"><h2>Co potřebuje k běhu</h2><p style="padding:0 6px;font-size:15px;line-height:22px;color:var(--t2)">${rText(p.zavislosti)}</p></section>` : ''}
+  <section class="sek"><h2>Kde to je</h2>${String(p.kde || '').split(' · ').filter(Boolean).map(x => `<div class="r" style="min-height:0;padding:10px 14px"><span>${rText(x)}</span></div>`).join('')}</section>
+  ${V.length ? `<section class="sek"><h2>Na co sahá</h2><div class="px-3.5">${RTYP.map(([t, n]) => { const L = V.filter(v => v[1] === t); return L.length ? `<h3 class="m" style="margin:14px 0 2px;font:600 15px/20px Figtree,system-ui,sans-serif">${n}</h3>${L.map(vaz).join('')}` : ''; }).join('')}</div></section>` : ''}
+  ${p.zavislosti ? `<section class="sek"><h2>Co potřebuje k běhu</h2><p class="px-3.5 pb-2 text-[15px]/[22px] text-telo">${rText(p.zavislosti)}</p></section>` : ''}
   <section class="sek">${!d || d.nacita ? '<div class="cekej" style="padding:20px 6px">Načítám runbook a historii…</div>' : d.chyba ? `<div class="cekej" style="padding:20px 6px">Runbook a historie se nenačetly: ${esc(d.chyba)}<br><button class="txt" data-a="rDetail" data-id="${esc(slug)}">Zkusit znovu</button></div>`
     : (d.runbook ? roz('rrb' + slug, 'Runbook', 'Jak se to spouští, nasazuje a opravuje. Upraveno ' + DM(d.runbook.upraveno), () => rRunbook(d.runbook.obsah)) : '') + (nove.length ? roz('rhi' + slug, 'Historie', nove.length + ' ' + plu(nove.length, 'zápis', 'zápisy', 'zápisů'), () => nove.map(zap).join('')) : '') + (stare.length ? roz('rst' + slug, 'Starší popisy', stare.length, () => stare.map(zap).join('')) : '')}</section>`;
 };
@@ -987,8 +1303,8 @@ const rRunbook = t => String(t || '').split(/^\s*```.*$/m).map((x, i) => i % 2 ?
 
 ST.nastaveni = () => ZPET('dnes', 'Dnes') + `<div class="hl"><h1>Nastavení</h1></div><section class="sek"><h2>Vzhled</h2><div class="prep" style="margin-top:10px;grid-auto-flow:row;grid-template-columns:1.6fr 1fr 1fr">${[['auto', 'Podle telefonu'], ['den', 'Den'], ['noc', 'Noc']].map(([k, t]) => `<button data-a="vzhled" data-v="${k}" aria-pressed="${(LS.cti('triazVzhled') || 'auto') === k}">${t}</button>`).join('')}</div></section>
   <section class="sek"><button class="r" data-a="heslo"><span>Změnit heslo</span>${SIP}</button><button class="r" data-a="odhlasit"><span>Odhlásit se z tohoto zařízení</span>${SIP}</button></section>
-  <section class="sek"><h2>Klávesy v kole</h2><p class="m" style="padding:6px">1 upravit, 2 schválit, 3 hotovo, 4 patnáct minut, 5 někdy, 6 zamítnout, Z vrátit, Esc zavřít</p></section>`;
-function vzhled() { const v = LS.cti('triazVzhled') || 'auto', den = v === 'den' || (v === 'auto' && matchMedia('(prefers-color-scheme:light)').matches); document.documentElement.toggleAttribute('data-svetlo', den); document.querySelector('meta[name=theme-color]').content = den ? '#F7F7F5' : '#111111'; }
+  <section class="sek"><h2>Klávesy v kole</h2><p class="m px-3.5 pb-2">1 upravit, 2 schválit, 3 hotovo, 4 patnáct minut, 5 někdy, 6 zamítnout, Z vrátit, Esc zavřít</p></section>`;
+function vzhled() { const v = LS.cti('triazVzhled') || 'auto', den = v === 'den' || (v === 'auto' && matchMedia('(prefers-color-scheme:light)').matches); document.documentElement.toggleAttribute('data-svetlo', den); document.querySelector('meta[name=theme-color]').content = den ? '#CFE6E3' : '#12302F'; }
 
 /* ---------- akce na stránkách ---------- */
 function meneno(o, novy, fn, telo, hlaska_, chyba) { const pred = {}; for (const k of Object.keys(novy)) pred[k] = o[k]; Object.assign(o, novy); kresli(); if (hlaska_) tost(hlaska_); return zapis(() => api(fn, telo), e => { Object.assign(o, pred); kresli(); tost((chyba || 'Neuložilo se to') + ': ' + e.message); }); }
@@ -1013,6 +1329,7 @@ const A = {
   uZpet: b => { const t = uk(b.dataset.id), z = t._pred, byl = t._akce, ted = snimek(t); if (!z) return; Object.assign(t, z); delete t._akce; delete t._pred; kresli(); zapis(() => ulozUkol(t.id, z), e => { Object.assign(t, ted); t._akce = byl; t._pred = z; kresli(); tost('Nevrátilo se to: ' + e.message); }); },
   blok: b => { const L = VID.ids.map(uk).filter(t => t && t.status === 'navrzeny' && (zMailu(t) ? '_m' : t.source_recording_id || '_o') === b.dataset.id); for (const t of L) uAkce(t, 'schvaleno'); tost('Schváleno ' + L.length); },
   pohled: b => { F[b.dataset.kde].v = b.dataset.v; if (b.dataset.kde === 'moje') LS.pis('uPohled', b.dataset.v); kresli(); }, dalsich: () => { F.n += 30; kresli(); },
+  hledej: () => { F.hledat = true; if (cesta() === 'ukoly') kresli(); else { location.hash = 'ukoly'; kresli(); } if ($('u-q')) $('u-q').focus(); },
   hledat: () => { F.hledat = !F.hledat; if (!F.hledat) { F.q = ''; F.p = ''; } kresli(); if (F.hledat) $('u-q').focus(); },
   pStav: b => { const p = projekt(b.dataset.id), pred = p.status, n = b.dataset.v; meneno(p, { status: n }, 'asist-triaz', { action: 'update_project', id: p.id, status: n }, { aktivni: pred === 'navrzeny' ? 'Projekt založen' : 'Projekt obnoven', archiv: 'Projekt uzavřen, najdeš ho dole', zamitnuty: 'Návrh odmítnut' }[n]); },
   pUprav: b => { const p = projekt(b.dataset.id); otevriList(`<h2>Upravit projekt</h2><label class="pop">Název projektu<input class="pole" name="nazev" value="${esc(p.name)}"></label><label class="pop">K čemu je a co do něj patří. Asistent podle toho řadí nahrávky a úkoly.<textarea class="pole" name="popis" rows="6">${esc(p.description || '')}</textarea></label><label class="pop">Zaměření<select class="pole" name="scope">${[...new Set(['pitland', 'soukrome', p.scope || ''])].map(s => `<option value="${esc(s)}" ${s === (p.scope || '') ? 'selected' : ''}>${{ pitland: 'Pitland', soukrome: 'Soukromé', '': 'neurčené' }[s] || esc(s)}</option>`).join('')}</select></label>${DOLE('Uložit')}`, { nazev: 'Upravit projekt', uloz: f => { const z = { name: f.nazev.value.trim(), description: f.popis.value.trim(), scope: f.scope.value }; if (!z.name) { tost('Název nesmí být prázdný'); return; } zavriList(); meneno(p, z, 'asist-triaz', { action: 'update_project', id: p.id, ...z }, 'Uloženo'); } }); },
@@ -1066,7 +1383,7 @@ function kresli() {
   if ($('kolo')) { $('kolo').remove(); document.body.style.overflow = ''; $('app').inert = false; if (K && kKonec()) K = null; }
   const fok = document.activeElement, idf = fok && /^[ur]-q$/.test(fok.id) ? [fok.id, fok.selectionStart, fok.selectionEnd] : null;
   let h; try { h = ST[c](); } catch(e) { console.error('Stránka nejde vykreslit', c, e); h = '<div class="hl"><h1>Něco se pokazilo</h1></div><p class="m">Tahle stránka nejde zobrazit. Zkus ji načíst znovu, ostatní fungují.</p>'; }
-  $('obr').innerHTML = h;
+  $('obr').dataset.s = c; $('obr').innerHTML = h;
   if (idf && $(idf[0])) { $(idf[0]).focus(); $(idf[0]).setSelectionRange(idf[1], idf[2]); }
   for (const a of document.querySelectorAll('nav a')) { const j = a.getAttribute('href').slice(1) === TAB[c]; j ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
   $('t-tym').hidden = !(S.vazba && [...(S.vazba.feedback || []), ...(S.vazba.leader || [])].some(x => x.status === 'nova'));
@@ -1075,6 +1392,7 @@ function kresli() {
 }
 document.addEventListener('click', e => {
   if (cesta() === 'registr' && e.target.closest('a[href^="#projekt/"]')) RG.y = scrollY;
+  if (!e.target.closest('.odl,[data-k=odloz]')) zavriOdlozit();
   const b = e.target.closest('[data-k],[data-a]'); if (!b || b.disabled) return;
   if (b.dataset.k) { if (K && KA[b.dataset.k]) KA[b.dataset.k](b); } else if (A[b.dataset.a]) A[b.dataset.a](b);
 });
@@ -1091,14 +1409,15 @@ document.addEventListener('change', e => {
   else if (x.id === 'm-vsem') { vec(kTed()).reply_all = x.checked; }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if ($('zast')) zavriList(); else if ($('kolo')) KA.zavri(); return; }
+  if (e.key === 'Escape') { if ($('zast')) zavriList(); else if (!zavriOdlozit() && $('kolo')) KA.zavri(); return; }
   if ($('zast')) { if (e.key === 'Tab') { const f = [...$('zast').querySelectorAll('button,input,select,textarea')].filter(x => x.offsetParent), a = document.activeElement; if (e.shiftKey && (a === f[0] || !f.includes(a))) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } return; }
   if (!$('draha') || e.ctrlKey || e.metaKey || e.altKey || e.repeat || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-  if (/^[1-6]$/.test(e.key)) { const b = document.querySelectorAll('#k-tl .sest button')[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } } else if (e.key === 'z' || e.key === 'Z') vratit();
+  if (/^[1-6]$/.test(e.key)) { const b = $('k-odl') && document.querySelector(KLAV[e.key]); if (b) { e.preventDefault(); b.click(); } } else if (e.key === 'z' || e.key === 'Z') vratit();
 });
 addEventListener('hashchange', () => { zavriList(true); kresli(); });
 let rozmer; addEventListener('resize', () => { clearTimeout(rozmer); rozmer = setTimeout(() => { if ($('draha')) kresliDrahu(); else kresliStart(); }, 80); });
 matchMedia('(prefers-color-scheme:light)').addEventListener('change', vzhled);
+SIROKE.addEventListener('change', () => { if (cesta() === 'dnes') kresli(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && KLIC && !$('app').hidden && !$('kolo') && !$('zast') && Date.now() - S.nacteno > 180000) { if (K && !kPos()) K = null; nacti(); } });
 vzhled();
 $('prihl').addEventListener('submit', prihlasit); $('zhF').addEventListener('submit', zhUloz);
