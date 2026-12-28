@@ -262,7 +262,6 @@ label.pop,.pop{margin-top:calc(var(--spacing) * 3.5);color:var(--t2);font-size:1
 .rad{margin-bottom:calc(var(--spacing) * 5)}
 .zapust{margin-block:calc(var(--spacing) * 3);padding-inline:calc(var(--spacing) * 5);padding-block:calc(var(--spacing) * 4);color:var(--t2);background:var(--za);box-shadow:var(--zas);border-radius:22px;font-size:15px;line-height:23px}
 .tich>h2,.rad>h2,.vz-l h2{margin-inline:calc(var(--spacing) * 3);margin-bottom:calc(var(--spacing) * 1.5);--tw-font-weight:var(--font-weight-semibold);font-size:15px;line-height:22px;font-weight:var(--font-weight-semibold);color:var(--t3);letter-spacing:0}
-.leg{margin-inline:calc(var(--spacing) * 3);margin-top:calc(var(--spacing) * -1.5);margin-bottom:calc(var(--spacing) * 1.5);font-size:13px;line-height:18px}
 .vz-l .txt{margin-inline:calc(var(--spacing) * .5)}
 .nad{--tw-font-weight:var(--font-weight-medium);font-size:15px;line-height:22px;font-weight:var(--font-weight-medium);color:var(--t3)}
 .tren h2{margin-top:calc(var(--spacing) * 1.5);text-wrap:balance;letter-spacing:-.025em;font-size:29px;line-height:35px}
@@ -299,8 +298,22 @@ label.pop,.pop{margin-top:calc(var(--spacing) * 3.5);color:var(--t2);font-size:1
 .prvni .vz-l{order:1}
 .prvni .vz-p{order:2}
 .vz:not(.prvni) .vz-l{display:none}
-.tec{flex:none;align-items:center;gap:5px;display:flex}
-.tec i{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);border-radius:2147483647px}
+.prip .kroky{margin:0;margin-top:calc(var(--spacing) * 4);padding:0;list-style-type:none}
+.prip .kroky>li{padding-bottom:calc(var(--spacing) * 7);padding-left:calc(var(--spacing) * 7);position:relative}
+.prip .kroky>li:last-child{padding-bottom:0}
+.prip .kroky>li:before{content:"";width:calc(var(--spacing) * 3);height:calc(var(--spacing) * 3);box-shadow:inset 0 0 0 2.5px var(--f-ok);border-radius:2147483647px;position:absolute;top:8px;left:0}
+.prip .kroky>li:not(:last-child):after{content:"";width:calc(var(--spacing) * .5);background:var(--c);border-radius:2147483647px;position:absolute;top:26px;bottom:-2px;left:5px}
+.prip h2{--tw-font-weight:var(--font-weight-semibold);font-size:21px;line-height:28px;font-weight:var(--font-weight-semibold);letter-spacing:-.015em}
+.prip .kroky>li>p:not(.m){margin-top:var(--spacing);text-wrap:pretty;font-size:17px;line-height:26px}
+.otz{margin:0;margin-top:calc(var(--spacing) * 2.5);gap:calc(var(--spacing) * 4);padding:0;list-style-type:none;display:grid}
+.otz>li>b{--tw-font-weight:var(--font-weight-semibold);font-size:17px;line-height:25px;font-weight:var(--font-weight-semibold);text-wrap:pretty;display:block}
+.otz>li>p{margin-top:calc(var(--spacing) * .5);text-wrap:pretty;color:var(--t2);font-size:15px;line-height:22px}
+.ukr{margin-left:calc(var(--spacing) * -2.5);min-height:calc(var(--spacing) * 9);align-items:center;gap:var(--spacing);padding-inline:calc(var(--spacing) * 2.5);padding-block:calc(var(--spacing) * 1.5);text-align:left;border-radius:14px;font-size:15px;line-height:21px;transition:background .18s;display:flex}
+.ukr .po{color:var(--po)}
+.ukr .ic{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4);color:var(--t3);flex:none;transition:transform .18s}
+.ukr[aria-expanded=true] .ic{transform:rotate(90deg)}
+.otu{margin-inline:calc(var(--spacing) * -3);margin-top:var(--spacing)}
+.zdr{margin-top:calc(var(--spacing) * 6);border-style:var(--tw-border-style);padding-top:calc(var(--spacing) * 4);border-width:0;border-top:1px solid var(--c)}
 .dilek{align-items:flex-start;column-gap:calc(var(--spacing) * 2.5);padding-inline:calc(var(--spacing) * 3);padding-block:calc(var(--spacing) * 2);grid-template-columns:22px minmax(0,1fr) auto;font-size:16px;line-height:23px;display:grid}
 .dilek .zna .ic{stroke-width:2.25px;width:18px;height:18px;margin-top:2px}
 .dilek .m{--tw-leading:23px;line-height:23px}
@@ -311,7 +324,7 @@ label.pop,.pop{margin-top:calc(var(--spacing) * 3.5);color:var(--t2);font-size:1
 .body li>b{margin-bottom:calc(var(--spacing) * .5);display:block}
 .pri{margin-top:calc(var(--spacing) * 1.5);gap:calc(var(--spacing) * 2);color:var(--t);display:flex}
 .pri .ic{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4);color:var(--t3);margin-top:3px}
-.rad .roz>summary>span:first-child{align-items:baseline;gap:calc(var(--spacing) * 2);display:flex}
+.rad:not(.dal) .roz>summary>span:first-child{align-items:baseline;gap:calc(var(--spacing) * 2);display:flex}
 .rad .roz-t{padding-top:var(--spacing)}
 .zv .ic{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4);vertical-align:-2px;stroke-width:2.5px;display:inline-block}
 .zv.ok{color:var(--f-ok)}
@@ -340,7 +353,7 @@ label.pop,.pop{margin-top:calc(var(--spacing) * 3.5);color:var(--t2);font-size:1
 .cile .cl1+.cl1{margin-top:calc(var(--spacing) * 5);border-style:var(--tw-border-style);padding-top:calc(var(--spacing) * 5);border-width:0;border-top:1px solid var(--c)}
 .cile h2{letter-spacing:-.015em;font-size:21px;line-height:27px}
 .cile p:not(.nad){margin-top:calc(var(--spacing) * 1.5);color:var(--t2)}
-@media (hover:hover) and (pointer:fine){nav a:hover,a.r:hover,button.r:hover,summary.r:hover,summary.mrr:hover,.lide a:hover,.dalsi:hover,.lid:hover,.k-udaje button:hover,.odl button:hover,.txt:hover,.k-vr:not(:disabled):hover,.k-blok:hover,.prep a:hover,.prep button:hover{background:var(--pod)}
+@media (hover:hover) and (pointer:fine){nav a:hover,a.r:hover,button.r:hover,summary.r:hover,summary.mrr:hover,.ukr:hover,.lide a:hover,.dalsi:hover,.lid:hover,.k-udaje button:hover,.odl button:hover,.txt:hover,.k-vr:not(:disabled):hover,.k-blok:hover,.prep a:hover,.prep button:hover{background:var(--pod)}
 nav a[aria-current]:hover,.prep [aria-current]:hover,.prep [aria-pressed=true]:hover{background:var(--k3)}
 .ik:hover,.b:not(.b-ok):hover,.moz button:not([aria-pressed=true]):not(.b-ok):hover,.velke.vedl:hover,.dole .b-e:hover,.k-rada button:not(.b-ok):hover,.ctyri button:not([aria-pressed=true]):not(.b-ok):hover,.sest>button:not(.b-ok):hover i{background:var(--b-h)}
 .velke:not(.vedl):hover,.dole .b-ok:hover,.k-rada .b-ok:hover,.sest .b-ok:hover i{box-shadow:var(--zare2);transform:translateY(-1px)}
@@ -388,7 +401,7 @@ nav i{top:calc(var(--spacing) * 2);right:calc(var(--spacing) * 2.5);width:calc(v
 .vz .vz-l,.vz:not(.prvni) .vz-l{order:0;display:block}
 .prvni .vz-p{order:0}
 .vz-l{top:calc(var(--spacing) * 24);margin-bottom:0;position:sticky}
-.vz-l h2,.rad .leg,.rad>h2{margin-inline:calc(var(--spacing) * 3.5)}
+.vz-l h2,.rad>h2{margin-inline:calc(var(--spacing) * 3.5)}
 .vz-l .txt{margin-inline:var(--spacing)}
 .lide{margin-top:var(--spacing);gap:calc(var(--spacing) * .5);grid-template-columns:repeat(1,minmax(0,1fr))}
 .lide a{min-height:calc(var(--spacing) * 10);justify-content:space-between;align-items:center;gap:calc(var(--spacing) * 2);padding-inline:calc(var(--spacing) * 3.5);padding-block:calc(var(--spacing) * 1.5);--tw-shadow:0 0 #0000;box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);background-color:#0000;border-radius:20px;flex-direction:row}
@@ -403,6 +416,13 @@ nav i{top:calc(var(--spacing) * 2);right:calc(var(--spacing) * 2.5);width:calc(v
 .vz-p .tich>h2,.vz-p .rad>h2{margin-top:calc(var(--spacing) * .5)}
 .verd{font-size:18px;line-height:28px}
 .zapust{padding-inline:calc(var(--spacing) * 7);padding-block:calc(var(--spacing) * 5)}
+.prip .kroky{margin-top:calc(var(--spacing) * 5)}
+.prip .kroky>li{padding-left:calc(var(--spacing) * 9)}
+.prip h2{font-size:23px;line-height:30px}
+.prip .kroky>li:before{top:9px}
+.otz{gap:calc(var(--spacing) * 4)}
+.otz>li>b{font-size:18px;line-height:26px}
+.prip .kroky>li>p:not(.m){font-size:18px;line-height:27px}
 #zast{align-items:center}
 .list{padding-bottom:calc(var(--spacing) * 4.5);border-radius:32px}
 #tost{bottom:calc(var(--spacing) * 8)}
@@ -497,11 +517,13 @@ nav i{top:calc(var(--spacing) * 2);right:calc(var(--spacing) * 2.5);width:calc(v
 @keyframes nahoru{0%{opacity:0;transform:translateY(40px)}}
 @keyframes karta{0%{opacity:0;transform:translateY(-14px)scale(.965)}}
 @keyframes vyber{0%{opacity:0;transform:translateY(8px)scale(.97)}}}
-@layer utilities{.mx-auto{margin-inline:auto}
+@layer utilities{.mx-3{margin-inline:calc(var(--spacing) * 3)}
+.mx-auto{margin-inline:auto}
 .mt-1{margin-top:var(--spacing)}
 .mt-2{margin-top:calc(var(--spacing) * 2)}
 .mt-2\.5{margin-top:calc(var(--spacing) * 2.5)}
 .mt-3{margin-top:calc(var(--spacing) * 3)}
+.mt-4{margin-top:calc(var(--spacing) * 4)}
 .mt-5{margin-top:calc(var(--spacing) * 5)}
 .mt-6{margin-top:calc(var(--spacing) * 6)}
 .mb-1{margin-bottom:var(--spacing)}
@@ -534,7 +556,8 @@ nav i{top:calc(var(--spacing) * 2);right:calc(var(--spacing) * 2.5);width:calc(v
 .no-underline{text-decoration-line:none}
 .outline{outline-style:var(--tw-outline-style);outline-width:1px}
 @media not all and (min-width:1000px){.max-lg\:hidden{display:none}}
-@media (min-width:1000px){.lg\:mb-0{margin-bottom:0}
+@media (min-width:1000px){.lg\:mx-3\.5{margin-inline:calc(var(--spacing) * 3.5)}
+.lg\:mb-0{margin-bottom:0}
 .lg\:hidden{display:none}
 .lg\:max-w-\[440px\]{max-width:440px}
 .lg\:p-0{padding:0}}}
@@ -1308,7 +1331,7 @@ function zmeny() {
   return `<div class="dva">${vyb('b', BOARD, 'Všechny nástěnky')}${vyb('typ', UDAL, 'Všechny změny')}</div><label class="zas"><input type="checkbox" data-t="auto" ${T.auto ? 'checked' : ''}> Ukázat i automatické karty (${S.trello.filter(auto).length})</label>${poDnech(E, e => rk(esc(e.card_name || e.card_id), `${UDAL[e.event_type] || esc(e.event_type)}, ${BOARD[e.board] || esc(e.board)}${e.detail ? ', ' + esc(e.detail.replace(/\d{4}-\d\d-\d\d/g, DM)) : ''}`)) || '<p class="m">Nic neodpovídá.</p>'}`;
 }
 
-/* tým: zpětná vazba. Vrstvy: Teď (#vazba) → člověk (#clovek/jméno) → schůzka (#schuzka/id) → celý text; měsíc vedení (#mesic/id), všechny schůzky (#schuzky) */
+/* tým: zpětná vazba. Vrstvy: Teď (#vazba) → člověk = příprava na další schůzku (#clovek/jméno) → schůzka (#schuzka/id) → celý text; měsíc vedení (#mesic/id), všechny schůzky (#schuzky) */
 const V = { kdo: '', arch: false, hist: false, zpet: 'vazba', y: {} };
 const KRIT = [['smer', 'Směr a priority'], ['rozhodovani', 'Rozhodování'], ['delegace', 'Delegace'], ['standardy', 'Standardy'], ['rozvoj', 'Rozvoj lidí'], ['priklad', 'Vlastní příklad']];
 const STAVY = { zelena: [3, 'Daří se', '--s-schvaleno'], zluta: [2, 'Jde to', '--s-ctvrt'], cervena: [1, 'Vázne', '--s-zamitnuto'] }, TREND = { up: 'lepší', flat: 'stejné', down: 'horší' };
@@ -1351,7 +1374,7 @@ function bodStav(s) {
   return { stav: new Set(z).size > 1 ? 'pul' : z[0], nazev: velke(nazev.replace(/[\u0001-\u0003]/g, '').trim()) };
 }
 const dilci = (L, trida) => L.map(x => `<div class="dilek ${trida || ''}"><span class="zna" style="color:var(${ZN[x.stav].b})">${ic(ZN[x.stav].znak)}</span><span>${esc(x.nazev)}</span><span class="m">${ZN[x.stav].slovo}</span></div>`).join('');
-const tecky = L => L.length ? `<span class="tec" role="img" aria-label="Předsevzetí: ${['ok', 'pul', 'ne'].map(k => ZN[k].slovo.toLowerCase() + ' ' + L.filter(x => x.stav === k).length).join(', ')}">${['ok', 'pul', 'ne'].flatMap(k => L.filter(x => x.stav === k)).slice(0, 7).map(x => `<i style="background:var(${ZN[x.stav].t})"></i>`).join('')}</span>` : '';
+const vysl = f => { const L = rozeber(f).zav, n = L.filter(x => x.stav === 'ok').length; return L.length ? `z předsevzetí vyšlo ${n} z ${L.length}` : ''; };
 /* celý text beze ztráty: značky výsledku jako ikony, ozdobné obrázky pryč */
 const cely = t => md((t || '').replace(/➡️?\uFE0F?|➖/g, '')).replace(/✅/g, `<span class="zv ok">${ic('check')}</span>`).replace(/❌/g, `<span class="zv ne">${ic('x')}</span>`).replace(/⚠️?\uFE0F?/g, `<span class="zv pul">${ic('triangle-alert')}</span>`).replace(/🟢|🟡|🔴/gu, m => `<i class="kol" style="background:var(${{ '🟢': '--s-schvaleno', '🟡': '--s-ctvrt', '🔴': '--s-zamitnuto' }[m]})"></i>`).replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, '');
 
@@ -1367,15 +1390,36 @@ function lideV() {
   return [...m.values()].sort((a, b) => b.n - a.n || b.d.localeCompare(a.d));
 }
 const naClo = j => '#clovek/' + encodeURIComponent(j), zHash = () => { try { return decodeURIComponent(location.hash.split('/').slice(1).join('/')); } catch(e) { return ''; } };
-const rVaz = (f, bezJmena) => { const d = delka(f); return `<a class="r" href="#schuzka/${f.id}"><span>${bezJmena ? datum(kdy(f)) : esc(velke(jmena(f).join(', ')))}<span class="m">${[bezJmena ? (jmena(f).length > 1 ? 'společná: ' + esc(jmena(f).join(', ')) : '') : datum(kdy(f)), d, f.status === 'nova' ? '<b class="limet">nová</b>' : f.status === 'nesouhlas' ? 'nesouhlasíš' : f.status === 'archiv' ? 'v archivu' : ''].filter(Boolean).join(', ')}</span></span>${tecky(rozeber(f).zav)}${SIP}</a>`; };
+const rVaz = (f, bezJmena) => { const d = delka(f); return `<a class="r" href="#schuzka/${f.id}"><span>${bezJmena ? datum(kdy(f)) : esc(velke(jmena(f).join(', ')))}<span class="m">${[bezJmena ? (jmena(f).length > 1 ? 'společná: ' + esc(jmena(f).join(', ')) : '') : datum(kdy(f)), d, f.status === 'nova' ? '<b class="limet">nová</b>' : f.status === 'nesouhlas' ? 'nesouhlasíš' : f.status === 'archiv' ? 'v archivu' : ''].filter(Boolean).join(', ')}${vysl(f) ? '<br>' + vysl(f) : ''}</span></span>${SIP}</a>`; };
 const vyc = L => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' a ' + L[L.length - 1];
-const LEG = '<p class="m leg">Tečky: jak ti vyšla předsevzetí z minula</p>';
 const drhne = l => KRIT.filter(([k]) => (l.hodnoceni || {})[k]?.stav === 'cervena').map(x => x[1]);
+
+/* příprava na schůzku: píše ji asistent po každé nahrané schůzce, appka k ní přidává živý stav úkolů */
+const pripravy = () => (S.vazba && S.vazba.priprava) || [], prip = j => pripravy().find(x => x.osoba === j);
+const JINAK = { Martin: /^martin d/i }, jeho = (t, j) => komu(t).some(k => k === j || (JINAK[j] && JINAK[j].test(k)));
+const otevreny = t => !!t && !t._akce && (t.status === 'navrzeny' || opravdu(t) || ctvrt(t));
+const stavU = t => [poTerminu(t) ? `<span class="po">${zpozdeni(t)}</span>` : t.due_date ? 'do ' + DM(t.due_date) : 'bez termínu', t.status === 'navrzeny' ? 'čeká v Kole na schválení' : ''].filter(Boolean).join(', ');
+const cUkol = t => `<button class="ukr" data-a="uUprav" data-id="${t.id}" aria-label="Upravit úkol: ${esc(t.title)}"><span>${komu(t).length > 1 ? 'Společný úkol' : moje(t) ? 'Tvůj úkol' : 'Úkol'}, ${stavU(t)}</span>${ic('chevron-right')}</button>`;
+/* souhrn víc úkolů jedním řádkem: kolik jich je a co z nich hoří */
+const souhrnU = U => { const po = U.filter(poTerminu).length, d = U.map(t => t.due_date).filter(Boolean).sort()[0]; return `${U.length} ${plu(U.length, 'úkol', 'úkoly', 'úkolů')}, ${po ? `<span class="po">${po} po termínu</span>` : d ? 'nejbližší do ' + DM(d) : 'bez termínu'}`; };
+const radU = t => `<button class="r" data-a="uUprav" data-id="${t.id}"><span>${esc(t.title)}<span class="m">${stavU(t)}</span></span></button>`;
+/* otázka zmizí sama, jakmile jsou všechny její úkoly vyřízené */
+function otazka(p, j, i) {
+  const U = (p.ukoly || []).map(uk).filter(otevreny), id = 'ot' + j + i, o = OTV.has(id);
+  return `<li><b>${esc(p.tema)}</b>${p.proc ? `<p>${esc(p.proc)}</p>` : ''}${U.length > 1 ? `<button class="ukr" data-a="det" data-id="${esc(id)}" aria-expanded="${o}"><span>${souhrnU(U)}</span>${ic('chevron-right')}</button>${o ? `<div class="otu">${U.map(radU).join('')}</div>` : ''}` : U.map(cUkol).join('')}</li>`;
+}
+function priprava(x, j, pos) {
+  const zije = p => !(p.ukoly || []).length || !S.ukoly.length || p.ukoly.map(uk).some(otevreny), T = (x.probrat || []).filter(zije), H = (x.probrat || []).filter(p => !zije(p)), nov = pos && kdy(pos) > x.stav_k;
+  return `<section class="zved prip"><p class="nad">Příprava na další schůzku</p>${nov ? `<span class="kerb dnes">Od té doby jste se viděli ${datum(kdy(pos))}, příprava se ještě nepřepsala</span>` : ''}
+    <ol class="kroky">${x.zacni ? `<li><h2>Začni</h2><p>${esc(x.zacni)}</p></li>` : ''}${T.length || H.length ? `<li><h2>Zeptej se</h2><ul class="otz">${T.map((p, i) => otazka(p, j, i)).join('')}</ul>${H.length ? `<p class="m mt-4">Mezitím vyřízené: ${H.map(p => esc(p.tema)).join(' ')}</p>` : ''}</li>` : ''}${x.skonci ? `<li><h2>Skonči</h2><p>${esc(x.skonci)}</p></li>` : ''}</ol>
+    <p class="m zdr">Stav z ${datum(x.stav_k)}. ${x.zdroje ? `Odkud to je: ${esc(x.zdroje)}. ` : ''}Po další nahrané schůzce se příprava přepíše.</p></section>`;
+}
 
 /* levý sloupec na počítači, dlaždice na telefonu */
 function vLide(kdo, mesic) {
-  const L = lideV(), vic = OTV.has('lidi'), M = S.vazba.leader || [];
-  return `<aside class="vz-l"><h2>S kým máš schůzku?</h2><div class="lide">${L.slice(0, vic ? 99 : 8).map(x => `<a href="${naClo(x.j)}" ${x.j === kdo ? 'aria-current="true"' : ''}><b>${esc(velke(x.j))}</b><span class="m">${DM(x.d)}</span></a>`).join('')}</div>${L.length > 8 ? `<button class="txt" data-a="det" data-id="lidi">${vic ? 'Méně lidí' : `Další lidé, ${L.length - 8}`}</button>` : ''}
+  const L = lideV(), s = L.filter(x => prip(x.j)), H = s.length ? s : L.slice(0, 8), D = L.filter(x => !H.includes(x)), tam = D.some(x => x.j === kdo), vic = OTV.has('lidi') || tam, M = S.vazba.leader || [];
+  const clo = (x, d) => `<a href="${naClo(x.j)}" ${x.j === kdo ? 'aria-current="true"' : ''}><b>${esc(velke(x.j))}</b>${d ? `<span class="m">${DM(x.d)}</span>` : ''}</a>`;
+  return `<aside class="vz-l"><h2>S kým máš schůzku?</h2>${kdo || mesic || !s.length ? '' : '<p class="m mx-3 mb-2 lg:mx-3.5">Vyber člověka a dostaneš přípravu.</p>'}<div class="lide">${H.map(x => clo(x, !s.length)).join('')}</div>${vic ? `<h2 class="mt-5">Další lidé</h2><div class="lide">${D.map(x => clo(x, true)).join('')}</div>` : ''}${D.length && !tam ? `<button class="txt" data-a="det" data-id="lidi">${vic ? 'Méně lidí' : `Další lidé, ${D.length}`}</button>` : ''}
   <div class="max-lg:hidden"><h2 class="mt-6">Měsíce</h2><div class="lide">${M.slice(0, 6).map(l => `<a href="#mesic/${l.id}" ${l.id === mesic ? 'aria-current="true"' : ''}><b>${velke(mes(l))}</b></a>`).join('')}</div><a class="txt mt-3 no-underline" href="#schuzky">Všechny schůzky${ic('chevron-right')}</a></div></aside>`;
 }
 const vRam = (h, stred, pravo, kdo, mesic, trida) => `<div class="${h ? 'max-lg:hidden' : ''}"><div class="hl"><h1>Tým</h1></div><div class="lg:max-w-[440px]">${prepinac([['tym', 'Trello'], ['vazba', 'Zpětná vazba' + (novychV() ? ' ' + novychV() : '')]], 'vazba')}</div></div><div class="vz ${trida || ''}">${vLide(kdo, mesic)}<div class="vz-s">${h || ''}${stred}</div><div class="vz-p">${pravo || ''}</div></div>`;
@@ -1401,25 +1445,23 @@ ST.vazba = () => {
   const trenujes = C.length ? `<section class="${N.length || nm ? 'tich' : 'zved'} tren"><p class="nad">Teď trénuješ</p><h2>${esc(C[0].nazev)}</h2>${C[0].popis ? `<p>${tx(C[0].popis)}</p>` : ''}${C[0].pozna ? `<p class="poz"><b>Poznáš to:</b> ${tx(C[0].pozna)}</p>` : ''}${C.length > 1 ? `<a class="dalsi" href="#mesic/${l.id}"><span>Další ${C.length > 2 ? 'cíle' : 'cíl'}: ${C.slice(1).map(c => esc(c.nazev)).join(', ')}</span>${ic('chevron-right')}</a>` : ''}</section>` : '';
   const nova = N.length || nm ? `<section class="zved tren"><p class="nad">Nová zpětná vazba</p>${nm ? `<h2>Jak vedeš lidi, ${mes(nm)}</h2><a class="velke no-underline" href="#mesic/${nm.id}">Přečíst${ic('arrow-right')}</a>` : `<h2>${esc(jmena(N[0]).join(', '))}</h2><p>${datum(kdy(N[0]))}${delka(N[0]) ? ', ' + delka(N[0]) : ''}</p><a class="velke no-underline" href="#schuzka/${N[0].id}">Přečíst${ic('arrow-right')}</a>`}${N.length - (nm ? 0 : 1) > 0 ? `<div class="mt-3">${N.slice(nm ? 0 : 1, 6).map(f => rVaz(f)).join('')}</div>` : ''}</section>` : '';
   const posl = A.filter(f => f.status !== 'historie' && f.status !== 'nova').slice(0, 5);
-  return vRam('', `${nova}${trenujes}<section class="rad max-lg:hidden"><h2>Poslední schůzky</h2>${LEG}${posl.map(f => rVaz(f)).join('') || '<p class="m px-3.5">Zatím žádná.</p>'}</section>`,
+  return vRam('', `${nova}${trenujes}<section class="rad max-lg:hidden"><h2>Poslední schůzky</h2>${posl.map(f => rVaz(f)).join('') || '<p class="m px-3.5">Zatím žádná.</p>'}</section>`,
     `${l ? `<section class="tich lide-m max-lg:hidden"><h2>Jak vedeš lidi</h2>${mrizka(l)}<a class="dalsi" href="#mesic/${l.id}"><span>Celý ${mes(l)}</span>${ic('chevron-right')}</a></section>` : ''}
     <section class="rad lg:hidden">${l ? `<a class="r" href="#mesic/${l.id}"><span>${velke(mes(l))}: jak vedeš lidi<span class="m">${dr.length ? 'vázne ' + vyc(dr).toLowerCase() : 'nic nevázne'}</span></span>${SIP}</a>` : ''}<a class="r" href="#schuzky"><span>Všechny schůzky<span class="m">${A.filter(f => f.status !== 'historie').length}, starších ${A.filter(f => f.status === 'historie').length}</span></span>${SIP}</a></section>`, '', '', 'prvni');
 };
 
-/* vrstva 2: člověk, půl minuty před schůzkou */
+/* vrstva 2: člověk = příprava na další schůzku; minulé schůzky jsou zvlášť */
 ST.clovek = () => {
   if (!S.vazba) return vCeka();
-  const j = zHash(), F_ = (S.vazba.feedback || []).filter(f => jmena(f).includes(j)), sam = F_.find(f => jmena(f).length === 1 && (f.priste || []).length && f.status !== 'archiv') || F_.find(f => (f.priste || []).length), pos = F_[0];
-  if (!pos) return vRam(zpetV('vazba', 'Zpětná vazba') + `<div class="hl"><h1>${esc(j || '?')}</h1></div>`, '<p class="m px-1.5">S tímhle člověkem tu žádná schůzka není.</p>', '', j);
-  const P = (sam ? sam.priste : []).map(holy), vic = OTV.has('pr' + j), Z = sam ? rozeber(sam).zav : [], vz = OTV.has('za' + j), rid = new Set(F_.map(f => f.recording_id));
-  const U = S.ukoly.filter(t => !t._akce && rid.has(t.source_recording_id) && (t.status === 'navrzeny' || opravdu(t) || ctvrt(t))).sort((a, b) => (a.due_date || '9').localeCompare(b.due_date || '9')), ty = U.filter(moje), on = U.filter(t => !moje(t) && komu(t).includes(j)), dni = sam ? dniOd(kdy(sam)) : 0;
-  const ukoly = (id, nazev, L) => { if (!L.length) return ''; const o = OTV.has(id); return `<section class="tich"><h2>${nazev}</h2>${L.slice(0, o ? 99 : 3).map(t => `<button class="r" data-a="uUprav" data-id="${t.id}"><span>${esc(t.title)}<span class="m">${[poTerminu(t) ? `<span class="po">${zpozdeni(t)}</span>` : t.due_date ? 'do ' + DM(t.due_date) : 'bez termínu', t.status === 'navrzeny' ? 'čeká v Kole na schválení' : ''].filter(Boolean).join(', ')}</span></span></button>`).join('')}${L.length > 3 ? `<button class="txt ml-1" data-a="det" data-id="${id}">${o ? 'Méně' : `Další ${L.length - 3}`}</button>` : ''}</section>`; };
-  return vRam(zpetV('vazba', 'Zpětná vazba') + `<div class="hl cl"><div><h1>${esc(velke(j))}</h1><p class="m">Naposledy ${datum(kdy(pos))}${delka(pos) ? ', ' + delka(pos) : ''}</p></div></div>`,
-    `${pos.status === 'nova' ? `<a class="r nov" href="#schuzka/${pos.id}"><span>Nová zpětná vazba ze schůzky ${datum(kdy(pos))}<span class="m">ještě jsi nereagoval</span></span>${SIP}</a>` : ''}
-    ${P.length ? `<section class="zved tent"><p class="nad">Až se uvidíte</p>${dni > 45 ? `<span class="kerb dnes">Rady jsou staré ${dniTxt(dni)}</span>` : ''}<h2>${tx(P[0])}</h2>${P.length > 1 ? `<ul>${P.slice(1, vic ? 99 : 3).map(x => `<li>${tx(x)}</li>`).join('')}</ul>` : ''}${P.length > 3 ? `<button class="txt" data-a="det" data-id="pr${esc(j)}">${vic ? 'Méně' : `${plu(P.length - 3, 'Ještě 1 rada', `Další ${P.length - 3} rady`, `Dalších ${P.length - 3} rad`)}`}</button>` : ''}</section>` : ''}
-    ${ukoly('ty' + j, 'Máš na starosti ty', ty)}${ukoly('on' + j, `Má na starosti ${esc(j)}`, on)}`,
-    `${Z.length ? `<section class="tich"><h2>Jak ti to šlo ${datum(kdy(sam))}</h2>${dilci(Z.slice(0, vz ? 99 : 3))}${Z.length > 3 ? `<button class="txt ml-1" data-a="det" data-id="za${esc(j)}">${vz ? 'Méně' : `Další ${Z.length - 3}`}</button>` : ''}</section>` : ''}
-    <section class="rad"><h2>Schůzky</h2>${LEG}${F_.slice(0, OTV.has('sc' + j) ? 99 : 5).map(f => rVaz(f, true)).join('')}${F_.length > 5 ? `<button class="txt ml-1" data-a="det" data-id="sc${esc(j)}">${OTV.has('sc' + j) ? 'Méně' : `Dalších ${F_.length - 5}`}</button>` : ''}</section>`, j);
+  const j = zHash(), F_ = (S.vazba.feedback || []).filter(f => jmena(f).includes(j)), pos = F_[0], x = prip(j), ot = new Set(((x && x.probrat) || []).flatMap(p => p.ukoly || []));
+  if (!pos && !x) return vRam(zpetV('vazba', 'Zpětná vazba') + `<div class="hl"><h1>${esc(j || '?')}</h1></div>`, '<p class="m px-1.5">S tímhle člověkem tu žádná schůzka není.</p>', '', j);
+  const sami = new Set(F_.filter(f => jmena(f).length === 1).map(f => f.recording_id)), U = S.ukoly.filter(t => otevreny(t) && !ot.has(t.id)).sort((a, b) => (a.due_date || '9').localeCompare(b.due_date || '9')), on = U.filter(t => jeho(t, j)), ty = U.filter(t => moje(t) && !on.includes(t) && sami.has(t.source_recording_id));
+  const ukoly = (id, nazev, L) => L.length ? roz(esc(id), nazev, souhrnU(L), () => L.map(radU).join('')) : '', dalsi = ukoly('on' + j, `${esc(velke(j))} má ${x ? 'ještě ' : ''}na starosti`, on) + ukoly('ty' + j, `${x ? 'Ještě máš' : 'Máš'} na starosti ty`, ty);
+  return vRam(zpetV('vazba', 'Zpětná vazba') + `<div class="hl cl"><div><h1>${esc(velke(j))}</h1><p class="m">${x && x.naposledy ? esc(x.naposledy) : `Naposledy ${datum(kdy(pos))}${delka(pos) ? ', ' + delka(pos) : ''}`}</p></div></div>`,
+    `${pos && pos.status === 'nova' ? `<a class="r nov" href="#schuzka/${pos.id}"><span>Nová zpětná vazba ze schůzky ${datum(kdy(pos))}<span class="m">ještě jsi nereagoval</span></span>${SIP}</a>` : ''}
+    ${x ? priprava(x, j, pos) : '<section class="tich jed"><p class="nad">Příprava tu zatím není</p><p>Vznikne po další nahrané schůzce s tímhle člověkem.</p></section>'}
+    ${dalsi ? `<section class="rad dal">${dalsi}</section>` : ''}`,
+    F_.length ? `<section class="rad"><h2>Minulé schůzky</h2>${F_.slice(0, OTV.has('sc' + j) ? 99 : 5).map(f => rVaz(f, true)).join('')}${F_.length > 5 ? `<button class="txt ml-1" data-a="det" data-id="sc${esc(j)}">${OTV.has('sc' + j) ? 'Méně' : `Dalších ${F_.length - 5}`}</button>` : ''}</section>` : '', j);
 };
 const zpetV = (h, t) => `<a class="zpet lg:hidden" href="#${h}">${ic('chevron-left')}${t}</a>`;
 function zpetSch(f) { const z = V.zpet; return z.startsWith('#clovek') ? zpetV(z.slice(1), esc((() => { try { return decodeURIComponent(z.slice(8)); } catch(e) { return 'Zpět'; } })())) : z === 'schuzky' ? zpetV('schuzky', 'Všechny schůzky') : zpetV('vazba', 'Zpětná vazba'); }
@@ -1459,7 +1501,7 @@ ST.schuzky = () => {
     `<select class="pole mb-3" data-v="kdo" aria-label="Člověk"><option value="">Všichni lidé</option>${Object.keys(lide).sort((a, b) => a.localeCompare(b, 'cs')).map(o => `<option value="${esc(o)}" ${V.kdo === o ? 'selected' : ''}>${esc(o)} (${lide[o]})</option>`).join('')}</select>
     <section class="rad">${L.map(f => { const x = kdy(f).slice(0, 7), h = x !== m ? `<h2 class="${m ? 'mt-5' : ''}">${x ? velke(mes({ obdobi: x + '-01' })) + (x.slice(0, 4) !== dnes().slice(0, 4) ? ' ' + x.slice(0, 4) : '') : 'Bez data'}</h2>` : ''; m = x; return h + rVaz(f); }).join('') || '<p class="m px-3.5">Nic tu není.</p>'}</section>
     <div class="mt-3 flex flex-wrap gap-x-6 px-1.5">${hist && !V.kdo && !V.arch ? `<button class="txt" data-a="vHist">${V.hist ? 'Skrýt historii' : `Ukázat historii, ${hist}`}</button>` : ''}<button class="txt" data-a="vArch">${V.arch ? 'Zavřít archiv' : 'Otevřít archiv'}</button></div>`,
-    '<section class="tich max-lg:hidden"><h2>Co znamenají tečky</h2><p class="px-1.5 text-[15px]/[22px] text-telo">Každá tečka je jedno tvoje předsevzetí z minulé schůzky s tím člověkem.</p><div class="mt-2">' + dilci([{ stav: 'ok', nazev: 'Dodržel jsi ho' }, { stav: 'pul', nazev: 'Jen zčásti' }, { stav: 'ne', nazev: 'Nedodržel, nebo nezaznělo' }], 'bezs') + '</div></section>');
+    '');
 };
 
 /* měsíc: jak vedeš lidi */
